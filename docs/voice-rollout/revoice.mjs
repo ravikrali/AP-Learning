@@ -69,7 +69,7 @@ async function withRetry(fn) {
     if (r.ok) return r
     const body = await r.text()
     if (r.status === 429 && k < 40) { if (++hits % 3 === 0) gap = Math.min(gap * 1.25, 15000); await sleep(20000); continue }
-    if (k < 6 && (r.status >= 500 || r.status === 401)) {
+    if (k < 6 && (r.status >= 500 || r.status === 401 || r.status === 499)) {
       if (r.status === 401) googleToken(true)
       await sleep(2000 * 2 ** k)
       continue
