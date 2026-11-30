@@ -11,7 +11,9 @@
     "title": "Bonds & Potential Energy",
     "seconds": 306,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-2.1": {
@@ -21,7 +23,9 @@
     "title": "Types of Chemical Bonds",
     "seconds": 282,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.kokoro-am-fenrir.mp4"
     }
   },
   "stats-1.1": {
@@ -43,7 +47,9 @@
     "title": "Structure of Ionic Solids",
     "seconds": 256,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-2.4": {
@@ -53,7 +59,9 @@
     "title": "Metals & Alloys",
     "seconds": 230,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-2.5": {
@@ -63,7 +71,9 @@
     "title": "Lewis Diagrams",
     "seconds": 287,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-2.7b": {
@@ -73,7 +83,9 @@
     "title": "Hybridization, Sigma/Pi Bonds & Polarity",
     "seconds": 255,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.kokoro-am-fenrir.mp4"
     }
   },
   "chem-2.7a": {
@@ -83,7 +95,9 @@
     "title": "VSEPR: Shapes of Molecules",
     "seconds": 268,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.kokoro-am-fenrir.mp4"
     }
   },
   "chem-0.1": {
@@ -93,7 +107,9 @@
     "title": "Scientific Notation & Significant Figures",
     "seconds": 274,
     "voices": {
-      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-2.6": {
@@ -103,7 +119,9 @@
     "title": "Resonance & Formal Charge",
     "seconds": 300,
     "voices": {
-      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-0.2": {
@@ -113,7 +131,9 @@
     "title": "Dimensional Analysis: Units Are Your GPS",
     "seconds": 220,
     "voices": {
-      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-0.3": {
@@ -123,7 +143,9 @@
     "title": "Atoms, Isotopes & Ions",
     "seconds": 245,
     "voices": {
-      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-0.4": {
@@ -133,7 +155,9 @@
     "title": "Naming Compounds & Polyatomic Ions",
     "seconds": 264,
     "voices": {
-      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-0.5": {
@@ -143,7 +167,9 @@
     "title": "Balancing Chemical Equations",
     "seconds": 251,
     "voices": {
-      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-0.6": {
@@ -153,7 +179,9 @@
     "title": "Logs & Exponents for Chemistry",
     "seconds": 216,
     "voices": {
-      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.2": {
@@ -163,7 +191,9 @@
     "title": "Mass Spectra of Elements",
     "seconds": 248,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.1": {
@@ -173,7 +203,9 @@
     "title": "Moles and Molar Mass",
     "seconds": 255,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.5": {
@@ -183,7 +215,9 @@
     "title": "Atomic Structure & Electron Configuration",
     "seconds": 321,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.4": {
@@ -193,7 +227,9 @@
     "title": "Composition of Mixtures",
     "seconds": 246,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.3": {
@@ -203,7 +239,9 @@
     "title": "Composition of Pure Substances",
     "seconds": 301,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.7": {
@@ -213,7 +251,9 @@
     "title": "Periodic Trends",
     "seconds": 287,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.8": {
@@ -223,7 +263,9 @@
     "title": "Valence Electrons & Ionic Compounds",
     "seconds": 291,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-1.6": {
@@ -233,7 +275,9 @@
     "title": "Photoelectron Spectroscopy (PES)",
     "seconds": 298,
     "voices": {
-      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.3": {
@@ -243,7 +287,9 @@
     "title": "Solids, Liquids & Gases",
     "seconds": 203,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.7": {
@@ -253,7 +299,9 @@
     "title": "Solutions & Molarity",
     "seconds": 315,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.1a": {
@@ -263,7 +311,9 @@
     "title": "Intermolecular Forces: The Four Types",
     "seconds": 327,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.2": {
@@ -273,7 +323,9 @@
     "title": "Types of Solids & Their Properties",
     "seconds": 324,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.1b": {
@@ -283,7 +335,9 @@
     "title": "Comparing IMFs: Boiling Points & Vapor Pressure",
     "seconds": 374,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.4": {
@@ -293,7 +347,9 @@
     "title": "The Ideal Gas Law",
     "seconds": 296,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.8": {
@@ -303,7 +359,9 @@
     "title": "Drawing Solutions at the Particle Level",
     "seconds": 268,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.5": {
@@ -313,7 +371,9 @@
     "title": "Kinetic Molecular Theory",
     "seconds": 283,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.10": {
@@ -323,7 +383,9 @@
     "title": "Solubility: Like Dissolves Like",
     "seconds": 260,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.9": {
@@ -333,7 +395,9 @@
     "title": "Separating Mixtures: Chromatography & Distillation",
     "seconds": 291,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.11": {
@@ -343,7 +407,9 @@
     "title": "Spectroscopy & the EM Spectrum",
     "seconds": 299,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.12": {
@@ -353,7 +419,9 @@
     "title": "Properties of Photons",
     "seconds": 283,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.6": {
@@ -363,7 +431,9 @@
     "title": "Real Gases vs. Ideal Gases",
     "seconds": 276,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-3.13": {
@@ -373,7 +443,9 @@
     "title": "Beer–Lambert Law",
     "seconds": 303,
     "voices": {
-      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.gemini-kore.mp4"
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.1": {
@@ -383,7 +455,9 @@
     "title": "Physical vs. Chemical Changes",
     "seconds": 263,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.5a": {
@@ -393,7 +467,9 @@
     "title": "Stoichiometry: The Mole Ratio",
     "seconds": 280,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.7a": {
@@ -403,7 +479,9 @@
     "title": "Types of Reactions & Precipitation",
     "seconds": 278,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.2": {
@@ -413,7 +491,9 @@
     "title": "Net Ionic Equations",
     "seconds": 325,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.3": {
@@ -423,7 +503,9 @@
     "title": "Particle Diagrams of Reactions",
     "seconds": 274,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.5b": {
@@ -433,7 +515,9 @@
     "title": "Limiting Reactant",
     "seconds": 317,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.5c": {
@@ -443,7 +527,9 @@
     "title": "Stoichiometry with Gases & Solutions",
     "seconds": 367,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.8": {
@@ -453,7 +539,9 @@
     "title": "Acids & Bases: Proton Transfer",
     "seconds": 271,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.6": {
@@ -463,7 +551,9 @@
     "title": "Introduction to Titration",
     "seconds": 347,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.7b": {
@@ -473,7 +563,9 @@
     "title": "Oxidation Numbers & Spotting Redox",
     "seconds": 328,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.5": {
@@ -483,7 +575,9 @@
     "title": "The Collision Model",
     "seconds": 264,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-4.9": {
@@ -493,7 +587,9 @@
     "title": "Balancing Redox with Half-Reactions",
     "seconds": 319,
     "voices": {
-      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.1": {
@@ -503,7 +599,9 @@
     "title": "Reaction Rates",
     "seconds": 305,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.2": {
@@ -513,7 +611,9 @@
     "title": "Rate Laws & the Method of Initial Rates",
     "seconds": 281,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.4": {
@@ -523,7 +623,9 @@
     "title": "Elementary Reactions",
     "seconds": 285,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.3": {
@@ -533,7 +635,9 @@
     "title": "Concentration vs. Time & Half-Life",
     "seconds": 303,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.11": {
@@ -543,7 +647,9 @@
     "title": "Catalysis",
     "seconds": 261,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.6": {
@@ -553,7 +659,9 @@
     "title": "Reaction Energy Profiles",
     "seconds": 293,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.7": {
@@ -563,7 +671,9 @@
     "title": "Reaction Mechanisms",
     "seconds": 260,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.10": {
@@ -573,7 +683,9 @@
     "title": "Multistep Energy Profiles",
     "seconds": 246,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.8": {
@@ -583,7 +695,9 @@
     "title": "Mechanisms & Rate Laws: The Slow Step",
     "seconds": 268,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-5.9": {
@@ -593,7 +707,9 @@
     "title": "Pre-Equilibrium Approximation",
     "seconds": 270,
     "voices": {
-      "kore": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.3": {
@@ -603,7 +719,9 @@
     "title": "Heat Transfer & Thermal Equilibrium",
     "seconds": 241,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.4": {
@@ -613,7 +731,9 @@
     "title": "Heat Capacity & Calorimetry",
     "seconds": 308,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.1": {
@@ -623,7 +743,9 @@
     "title": "Endothermic vs. Exothermic",
     "seconds": 268,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.6": {
@@ -633,7 +755,9 @@
     "title": "Enthalpy of Reaction",
     "seconds": 282,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.5": {
@@ -643,7 +767,9 @@
     "title": "Energy of Phase Changes",
     "seconds": 329,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.7": {
@@ -653,7 +779,9 @@
     "title": "Bond Enthalpies",
     "seconds": 331,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.1": {
@@ -663,7 +791,9 @@
     "title": "What Is Equilibrium?",
     "seconds": 264,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.8": {
@@ -673,7 +803,9 @@
     "title": "Enthalpy of Formation",
     "seconds": 324,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-6.9": {
@@ -683,7 +815,9 @@
     "title": "Hess's Law",
     "seconds": 351,
     "voices": {
-      "kore": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.6": {
@@ -693,7 +827,9 @@
     "title": "Manipulating K",
     "seconds": 269,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.3": {
@@ -703,7 +839,9 @@
     "title": "Writing K and Q",
     "seconds": 263,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.4": {
@@ -713,7 +851,9 @@
     "title": "Calculating K & What Its Size Means",
     "seconds": 293,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.8": {
@@ -723,7 +863,9 @@
     "title": "Particle Diagrams of Equilibrium",
     "seconds": 264,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.7": {
@@ -733,7 +875,9 @@
     "title": "Q vs. K & ICE Tables",
     "seconds": 299,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.9": {
@@ -743,7 +887,9 @@
     "title": "Le Châtelier's Principle",
     "seconds": 329,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.12": {
@@ -753,7 +899,9 @@
     "title": "The Common-Ion Effect",
     "seconds": 286,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.1": {
@@ -763,7 +911,9 @@
     "title": "pH, pOH & Water",
     "seconds": 290,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-7.11": {
@@ -773,7 +923,9 @@
     "title": "Solubility Equilibria (Ksp)",
     "seconds": 312,
     "voices": {
-      "kore": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.gemini-kore.mp4"
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.3b": {
@@ -783,7 +935,9 @@
     "title": "Weak Bases, Kb & Ka × Kb = Kw",
     "seconds": 290,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.3a": {
@@ -793,7 +947,9 @@
     "title": "Weak Acids & Ka",
     "seconds": 296,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.2": {
@@ -803,7 +959,9 @@
     "title": "Strong Acids & Strong Bases",
     "seconds": 337,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.4": {
@@ -813,7 +971,9 @@
     "title": "Mixing Acids & Bases",
     "seconds": 319,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.6": {
@@ -823,7 +983,9 @@
     "title": "Structure & Acid Strength",
     "seconds": 319,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.8": {
@@ -833,7 +995,9 @@
     "title": "Buffers: How They Work",
     "seconds": 295,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.7": {
@@ -843,7 +1007,9 @@
     "title": "pH vs. pKa & Indicators",
     "seconds": 269,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.9": {
@@ -853,7 +1019,9 @@
     "title": "Henderson–Hasselbalch",
     "seconds": 276,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.10": {
@@ -863,7 +1031,9 @@
     "title": "Buffer Capacity",
     "seconds": 281,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.5": {
@@ -873,7 +1043,9 @@
     "title": "Titration Curves",
     "seconds": 337,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-8.11": {
@@ -883,7 +1055,9 @@
     "title": "pH & Solubility",
     "seconds": 256,
     "voices": {
-      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.gemini-kore.mp4"
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.1": {
@@ -893,7 +1067,9 @@
     "title": "Introduction to Entropy",
     "seconds": 248,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.2": {
@@ -903,7 +1079,9 @@
     "title": "Calculating ΔS°",
     "seconds": 287,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.4": {
@@ -913,7 +1091,9 @@
     "title": "Thermodynamic vs. Kinetic Control",
     "seconds": 282,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.3": {
@@ -923,7 +1103,9 @@
     "title": "Gibbs Free Energy & Favorability",
     "seconds": 327,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.5": {
@@ -933,7 +1115,9 @@
     "title": "Free Energy & Equilibrium",
     "seconds": 266,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.8": {
@@ -943,7 +1127,9 @@
     "title": "Galvanic & Electrolytic Cells",
     "seconds": 283,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.11": {
@@ -953,7 +1139,9 @@
     "title": "Electrolysis & Faraday's Law",
     "seconds": 263,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.9": {
@@ -963,7 +1151,9 @@
     "title": "Cell Potential & Free Energy",
     "seconds": 268,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.6": {
@@ -973,7 +1163,9 @@
     "title": "Free Energy of Dissolution",
     "seconds": 259,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.7": {
@@ -983,7 +1175,9 @@
     "title": "Coupled Reactions",
     "seconds": 254,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.kokoro-am-fenrir.mp4"
     }
   },
   "chem-9.10": {
@@ -993,7 +1187,9 @@
     "title": "Cell Potential Under Nonstandard Conditions",
     "seconds": 275,
     "voices": {
-      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.gemini-kore.mp4"
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.kokoro-am-fenrir.mp4"
     }
   },
   "stats-1.2": {
