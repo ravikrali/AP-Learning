@@ -9,692 +9,1931 @@
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/captions.vtt",
     "title": "Bonds & Potential Energy",
-    "seconds": 306
+    "seconds": 306,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.2-bonds-and-potential-energy/chem-2.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-2.1": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/captions.vtt",
     "title": "Types of Chemical Bonds",
-    "seconds": 282
+    "seconds": 282,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.1-types-of-chemical-bonds/chem-2.1.kokoro-am-fenrir.mp4"
+    }
   },
   "stats-1.1": {
     "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.1-what-can-we-learn-from-data/stats-1.1.mp4",
     "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.1-what-can-we-learn-from-data/poster.jpg",
     "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.1-what-can-we-learn-from-data/captions.vtt",
     "title": "What Can We Learn from Data?",
-    "seconds": 276
+    "seconds": 276,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.1-what-can-we-learn-from-data/stats-1.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.1-what-can-we-learn-from-data/stats-1.1.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.1-what-can-we-learn-from-data/stats-1.1.gemini-kore.mp4"
+    }
   },
   "chem-2.3": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/captions.vtt",
     "title": "Structure of Ionic Solids",
-    "seconds": 256
+    "seconds": 256,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.3-structure-of-ionic-solids/chem-2.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-2.4": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/captions.vtt",
     "title": "Metals & Alloys",
-    "seconds": 230
+    "seconds": 230,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.4-metals-and-alloys/chem-2.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-2.5": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/captions.vtt",
     "title": "Lewis Diagrams",
-    "seconds": 287
+    "seconds": 287,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.5-lewis-diagrams/chem-2.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-2.7b": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/captions.vtt",
     "title": "Hybridization, Sigma/Pi Bonds & Polarity",
-    "seconds": 255
+    "seconds": 255,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7b-hybridization-sigma-pi-bonds-and-polarity/chem-2.7b.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-2.7a": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/captions.vtt",
     "title": "VSEPR: Shapes of Molecules",
-    "seconds": 268
+    "seconds": 268,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.7a-vsepr-shapes-of-molecules/chem-2.7a.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-0.1": {
     "src": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.mp4",
     "poster": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/poster.jpg",
     "captions": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/captions.vtt",
     "title": "Scientific Notation & Significant Figures",
-    "seconds": 274
+    "seconds": 274,
+    "voices": {
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.1-scientific-notation-and-significant-figures/chem-0.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-2.6": {
     "src": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.mp4",
     "poster": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/poster.jpg",
     "captions": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/captions.vtt",
     "title": "Resonance & Formal Charge",
-    "seconds": 300
+    "seconds": 300,
+    "voices": {
+      "kore": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u2-compound-structure-and-properties/chem-2.6-resonance-and-formal-charge/chem-2.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-0.2": {
     "src": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.mp4",
     "poster": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/poster.jpg",
     "captions": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/captions.vtt",
     "title": "Dimensional Analysis: Units Are Your GPS",
-    "seconds": 220
+    "seconds": 220,
+    "voices": {
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.2-dimensional-analysis-units-are-your-gps/chem-0.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-0.3": {
     "src": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.mp4",
     "poster": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/poster.jpg",
     "captions": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/captions.vtt",
     "title": "Atoms, Isotopes & Ions",
-    "seconds": 245
+    "seconds": 245,
+    "voices": {
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.3-atoms-isotopes-and-ions/chem-0.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-0.4": {
     "src": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.mp4",
     "poster": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/poster.jpg",
     "captions": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/captions.vtt",
     "title": "Naming Compounds & Polyatomic Ions",
-    "seconds": 264
+    "seconds": 264,
+    "voices": {
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.4-naming-compounds-and-polyatomic-ions/chem-0.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-0.5": {
     "src": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.mp4",
     "poster": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/poster.jpg",
     "captions": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/captions.vtt",
     "title": "Balancing Chemical Equations",
-    "seconds": 251
+    "seconds": 251,
+    "voices": {
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.5-balancing-chemical-equations/chem-0.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-0.6": {
     "src": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.mp4",
     "poster": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/poster.jpg",
     "captions": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/captions.vtt",
     "title": "Logs & Exponents for Chemistry",
-    "seconds": 216
+    "seconds": 216,
+    "voices": {
+      "kore": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u0-chemistry-toolkit/chem-0.6-logs-and-exponents-for-chemistry/chem-0.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.2": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/captions.vtt",
     "title": "Mass Spectra of Elements",
-    "seconds": 248
+    "seconds": 248,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.2-mass-spectra-of-elements/chem-1.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.1": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/captions.vtt",
     "title": "Moles and Molar Mass",
-    "seconds": 255
+    "seconds": 255,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.1-moles-and-molar-mass/chem-1.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.5": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/captions.vtt",
     "title": "Atomic Structure & Electron Configuration",
-    "seconds": 321
+    "seconds": 321,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.5-atomic-structure-and-electron-configuration/chem-1.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.4": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/captions.vtt",
     "title": "Composition of Mixtures",
-    "seconds": 246
+    "seconds": 246,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.4-composition-of-mixtures/chem-1.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.3": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/captions.vtt",
     "title": "Composition of Pure Substances",
-    "seconds": 301
+    "seconds": 301,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.3-composition-of-pure-substances/chem-1.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.7": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/captions.vtt",
     "title": "Periodic Trends",
-    "seconds": 287
+    "seconds": 287,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.7-periodic-trends/chem-1.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.8": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/captions.vtt",
     "title": "Valence Electrons & Ionic Compounds",
-    "seconds": 291
+    "seconds": 291,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.8-valence-electrons-and-ionic-compounds/chem-1.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-1.6": {
     "src": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.mp4",
     "poster": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/poster.jpg",
     "captions": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/captions.vtt",
     "title": "Photoelectron Spectroscopy (PES)",
-    "seconds": 298
+    "seconds": 298,
+    "voices": {
+      "kore": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u1-atomic-structure-and-properties/chem-1.6-photoelectron-spectroscopy-pes/chem-1.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.3": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/captions.vtt",
     "title": "Solids, Liquids & Gases",
-    "seconds": 203
+    "seconds": 203,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.3-solids-liquids-and-gases/chem-3.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.7": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/captions.vtt",
     "title": "Solutions & Molarity",
-    "seconds": 315
+    "seconds": 315,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.7-solutions-and-molarity/chem-3.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.1a": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/captions.vtt",
     "title": "Intermolecular Forces: The Four Types",
-    "seconds": 327
+    "seconds": 327,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1a-intermolecular-forces-the-four-types/chem-3.1a.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.2": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/captions.vtt",
     "title": "Types of Solids & Their Properties",
-    "seconds": 324
+    "seconds": 324,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.2-types-of-solids-and-their-properties/chem-3.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.1b": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/captions.vtt",
     "title": "Comparing IMFs: Boiling Points & Vapor Pressure",
-    "seconds": 374
+    "seconds": 374,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.1b-comparing-imfs-boiling-points-and-vapor-pressure/chem-3.1b.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.4": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/captions.vtt",
     "title": "The Ideal Gas Law",
-    "seconds": 296
+    "seconds": 296,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.4-the-ideal-gas-law/chem-3.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.8": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/captions.vtt",
     "title": "Drawing Solutions at the Particle Level",
-    "seconds": 268
+    "seconds": 268,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.8-drawing-solutions-at-the-particle-level/chem-3.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.5": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/captions.vtt",
     "title": "Kinetic Molecular Theory",
-    "seconds": 283
+    "seconds": 283,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.5-kinetic-molecular-theory/chem-3.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.10": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/captions.vtt",
     "title": "Solubility: Like Dissolves Like",
-    "seconds": 260
+    "seconds": 260,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.10-solubility-like-dissolves-like/chem-3.10.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.9": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/captions.vtt",
     "title": "Separating Mixtures: Chromatography & Distillation",
-    "seconds": 291
+    "seconds": 291,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.9-separating-mixtures-chromatography-and-distillation/chem-3.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.11": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/captions.vtt",
     "title": "Spectroscopy & the EM Spectrum",
-    "seconds": 299
+    "seconds": 299,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.11-spectroscopy-and-the-em-spectrum/chem-3.11.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.12": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/captions.vtt",
     "title": "Properties of Photons",
-    "seconds": 283
+    "seconds": 283,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.12-properties-of-photons/chem-3.12.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.6": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/captions.vtt",
     "title": "Real Gases vs. Ideal Gases",
-    "seconds": 276
+    "seconds": 276,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.6-real-gases-vs.-ideal-gases/chem-3.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-3.13": {
     "src": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.mp4",
     "poster": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/poster.jpg",
     "captions": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/captions.vtt",
     "title": "Beer–Lambert Law",
-    "seconds": 303
+    "seconds": 303,
+    "voices": {
+      "kore": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.gemini-kore.mp4",
+      "heart": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u3-properties-of-substances-and-mixtures/chem-3.13-beer-lambert-law/chem-3.13.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.1": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/captions.vtt",
     "title": "Physical vs. Chemical Changes",
-    "seconds": 263
+    "seconds": 263,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.1-physical-vs.-chemical-changes/chem-4.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.5a": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/captions.vtt",
     "title": "Stoichiometry: The Mole Ratio",
-    "seconds": 280
+    "seconds": 280,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.5a-stoichiometry-the-mole-ratio/chem-4.5a.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.7a": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/captions.vtt",
     "title": "Types of Reactions & Precipitation",
-    "seconds": 278
+    "seconds": 278,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.7a-types-of-reactions-and-precipitation/chem-4.7a.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.2": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/captions.vtt",
     "title": "Net Ionic Equations",
-    "seconds": 325
+    "seconds": 325,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.2-net-ionic-equations/chem-4.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.3": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/captions.vtt",
     "title": "Particle Diagrams of Reactions",
-    "seconds": 274
+    "seconds": 274,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.3-particle-diagrams-of-reactions/chem-4.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.5b": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/captions.vtt",
     "title": "Limiting Reactant",
-    "seconds": 317
+    "seconds": 317,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.5b-limiting-reactant/chem-4.5b.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.5c": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/captions.vtt",
     "title": "Stoichiometry with Gases & Solutions",
-    "seconds": 367
+    "seconds": 367,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.5c-stoichiometry-with-gases-and-solutions/chem-4.5c.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.8": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/captions.vtt",
     "title": "Acids & Bases: Proton Transfer",
-    "seconds": 271
+    "seconds": 271,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.8-acids-and-bases-proton-transfer/chem-4.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.6": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/captions.vtt",
     "title": "Introduction to Titration",
-    "seconds": 347
+    "seconds": 347,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.6-introduction-to-titration/chem-4.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.7b": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/captions.vtt",
     "title": "Oxidation Numbers & Spotting Redox",
-    "seconds": 328
+    "seconds": 328,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.7b-oxidation-numbers-and-spotting-redox/chem-4.7b.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.5": {
     "src": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/captions.vtt",
     "title": "The Collision Model",
-    "seconds": 264
+    "seconds": 264,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.5-the-collision-model/chem-5.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-4.9": {
     "src": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.mp4",
     "poster": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/poster.jpg",
     "captions": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/captions.vtt",
     "title": "Balancing Redox with Half-Reactions",
-    "seconds": 319
+    "seconds": 319,
+    "voices": {
+      "kore": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u4-chemical-reactions/chem-4.9-balancing-redox-with-half-reactions/chem-4.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.1": {
     "src": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/captions.vtt",
     "title": "Reaction Rates",
-    "seconds": 305
+    "seconds": 305,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.1-reaction-rates/chem-5.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.2": {
     "src": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/captions.vtt",
     "title": "Rate Laws & the Method of Initial Rates",
-    "seconds": 281
+    "seconds": 281,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.2-rate-laws-and-the-method-of-initial-rates/chem-5.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.4": {
     "src": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/captions.vtt",
     "title": "Elementary Reactions",
-    "seconds": 285
+    "seconds": 285,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.4-elementary-reactions/chem-5.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.3": {
     "src": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/captions.vtt",
     "title": "Concentration vs. Time & Half-Life",
-    "seconds": 303
+    "seconds": 303,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.3-concentration-vs.-time-and-half-life/chem-5.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.11": {
     "src": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/captions.vtt",
     "title": "Catalysis",
-    "seconds": 261
+    "seconds": 261,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.11-catalysis/chem-5.11.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.6": {
     "src": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/captions.vtt",
     "title": "Reaction Energy Profiles",
-    "seconds": 293
+    "seconds": 293,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.6-reaction-energy-profiles/chem-5.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.7": {
     "src": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/captions.vtt",
     "title": "Reaction Mechanisms",
-    "seconds": 260
+    "seconds": 260,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.7-reaction-mechanisms/chem-5.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.10": {
     "src": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/captions.vtt",
     "title": "Multistep Energy Profiles",
-    "seconds": 246
+    "seconds": 246,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.10-multistep-energy-profiles/chem-5.10.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.8": {
     "src": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/captions.vtt",
     "title": "Mechanisms & Rate Laws: The Slow Step",
-    "seconds": 268
+    "seconds": 268,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.8-mechanisms-and-rate-laws-the-slow-step/chem-5.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-5.9": {
     "src": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.mp4",
     "poster": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/poster.jpg",
     "captions": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/captions.vtt",
     "title": "Pre-Equilibrium Approximation",
-    "seconds": 270
+    "seconds": 270,
+    "voices": {
+      "kore": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u5-kinetics/chem-5.9-pre-equilibrium-approximation/chem-5.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.3": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/captions.vtt",
     "title": "Heat Transfer & Thermal Equilibrium",
-    "seconds": 241
+    "seconds": 241,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.3-heat-transfer-and-thermal-equilibrium/chem-6.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.4": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/captions.vtt",
     "title": "Heat Capacity & Calorimetry",
-    "seconds": 308
+    "seconds": 308,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.4-heat-capacity-and-calorimetry/chem-6.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.1": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/captions.vtt",
     "title": "Endothermic vs. Exothermic",
-    "seconds": 268
+    "seconds": 268,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.1-endothermic-vs.-exothermic/chem-6.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.6": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/captions.vtt",
     "title": "Enthalpy of Reaction",
-    "seconds": 282
+    "seconds": 282,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.6-enthalpy-of-reaction/chem-6.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.5": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/captions.vtt",
     "title": "Energy of Phase Changes",
-    "seconds": 329
+    "seconds": 329,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.5-energy-of-phase-changes/chem-6.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.7": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/captions.vtt",
     "title": "Bond Enthalpies",
-    "seconds": 331
+    "seconds": 331,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.7-bond-enthalpies/chem-6.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.1": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/captions.vtt",
     "title": "What Is Equilibrium?",
-    "seconds": 264
+    "seconds": 264,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.1-what-is-equilibrium/chem-7.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.8": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/captions.vtt",
     "title": "Enthalpy of Formation",
-    "seconds": 324
+    "seconds": 324,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.8-enthalpy-of-formation/chem-6.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-6.9": {
     "src": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.mp4",
     "poster": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/poster.jpg",
     "captions": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/captions.vtt",
     "title": "Hess's Law",
-    "seconds": 351
+    "seconds": 351,
+    "voices": {
+      "kore": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u6-thermochemistry/chem-6.9-hess-s-law/chem-6.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.6": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/captions.vtt",
     "title": "Manipulating K",
-    "seconds": 269
+    "seconds": 269,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.6-manipulating-k/chem-7.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.3": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/captions.vtt",
     "title": "Writing K and Q",
-    "seconds": 263
+    "seconds": 263,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.3-writing-k-and-q/chem-7.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.4": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/captions.vtt",
     "title": "Calculating K & What Its Size Means",
-    "seconds": 293
+    "seconds": 293,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.4-calculating-k-and-what-its-size-means/chem-7.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.8": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/captions.vtt",
     "title": "Particle Diagrams of Equilibrium",
-    "seconds": 264
+    "seconds": 264,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.8-particle-diagrams-of-equilibrium/chem-7.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.7": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/captions.vtt",
     "title": "Q vs. K & ICE Tables",
-    "seconds": 299
+    "seconds": 299,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.7-q-vs.-k-and-ice-tables/chem-7.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.9": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/captions.vtt",
     "title": "Le Châtelier's Principle",
-    "seconds": 329
+    "seconds": 329,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.9-le-ch-telier-s-principle/chem-7.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.12": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/captions.vtt",
     "title": "The Common-Ion Effect",
-    "seconds": 286
+    "seconds": 286,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.12-the-common-ion-effect/chem-7.12.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.1": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/captions.vtt",
     "title": "pH, pOH & Water",
-    "seconds": 290
+    "seconds": 290,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.1-ph-poh-and-water/chem-8.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-7.11": {
     "src": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.mp4",
     "poster": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/poster.jpg",
     "captions": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/captions.vtt",
     "title": "Solubility Equilibria (Ksp)",
-    "seconds": 312
+    "seconds": 312,
+    "voices": {
+      "kore": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u7-equilibrium/chem-7.11-solubility-equilibria-ksp/chem-7.11.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.3b": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/captions.vtt",
     "title": "Weak Bases, Kb & Ka × Kb = Kw",
-    "seconds": 290
+    "seconds": 290,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.3b-weak-bases-kb-and-ka-kb-kw/chem-8.3b.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.3a": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/captions.vtt",
     "title": "Weak Acids & Ka",
-    "seconds": 296
+    "seconds": 296,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.3a-weak-acids-and-ka/chem-8.3a.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.2": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/captions.vtt",
     "title": "Strong Acids & Strong Bases",
-    "seconds": 337
+    "seconds": 337,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.2-strong-acids-and-strong-bases/chem-8.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.4": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/captions.vtt",
     "title": "Mixing Acids & Bases",
-    "seconds": 319
+    "seconds": 319,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.4-mixing-acids-and-bases/chem-8.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.6": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/captions.vtt",
     "title": "Structure & Acid Strength",
-    "seconds": 319
+    "seconds": 319,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.6-structure-and-acid-strength/chem-8.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.8": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/captions.vtt",
     "title": "Buffers: How They Work",
-    "seconds": 295
+    "seconds": 295,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.8-buffers-how-they-work/chem-8.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.7": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/captions.vtt",
     "title": "pH vs. pKa & Indicators",
-    "seconds": 269
+    "seconds": 269,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.7-ph-vs.-pka-and-indicators/chem-8.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.9": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/captions.vtt",
     "title": "Henderson–Hasselbalch",
-    "seconds": 276
+    "seconds": 276,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.9-henderson-hasselbalch/chem-8.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.10": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/captions.vtt",
     "title": "Buffer Capacity",
-    "seconds": 281
+    "seconds": 281,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.10-buffer-capacity/chem-8.10.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.5": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/captions.vtt",
     "title": "Titration Curves",
-    "seconds": 337
+    "seconds": 337,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.5-titration-curves/chem-8.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-8.11": {
     "src": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.mp4",
     "poster": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/poster.jpg",
     "captions": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/captions.vtt",
     "title": "pH & Solubility",
-    "seconds": 256
+    "seconds": 256,
+    "voices": {
+      "kore": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u8-acids-and-bases/chem-8.11-ph-and-solubility/chem-8.11.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.1": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/captions.vtt",
     "title": "Introduction to Entropy",
-    "seconds": 248
+    "seconds": 248,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.1-introduction-to-entropy/chem-9.1.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.2": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/captions.vtt",
     "title": "Calculating ΔS°",
-    "seconds": 287
+    "seconds": 287,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.2-calculating-s/chem-9.2.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.4": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/captions.vtt",
     "title": "Thermodynamic vs. Kinetic Control",
-    "seconds": 282
+    "seconds": 282,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.4-thermodynamic-vs.-kinetic-control/chem-9.4.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.3": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/captions.vtt",
     "title": "Gibbs Free Energy & Favorability",
-    "seconds": 327
+    "seconds": 327,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.3-gibbs-free-energy-and-favorability/chem-9.3.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.5": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/captions.vtt",
     "title": "Free Energy & Equilibrium",
-    "seconds": 266
+    "seconds": 266,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.5-free-energy-and-equilibrium/chem-9.5.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.8": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/captions.vtt",
     "title": "Galvanic & Electrolytic Cells",
-    "seconds": 283
+    "seconds": 283,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.8-galvanic-and-electrolytic-cells/chem-9.8.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.11": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/captions.vtt",
     "title": "Electrolysis & Faraday's Law",
-    "seconds": 263
+    "seconds": 263,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.11-electrolysis-and-faraday-s-law/chem-9.11.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.9": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/captions.vtt",
     "title": "Cell Potential & Free Energy",
-    "seconds": 268
+    "seconds": 268,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.9-cell-potential-and-free-energy/chem-9.9.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.6": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/captions.vtt",
     "title": "Free Energy of Dissolution",
-    "seconds": 259
+    "seconds": 259,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.6-free-energy-of-dissolution/chem-9.6.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.7": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/captions.vtt",
     "title": "Coupled Reactions",
-    "seconds": 254
+    "seconds": 254,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.7-coupled-reactions/chem-9.7.kokoro-am-fenrir.mp4"
+    }
   },
   "chem-9.10": {
     "src": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.mp4",
     "poster": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/poster.jpg",
     "captions": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/captions.vtt",
     "title": "Cell Potential Under Nonstandard Conditions",
-    "seconds": 275
+    "seconds": 275,
+    "voices": {
+      "kore": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.gemini-kore.mp4",
+      "heart": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/chem-u9-thermodynamics-and-electrochemistry/chem-9.10-cell-potential-under-nonstandard-conditions/chem-9.10.kokoro-am-fenrir.mp4"
+    }
+  },
+  "stats-1.2": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.2-variables-parameters-and-statistics/stats-1.2.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.2-variables-parameters-and-statistics/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.2-variables-parameters-and-statistics/captions.vtt",
+    "title": "Variables, Parameters & Statistics",
+    "seconds": 248,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.2-variables-parameters-and-statistics/stats-1.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.2-variables-parameters-and-statistics/stats-1.2.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.2-variables-parameters-and-statistics/stats-1.2.gemini-kore.mp4"
+    }
+  },
+  "stats-1.3": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.3-one-categorical-variable-tables-and-graphs/stats-1.3.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.3-one-categorical-variable-tables-and-graphs/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.3-one-categorical-variable-tables-and-graphs/captions.vtt",
+    "title": "One Categorical Variable: Tables & Graphs",
+    "seconds": 220,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.3-one-categorical-variable-tables-and-graphs/stats-1.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.3-one-categorical-variable-tables-and-graphs/stats-1.3.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.3-one-categorical-variable-tables-and-graphs/stats-1.3.gemini-kore.mp4"
+    }
+  },
+  "stats-1.4": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.4-graphing-one-quantitative-variable/stats-1.4.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.4-graphing-one-quantitative-variable/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.4-graphing-one-quantitative-variable/captions.vtt",
+    "title": "Graphing One Quantitative Variable",
+    "seconds": 184,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.4-graphing-one-quantitative-variable/stats-1.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.4-graphing-one-quantitative-variable/stats-1.4.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.4-graphing-one-quantitative-variable/stats-1.4.gemini-kore.mp4"
+    }
+  },
+  "stats-1.5": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.5-describing-a-distribution/stats-1.5.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.5-describing-a-distribution/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.5-describing-a-distribution/captions.vtt",
+    "title": "Describing a Distribution",
+    "seconds": 231,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.5-describing-a-distribution/stats-1.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.5-describing-a-distribution/stats-1.5.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.5-describing-a-distribution/stats-1.5.gemini-kore.mp4"
+    }
+  },
+  "stats-1.6": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.6-investigative-questions-and-types-of-studies/stats-1.6.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.6-investigative-questions-and-types-of-studies/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.6-investigative-questions-and-types-of-studies/captions.vtt",
+    "title": "Investigative Questions & Types of Studies",
+    "seconds": 287,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.6-investigative-questions-and-types-of-studies/stats-1.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.6-investigative-questions-and-types-of-studies/stats-1.6.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.6-investigative-questions-and-types-of-studies/stats-1.6.gemini-kore.mp4"
+    }
+  },
+  "stats-1.7": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.7-center-and-position-mean-median-quartiles/stats-1.7.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.7-center-and-position-mean-median-quartiles/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.7-center-and-position-mean-median-quartiles/captions.vtt",
+    "title": "Center & Position: Mean, Median, Quartiles",
+    "seconds": 210,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.7-center-and-position-mean-median-quartiles/stats-1.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.7-center-and-position-mean-median-quartiles/stats-1.7.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.7-center-and-position-mean-median-quartiles/stats-1.7.gemini-kore.mp4"
+    }
+  },
+  "stats-1.8": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.8-measuring-spread-range-iqr-and-sd/stats-1.8.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.8-measuring-spread-range-iqr-and-sd/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.8-measuring-spread-range-iqr-and-sd/captions.vtt",
+    "title": "Measuring Spread: Range, IQR & SD",
+    "seconds": 202,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.8-measuring-spread-range-iqr-and-sd/stats-1.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.8-measuring-spread-range-iqr-and-sd/stats-1.8.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.8-measuring-spread-range-iqr-and-sd/stats-1.8.gemini-kore.mp4"
+    }
+  },
+  "stats-1.9": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.9-outliers-resistance-and-changing-units/stats-1.9.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.9-outliers-resistance-and-changing-units/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.9-outliers-resistance-and-changing-units/captions.vtt",
+    "title": "Outliers, Resistance & Changing Units",
+    "seconds": 254,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.9-outliers-resistance-and-changing-units/stats-1.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.9-outliers-resistance-and-changing-units/stats-1.9.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.9-outliers-resistance-and-changing-units/stats-1.9.gemini-kore.mp4"
+    }
+  },
+  "stats-1.10": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.10-boxplots-mean-vs.-median-and-skew/stats-1.10.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.10-boxplots-mean-vs.-median-and-skew/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.10-boxplots-mean-vs.-median-and-skew/captions.vtt",
+    "title": "Boxplots, Mean vs. Median & Skew",
+    "seconds": 213,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.10-boxplots-mean-vs.-median-and-skew/stats-1.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.10-boxplots-mean-vs.-median-and-skew/stats-1.10.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.10-boxplots-mean-vs.-median-and-skew/stats-1.10.gemini-kore.mp4"
+    }
+  },
+  "stats-1.11": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.11-comparing-distributions/stats-1.11.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.11-comparing-distributions/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.11-comparing-distributions/captions.vtt",
+    "title": "Comparing Distributions",
+    "seconds": 202,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.11-comparing-distributions/stats-1.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.11-comparing-distributions/stats-1.11.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.11-comparing-distributions/stats-1.11.gemini-kore.mp4"
+    }
+  },
+  "stats-1.12": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.12-random-sampling-methods/stats-1.12.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.12-random-sampling-methods/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.12-random-sampling-methods/captions.vtt",
+    "title": "Random Sampling Methods",
+    "seconds": 233,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.12-random-sampling-methods/stats-1.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.12-random-sampling-methods/stats-1.12.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.12-random-sampling-methods/stats-1.12.gemini-kore.mp4"
+    }
+  },
+  "stats-1.13": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.13-bias-in-sampling/stats-1.13.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.13-bias-in-sampling/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.13-bias-in-sampling/captions.vtt",
+    "title": "Bias in Sampling",
+    "seconds": 217,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.13-bias-in-sampling/stats-1.13.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.13-bias-in-sampling/stats-1.13.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.13-bias-in-sampling/stats-1.13.gemini-kore.mp4"
+    }
+  },
+  "stats-1.14": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.14-well-designed-experiments/stats-1.14.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.14-well-designed-experiments/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.14-well-designed-experiments/captions.vtt",
+    "title": "Well-Designed Experiments",
+    "seconds": 245,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.14-well-designed-experiments/stats-1.14.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.14-well-designed-experiments/stats-1.14.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.14-well-designed-experiments/stats-1.14.gemini-kore.mp4"
+    }
+  },
+  "stats-1.15": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.15-z-scores-and-relative-position/stats-1.15.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.15-z-scores-and-relative-position/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.15-z-scores-and-relative-position/captions.vtt",
+    "title": "z-Scores & Relative Position",
+    "seconds": 188,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.15-z-scores-and-relative-position/stats-1.15.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.15-z-scores-and-relative-position/stats-1.15.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.15-z-scores-and-relative-position/stats-1.15.gemini-kore.mp4"
+    }
+  },
+  "stats-1.16": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.16-generalizing-and-confounding/stats-1.16.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.16-generalizing-and-confounding/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.16-generalizing-and-confounding/captions.vtt",
+    "title": "Generalizing & Confounding",
+    "seconds": 204,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.16-generalizing-and-confounding/stats-1.16.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.16-generalizing-and-confounding/stats-1.16.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.16-generalizing-and-confounding/stats-1.16.gemini-kore.mp4"
+    }
+  },
+  "stats-1.17": {
+    "src": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.17-experimental-designs-blocks-and-matched-pairs/stats-1.17.mp4",
+    "poster": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.17-experimental-designs-blocks-and-matched-pairs/poster.jpg",
+    "captions": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.17-experimental-designs-blocks-and-matched-pairs/captions.vtt",
+    "title": "Experimental Designs: Blocks & Matched Pairs",
+    "seconds": 204,
+    "voices": {
+      "heart": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.17-experimental-designs-blocks-and-matched-pairs/stats-1.17.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.17-experimental-designs-blocks-and-matched-pairs/stats-1.17.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u1-exploring-one-variable-data-and-collecting-data/stats-1.17-experimental-designs-blocks-and-matched-pairs/stats-1.17.gemini-kore.mp4"
+    }
+  },
+  "stats-0.1": {
+    "src": "media/videos/stats-u0-statistics-toolkit/stats-0.1-percents-proportions-and-rounding/stats-0.1.mp4",
+    "poster": "media/videos/stats-u0-statistics-toolkit/stats-0.1-percents-proportions-and-rounding/poster.jpg",
+    "captions": "media/videos/stats-u0-statistics-toolkit/stats-0.1-percents-proportions-and-rounding/captions.vtt",
+    "title": "Percents, Proportions & Rounding",
+    "seconds": 185,
+    "voices": {
+      "heart": "media/videos/stats-u0-statistics-toolkit/stats-0.1-percents-proportions-and-rounding/stats-0.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u0-statistics-toolkit/stats-0.1-percents-proportions-and-rounding/stats-0.1.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u0-statistics-toolkit/stats-0.1-percents-proportions-and-rounding/stats-0.1.gemini-kore.mp4"
+    }
+  },
+  "stats-0.2": {
+    "src": "media/videos/stats-u0-statistics-toolkit/stats-0.2-square-roots-order-of-operations-and/stats-0.2.mp4",
+    "poster": "media/videos/stats-u0-statistics-toolkit/stats-0.2-square-roots-order-of-operations-and/poster.jpg",
+    "captions": "media/videos/stats-u0-statistics-toolkit/stats-0.2-square-roots-order-of-operations-and/captions.vtt",
+    "title": "Square Roots, Order of Operations & Σ",
+    "seconds": 200,
+    "voices": {
+      "heart": "media/videos/stats-u0-statistics-toolkit/stats-0.2-square-roots-order-of-operations-and/stats-0.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u0-statistics-toolkit/stats-0.2-square-roots-order-of-operations-and/stats-0.2.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u0-statistics-toolkit/stats-0.2-square-roots-order-of-operations-and/stats-0.2.gemini-kore.mp4"
+    }
+  },
+  "stats-0.3": {
+    "src": "media/videos/stats-u0-statistics-toolkit/stats-0.3-lines-slope-and-intercept/stats-0.3.mp4",
+    "poster": "media/videos/stats-u0-statistics-toolkit/stats-0.3-lines-slope-and-intercept/poster.jpg",
+    "captions": "media/videos/stats-u0-statistics-toolkit/stats-0.3-lines-slope-and-intercept/captions.vtt",
+    "title": "Lines: Slope & Intercept",
+    "seconds": 177,
+    "voices": {
+      "heart": "media/videos/stats-u0-statistics-toolkit/stats-0.3-lines-slope-and-intercept/stats-0.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u0-statistics-toolkit/stats-0.3-lines-slope-and-intercept/stats-0.3.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u0-statistics-toolkit/stats-0.3-lines-slope-and-intercept/stats-0.3.gemini-kore.mp4"
+    }
+  },
+  "stats-2.1": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.1-two-way-tables-and-graphs/stats-2.1.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.1-two-way-tables-and-graphs/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.1-two-way-tables-and-graphs/captions.vtt",
+    "title": "Two-Way Tables & Graphs",
+    "seconds": 195,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.1-two-way-tables-and-graphs/stats-2.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.1-two-way-tables-and-graphs/stats-2.1.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.1-two-way-tables-and-graphs/stats-2.1.gemini-kore.mp4"
+    }
+  },
+  "stats-2.2": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.2-joint-marginal-and-conditional/stats-2.2.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.2-joint-marginal-and-conditional/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.2-joint-marginal-and-conditional/captions.vtt",
+    "title": "Joint, Marginal & Conditional",
+    "seconds": 176,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.2-joint-marginal-and-conditional/stats-2.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.2-joint-marginal-and-conditional/stats-2.2.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.2-joint-marginal-and-conditional/stats-2.2.gemini-kore.mp4"
+    }
+  },
+  "stats-2.3": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.3-simulation-and-the-law-of-large-numbers/stats-2.3.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.3-simulation-and-the-law-of-large-numbers/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.3-simulation-and-the-law-of-large-numbers/captions.vtt",
+    "title": "Simulation & the Law of Large Numbers",
+    "seconds": 199,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.3-simulation-and-the-law-of-large-numbers/stats-2.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.3-simulation-and-the-law-of-large-numbers/stats-2.3.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.3-simulation-and-the-law-of-large-numbers/stats-2.3.gemini-kore.mp4"
+    }
+  },
+  "stats-2.4": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.4-probability-basics-and-complements/stats-2.4.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.4-probability-basics-and-complements/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.4-probability-basics-and-complements/captions.vtt",
+    "title": "Probability Basics & Complements",
+    "seconds": 178,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.4-probability-basics-and-complements/stats-2.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.4-probability-basics-and-complements/stats-2.4.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.4-probability-basics-and-complements/stats-2.4.gemini-kore.mp4"
+    }
+  },
+  "stats-2.5": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.5-mutually-exclusive-events/stats-2.5.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.5-mutually-exclusive-events/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.5-mutually-exclusive-events/captions.vtt",
+    "title": "Mutually Exclusive Events",
+    "seconds": 166,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.5-mutually-exclusive-events/stats-2.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.5-mutually-exclusive-events/stats-2.5.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.5-mutually-exclusive-events/stats-2.5.gemini-kore.mp4"
+    }
+  },
+  "stats-2.6": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.6-conditional-probability/stats-2.6.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.6-conditional-probability/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.6-conditional-probability/captions.vtt",
+    "title": "Conditional Probability",
+    "seconds": 207,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.6-conditional-probability/stats-2.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.6-conditional-probability/stats-2.6.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.6-conditional-probability/stats-2.6.gemini-kore.mp4"
+    }
+  },
+  "stats-2.7": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.7-independence-and-or/stats-2.7.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.7-independence-and-or/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.7-independence-and-or/captions.vtt",
+    "title": "Independence & \"Or\"",
+    "seconds": 207,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.7-independence-and-or/stats-2.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.7-independence-and-or/stats-2.7.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.7-independence-and-or/stats-2.7.gemini-kore.mp4"
+    }
+  },
+  "stats-2.8": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.8-random-variables-and-distributions/stats-2.8.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.8-random-variables-and-distributions/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.8-random-variables-and-distributions/captions.vtt",
+    "title": "Random Variables & Distributions",
+    "seconds": 160,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.8-random-variables-and-distributions/stats-2.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.8-random-variables-and-distributions/stats-2.8.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.8-random-variables-and-distributions/stats-2.8.gemini-kore.mp4"
+    }
+  },
+  "stats-2.9": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.9-mean-and-sd-of-a-random-variable/stats-2.9.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.9-mean-and-sd-of-a-random-variable/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.9-mean-and-sd-of-a-random-variable/captions.vtt",
+    "title": "Mean & SD of a Random Variable",
+    "seconds": 191,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.9-mean-and-sd-of-a-random-variable/stats-2.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.9-mean-and-sd-of-a-random-variable/stats-2.9.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.9-mean-and-sd-of-a-random-variable/stats-2.9.gemini-kore.mp4"
+    }
+  },
+  "stats-2.10": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.10-binomial-setting-mean-and-sd/stats-2.10.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.10-binomial-setting-mean-and-sd/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.10-binomial-setting-mean-and-sd/captions.vtt",
+    "title": "Binomial Setting, Mean & SD",
+    "seconds": 201,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.10-binomial-setting-mean-and-sd/stats-2.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.10-binomial-setting-mean-and-sd/stats-2.10.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.10-binomial-setting-mean-and-sd/stats-2.10.gemini-kore.mp4"
+    }
+  },
+  "stats-2.11": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.11-binomial-probabilities/stats-2.11.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.11-binomial-probabilities/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.11-binomial-probabilities/captions.vtt",
+    "title": "Binomial Probabilities",
+    "seconds": 210,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.11-binomial-probabilities/stats-2.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.11-binomial-probabilities/stats-2.11.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.11-binomial-probabilities/stats-2.11.gemini-kore.mp4"
+    }
+  },
+  "stats-2.12": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.12-the-normal-curve-and-the-empirical-rule/stats-2.12.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.12-the-normal-curve-and-the-empirical-rule/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.12-the-normal-curve-and-the-empirical-rule/captions.vtt",
+    "title": "The Normal Curve & the Empirical Rule",
+    "seconds": 187,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.12-the-normal-curve-and-the-empirical-rule/stats-2.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.12-the-normal-curve-and-the-empirical-rule/stats-2.12.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.12-the-normal-curve-and-the-empirical-rule/stats-2.12.gemini-kore.mp4"
+    }
+  },
+  "stats-2.13": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.13-normal-calculations-areas-and-cutoffs/stats-2.13.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.13-normal-calculations-areas-and-cutoffs/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.13-normal-calculations-areas-and-cutoffs/captions.vtt",
+    "title": "Normal Calculations: Areas & Cutoffs",
+    "seconds": 218,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.13-normal-calculations-areas-and-cutoffs/stats-2.13.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.13-normal-calculations-areas-and-cutoffs/stats-2.13.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.13-normal-calculations-areas-and-cutoffs/stats-2.13.gemini-kore.mp4"
+    }
+  },
+  "stats-2.14": {
+    "src": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.14-sampling-distributions-and-the-clt/stats-2.14.mp4",
+    "poster": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.14-sampling-distributions-and-the-clt/poster.jpg",
+    "captions": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.14-sampling-distributions-and-the-clt/captions.vtt",
+    "title": "Sampling Distributions & the CLT",
+    "seconds": 216,
+    "voices": {
+      "heart": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.14-sampling-distributions-and-the-clt/stats-2.14.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.14-sampling-distributions-and-the-clt/stats-2.14.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u2-probability-random-variables-and-probability-distributions/stats-2.14-sampling-distributions-and-the-clt/stats-2.14.gemini-kore.mp4"
+    }
+  },
+  "stats-3.1": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.1-estimators-and-bias/stats-3.1.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.1-estimators-and-bias/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.1-estimators-and-bias/captions.vtt",
+    "title": "Estimators & Bias",
+    "seconds": 180,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.1-estimators-and-bias/stats-3.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.1-estimators-and-bias/stats-3.1.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.1-estimators-and-bias/stats-3.1.gemini-kore.mp4"
+    }
+  },
+  "stats-3.2": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.2-the-sampling-distribution-of-p/stats-3.2.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.2-the-sampling-distribution-of-p/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.2-the-sampling-distribution-of-p/captions.vtt",
+    "title": "The Sampling Distribution of p̂",
+    "seconds": 220,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.2-the-sampling-distribution-of-p/stats-3.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.2-the-sampling-distribution-of-p/stats-3.2.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.2-the-sampling-distribution-of-p/stats-3.2.gemini-kore.mp4"
+    }
+  },
+  "stats-3.3": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.3-confidence-intervals-for-p-setup/stats-3.3.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.3-confidence-intervals-for-p-setup/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.3-confidence-intervals-for-p-setup/captions.vtt",
+    "title": "Confidence Intervals for p: Setup",
+    "seconds": 210,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.3-confidence-intervals-for-p-setup/stats-3.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.3-confidence-intervals-for-p-setup/stats-3.3.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.3-confidence-intervals-for-p-setup/stats-3.3.gemini-kore.mp4"
+    }
+  },
+  "stats-3.4": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.4-building-the-interval-se-and-sample-size/stats-3.4.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.4-building-the-interval-se-and-sample-size/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.4-building-the-interval-se-and-sample-size/captions.vtt",
+    "title": "Building the Interval, SE & Sample Size",
+    "seconds": 268,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.4-building-the-interval-se-and-sample-size/stats-3.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.4-building-the-interval-se-and-sample-size/stats-3.4.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.4-building-the-interval-se-and-sample-size/stats-3.4.gemini-kore.mp4"
+    }
+  },
+  "stats-3.5": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.5-interpreting-confidence-intervals/stats-3.5.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.5-interpreting-confidence-intervals/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.5-interpreting-confidence-intervals/captions.vtt",
+    "title": "Interpreting Confidence Intervals",
+    "seconds": 217,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.5-interpreting-confidence-intervals/stats-3.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.5-interpreting-confidence-intervals/stats-3.5.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.5-interpreting-confidence-intervals/stats-3.5.gemini-kore.mp4"
+    }
+  },
+  "stats-3.6": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.6-setting-up-a-test-for-p/stats-3.6.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.6-setting-up-a-test-for-p/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.6-setting-up-a-test-for-p/captions.vtt",
+    "title": "Setting Up a Test for p",
+    "seconds": 234,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.6-setting-up-a-test-for-p/stats-3.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.6-setting-up-a-test-for-p/stats-3.6.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.6-setting-up-a-test-for-p/stats-3.6.gemini-kore.mp4"
+    }
+  },
+  "stats-3.7": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.7-what-a-p-value-means/stats-3.7.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.7-what-a-p-value-means/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.7-what-a-p-value-means/captions.vtt",
+    "title": "What a p-Value Means",
+    "seconds": 220,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.7-what-a-p-value-means/stats-3.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.7-what-a-p-value-means/stats-3.7.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.7-what-a-p-value-means/stats-3.7.gemini-kore.mp4"
+    }
+  },
+  "stats-3.8": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.8-carrying-out-a-one-proportion-z-test/stats-3.8.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.8-carrying-out-a-one-proportion-z-test/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.8-carrying-out-a-one-proportion-z-test/captions.vtt",
+    "title": "Carrying Out a One-Proportion z-Test",
+    "seconds": 280,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.8-carrying-out-a-one-proportion-z-test/stats-3.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.8-carrying-out-a-one-proportion-z-test/stats-3.8.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.8-carrying-out-a-one-proportion-z-test/stats-3.8.gemini-kore.mp4"
+    }
+  },
+  "stats-3.9": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.9-type-i-and-type-ii-errors-power/stats-3.9.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.9-type-i-and-type-ii-errors-power/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.9-type-i-and-type-ii-errors-power/captions.vtt",
+    "title": "Type I & Type II Errors, Power",
+    "seconds": 242,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.9-type-i-and-type-ii-errors-power/stats-3.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.9-type-i-and-type-ii-errors-power/stats-3.9.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.9-type-i-and-type-ii-errors-power/stats-3.9.gemini-kore.mp4"
+    }
+  },
+  "stats-3.10": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.10-sampling-distribution-of-p-p/stats-3.10.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.10-sampling-distribution-of-p-p/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.10-sampling-distribution-of-p-p/captions.vtt",
+    "title": "Sampling Distribution of p̂₁ − p̂₂",
+    "seconds": 252,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.10-sampling-distribution-of-p-p/stats-3.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.10-sampling-distribution-of-p-p/stats-3.10.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.10-sampling-distribution-of-p-p/stats-3.10.gemini-kore.mp4"
+    }
+  },
+  "stats-3.11": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.11-two-proportion-z-interval/stats-3.11.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.11-two-proportion-z-interval/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.11-two-proportion-z-interval/captions.vtt",
+    "title": "Two-Proportion z-Interval",
+    "seconds": 271,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.11-two-proportion-z-interval/stats-3.11.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.11-two-proportion-z-interval/stats-3.11.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.11-two-proportion-z-interval/stats-3.11.gemini-kore.mp4"
+    }
+  },
+  "stats-3.12": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.12-two-proportion-z-test/stats-3.12.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.12-two-proportion-z-test/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.12-two-proportion-z-test/captions.vtt",
+    "title": "Two-Proportion z-Test",
+    "seconds": 265,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.12-two-proportion-z-test/stats-3.12.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.12-two-proportion-z-test/stats-3.12.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.12-two-proportion-z-test/stats-3.12.gemini-kore.mp4"
+    }
+  },
+  "stats-3.13": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.13-chi-square-homogeneity-or-independence/stats-3.13.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.13-chi-square-homogeneity-or-independence/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.13-chi-square-homogeneity-or-independence/captions.vtt",
+    "title": "Chi-Square: Homogeneity or Independence?",
+    "seconds": 222,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.13-chi-square-homogeneity-or-independence/stats-3.13.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.13-chi-square-homogeneity-or-independence/stats-3.13.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.13-chi-square-homogeneity-or-independence/stats-3.13.gemini-kore.mp4"
+    }
+  },
+  "stats-3.14": {
+    "src": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.14-carrying-out-a-chi-square-test/stats-3.14.mp4",
+    "poster": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.14-carrying-out-a-chi-square-test/poster.jpg",
+    "captions": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.14-carrying-out-a-chi-square-test/captions.vtt",
+    "title": "Carrying Out a Chi-Square Test",
+    "seconds": 235,
+    "voices": {
+      "heart": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.14-carrying-out-a-chi-square-test/stats-3.14.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.14-carrying-out-a-chi-square-test/stats-3.14.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u3-inference-for-categorical-data-proportions/stats-3.14-carrying-out-a-chi-square-test/stats-3.14.gemini-kore.mp4"
+    }
+  },
+  "stats-4.1": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.1-the-sampling-distribution-of-x/stats-4.1.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.1-the-sampling-distribution-of-x/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.1-the-sampling-distribution-of-x/captions.vtt",
+    "title": "The Sampling Distribution of x̄",
+    "seconds": 208,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.1-the-sampling-distribution-of-x/stats-4.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.1-the-sampling-distribution-of-x/stats-4.1.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.1-the-sampling-distribution-of-x/stats-4.1.gemini-kore.mp4"
+    }
+  },
+  "stats-4.2": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.2-t-distributions-and-the-one-sample-t-interval/stats-4.2.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.2-t-distributions-and-the-one-sample-t-interval/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.2-t-distributions-and-the-one-sample-t-interval/captions.vtt",
+    "title": "t-Distributions & the One-Sample t-Interval",
+    "seconds": 264,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.2-t-distributions-and-the-one-sample-t-interval/stats-4.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.2-t-distributions-and-the-one-sample-t-interval/stats-4.2.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.2-t-distributions-and-the-one-sample-t-interval/stats-4.2.gemini-kore.mp4"
+    }
+  },
+  "stats-4.3": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.3-matched-pairs-intervals/stats-4.3.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.3-matched-pairs-intervals/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.3-matched-pairs-intervals/captions.vtt",
+    "title": "Matched Pairs Intervals",
+    "seconds": 225,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.3-matched-pairs-intervals/stats-4.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.3-matched-pairs-intervals/stats-4.3.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.3-matched-pairs-intervals/stats-4.3.gemini-kore.mp4"
+    }
+  },
+  "stats-4.4": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.4-interpreting-t-intervals/stats-4.4.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.4-interpreting-t-intervals/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.4-interpreting-t-intervals/captions.vtt",
+    "title": "Interpreting t-Intervals",
+    "seconds": 220,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.4-interpreting-t-intervals/stats-4.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.4-interpreting-t-intervals/stats-4.4.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.4-interpreting-t-intervals/stats-4.4.gemini-kore.mp4"
+    }
+  },
+  "stats-4.5": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.5-setting-up-a-t-test/stats-4.5.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.5-setting-up-a-t-test/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.5-setting-up-a-t-test/captions.vtt",
+    "title": "Setting Up a t-Test",
+    "seconds": 215,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.5-setting-up-a-t-test/stats-4.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.5-setting-up-a-t-test/stats-4.5.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.5-setting-up-a-t-test/stats-4.5.gemini-kore.mp4"
+    }
+  },
+  "stats-4.6": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.6-carrying-out-a-t-test/stats-4.6.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.6-carrying-out-a-t-test/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.6-carrying-out-a-t-test/captions.vtt",
+    "title": "Carrying Out a t-Test",
+    "seconds": 229,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.6-carrying-out-a-t-test/stats-4.6.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.6-carrying-out-a-t-test/stats-4.6.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.6-carrying-out-a-t-test/stats-4.6.gemini-kore.mp4"
+    }
+  },
+  "stats-4.7": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.7-sampling-distribution-of-x-x/stats-4.7.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.7-sampling-distribution-of-x-x/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.7-sampling-distribution-of-x-x/captions.vtt",
+    "title": "Sampling Distribution of x̄₁ − x̄₂",
+    "seconds": 215,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.7-sampling-distribution-of-x-x/stats-4.7.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.7-sampling-distribution-of-x-x/stats-4.7.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.7-sampling-distribution-of-x-x/stats-4.7.gemini-kore.mp4"
+    }
+  },
+  "stats-4.8": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.8-two-sample-t-interval/stats-4.8.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.8-two-sample-t-interval/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.8-two-sample-t-interval/captions.vtt",
+    "title": "Two-Sample t-Interval",
+    "seconds": 263,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.8-two-sample-t-interval/stats-4.8.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.8-two-sample-t-interval/stats-4.8.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.8-two-sample-t-interval/stats-4.8.gemini-kore.mp4"
+    }
+  },
+  "stats-4.9": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.9-two-sample-t-test/stats-4.9.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.9-two-sample-t-test/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.9-two-sample-t-test/captions.vtt",
+    "title": "Two-Sample t-Test",
+    "seconds": 247,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.9-two-sample-t-test/stats-4.9.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.9-two-sample-t-test/stats-4.9.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.9-two-sample-t-test/stats-4.9.gemini-kore.mp4"
+    }
+  },
+  "stats-4.10": {
+    "src": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.10-which-procedure/stats-4.10.mp4",
+    "poster": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.10-which-procedure/poster.jpg",
+    "captions": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.10-which-procedure/captions.vtt",
+    "title": "Which Procedure?",
+    "seconds": 210,
+    "voices": {
+      "heart": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.10-which-procedure/stats-4.10.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.10-which-procedure/stats-4.10.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u4-inference-for-quantitative-data-means/stats-4.10-which-procedure/stats-4.10.gemini-kore.mp4"
+    }
+  },
+  "stats-5.1": {
+    "src": "media/videos/stats-u5-regression-analysis/stats-5.1-scatterplots/stats-5.1.mp4",
+    "poster": "media/videos/stats-u5-regression-analysis/stats-5.1-scatterplots/poster.jpg",
+    "captions": "media/videos/stats-u5-regression-analysis/stats-5.1-scatterplots/captions.vtt",
+    "title": "Scatterplots",
+    "seconds": 189,
+    "voices": {
+      "heart": "media/videos/stats-u5-regression-analysis/stats-5.1-scatterplots/stats-5.1.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u5-regression-analysis/stats-5.1-scatterplots/stats-5.1.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u5-regression-analysis/stats-5.1-scatterplots/stats-5.1.gemini-kore.mp4"
+    }
+  },
+  "stats-5.2": {
+    "src": "media/videos/stats-u5-regression-analysis/stats-5.2-correlation/stats-5.2.mp4",
+    "poster": "media/videos/stats-u5-regression-analysis/stats-5.2-correlation/poster.jpg",
+    "captions": "media/videos/stats-u5-regression-analysis/stats-5.2-correlation/captions.vtt",
+    "title": "Correlation",
+    "seconds": 203,
+    "voices": {
+      "heart": "media/videos/stats-u5-regression-analysis/stats-5.2-correlation/stats-5.2.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u5-regression-analysis/stats-5.2-correlation/stats-5.2.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u5-regression-analysis/stats-5.2-correlation/stats-5.2.gemini-kore.mp4"
+    }
+  },
+  "stats-5.3": {
+    "src": "media/videos/stats-u5-regression-analysis/stats-5.3-linear-models-and-extrapolation/stats-5.3.mp4",
+    "poster": "media/videos/stats-u5-regression-analysis/stats-5.3-linear-models-and-extrapolation/poster.jpg",
+    "captions": "media/videos/stats-u5-regression-analysis/stats-5.3-linear-models-and-extrapolation/captions.vtt",
+    "title": "Linear Models & Extrapolation",
+    "seconds": 183,
+    "voices": {
+      "heart": "media/videos/stats-u5-regression-analysis/stats-5.3-linear-models-and-extrapolation/stats-5.3.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u5-regression-analysis/stats-5.3-linear-models-and-extrapolation/stats-5.3.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u5-regression-analysis/stats-5.3-linear-models-and-extrapolation/stats-5.3.gemini-kore.mp4"
+    }
+  },
+  "stats-5.4": {
+    "src": "media/videos/stats-u5-regression-analysis/stats-5.4-residuals-and-residual-plots/stats-5.4.mp4",
+    "poster": "media/videos/stats-u5-regression-analysis/stats-5.4-residuals-and-residual-plots/poster.jpg",
+    "captions": "media/videos/stats-u5-regression-analysis/stats-5.4-residuals-and-residual-plots/captions.vtt",
+    "title": "Residuals & Residual Plots",
+    "seconds": 198,
+    "voices": {
+      "heart": "media/videos/stats-u5-regression-analysis/stats-5.4-residuals-and-residual-plots/stats-5.4.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u5-regression-analysis/stats-5.4-residuals-and-residual-plots/stats-5.4.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u5-regression-analysis/stats-5.4-residuals-and-residual-plots/stats-5.4.gemini-kore.mp4"
+    }
+  },
+  "stats-5.5": {
+    "src": "media/videos/stats-u5-regression-analysis/stats-5.5-least-squares-regression-and-r/stats-5.5.mp4",
+    "poster": "media/videos/stats-u5-regression-analysis/stats-5.5-least-squares-regression-and-r/poster.jpg",
+    "captions": "media/videos/stats-u5-regression-analysis/stats-5.5-least-squares-regression-and-r/captions.vtt",
+    "title": "Least-Squares Regression & r²",
+    "seconds": 298,
+    "voices": {
+      "heart": "media/videos/stats-u5-regression-analysis/stats-5.5-least-squares-regression-and-r/stats-5.5.kokoro-af-heart.mp4",
+      "fenrir": "media/videos/stats-u5-regression-analysis/stats-5.5-least-squares-regression-and-r/stats-5.5.kokoro-am-fenrir.mp4",
+      "kore": "media/videos/stats-u5-regression-analysis/stats-5.5-least-squares-regression-and-r/stats-5.5.gemini-kore.mp4"
+    }
   }
 }
