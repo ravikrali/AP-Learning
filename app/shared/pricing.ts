@@ -30,6 +30,8 @@ export interface Plan {
   monthly: number
   /** cents per year, when a yearly option is offered */
   yearly: number | null
+  /** cents, for a one-time purchase (Study Material); null = a subscription */
+  once: number | null
   /** free days before the first payment (new subscribers only) */
   trialDays: number
   /** order on the plans page */
@@ -55,9 +57,9 @@ export interface Pricing {
 
 export const DEFAULT_PRICING: Pricing = {
   plans: [
-    { id: 'free', name: 'Free', blurb: 'Any 2 courses, every lesson and practice exam', courses: 2, monthly: 0, yearly: null, trialDays: 0, sort: 0, active: true },
-    { id: 'three', name: 'Trio', blurb: 'Any 3 courses', courses: 3, monthly: 599, yearly: null, trialDays: 0, sort: 1, active: true },
-    { id: 'all', name: 'Everything', blurb: 'Every course, including new ones as they arrive', courses: null, monthly: 1299, yearly: null, trialDays: 0, sort: 2, active: true },
+    { id: 'free', name: 'Free', blurb: 'Any 2 courses, every lesson and practice exam', courses: 2, monthly: 0, yearly: null, once: null, trialDays: 0, sort: 0, active: true },
+    { id: 'three', name: 'Trio', blurb: 'Any 3 courses', courses: 3, monthly: 599, yearly: null, once: null, trialDays: 0, sort: 1, active: true },
+    { id: 'all', name: 'Everything', blurb: 'Every course, including new ones as they arrive', courses: null, monthly: 1299, yearly: null, once: null, trialDays: 0, sort: 2, active: true },
   ],
   promos: [],
 }
@@ -69,24 +71,35 @@ export const money = (cents: number) => (cents === 0 ? 'Free' : `$${(cents / 100
 
 // ---------- plans ----------
 
-/** The plan with this id; an unknown id counts as the free plan. */
+/** What people without a paid plan have once the free plan is deleted: no courses of their own. */
+export const NO_PLAN: Plan = { id: FREE_PLAN, name: 'No plan', blurb: '', courses: 0, monthly: 0, yearly: null, once: null, trialDays: 0, sort: 0, active: false }
+
+/** One-time purchases sit next to the subscriptions but never open courses. */
+export const isOnce = (pl: Pick<Plan, 'once'>) => pl.once != null
+
+export const hasFreePlan = (p: Pricing) => p.plans.some((x) => x.id === FREE_PLAN)
+
+/** The plan with this id; an unknown id counts as the free plan (or no plan, when there is no free one). */
 export function planOf(p: Pricing, id: PlanId | null | undefined): Plan {
-  return p.plans.find((x) => x.id === id) ?? p.plans.find((x) => x.id === FREE_PLAN) ?? DEFAULT_PRICING.plans[0]
+  return p.plans.find((x) => x.id === id && !isOnce(x)) ?? p.plans.find((x) => x.id === FREE_PLAN) ?? NO_PLAN
 }
 
-/** Plans in the order they are shown. */
-export const sortedPlans = (p: Pricing) => [...p.plans].sort((a, b) => a.sort - b.sort || rankKey(a) - rankKey(b))
+/** Subscriptions (and the free plan) in the order they are shown. */
+export const sortedPlans = (p: Pricing) => p.plans.filter((x) => !isOnce(x)).sort((a, b) => a.sort - b.sort || rankKey(a) - rankKey(b))
 
 /** Plans offered to new subscribers, in order. */
 export const offeredPlans = (p: Pricing) => sortedPlans(p).filter((x) => x.active)
+
+/** One-time purchases on offer, in order. */
+export const offeredProducts = (p: Pricing) => p.plans.filter((x) => isOnce(x) && x.active).sort((a, b) => a.sort - b.sort)
 
 const rankKey = (pl: Plan) => (pl.courses ?? 10_000) * 100_000 + pl.monthly
 
 /** How big a plan is: more courses wins, then the higher price. Free is always 0. */
 export function planRank(p: Pricing, id: PlanId | null | undefined): number {
   if (!id || id === FREE_PLAN) return 0
-  const pl = p.plans.find((x) => x.id === id)
-  return pl ? 1 + [...p.plans].filter((x) => x.id !== FREE_PLAN).sort((a, b) => rankKey(a) - rankKey(b)).indexOf(pl) : 0
+  const pl = p.plans.find((x) => x.id === id && !isOnce(x))
+  return pl ? 1 + p.plans.filter((x) => x.id !== FREE_PLAN && !isOnce(x)).sort((a, b) => rankKey(a) - rankKey(b)).indexOf(pl) : 0
 }
 
 /** The bigger of two plans (b may be missing). */
@@ -100,6 +113,7 @@ export function pickLimit(p: Pricing, plan: PlanId): number {
 
 /** What the plans page lists for a plan. */
 export function planFeatures(pl: Plan): string[] {
+  if (isOnce(pl)) return [...(pl.blurb ? [pl.blurb] : []), 'PDFs to download and print, for every course that is ready', 'Pay once, no subscription needed']
   const n = pl.courses
   return [
     n === null ? 'Every course, including new ones as they arrive' : `Any ${n} course${n === 1 ? '' : 's'} you choose`,
@@ -117,6 +131,13 @@ export function validatePlan(input: unknown): Plan | string {
   const name = String(b.name ?? '').trim()
   if (!name || name.length > 30) return 'Give the plan a name (up to 30 characters).'
   const blurb = String(b.blurb ?? '').trim().slice(0, 120)
+  const once = b.once === null || b.once === '' || b.once === undefined ? null : Math.round(Number(b.once))
+  if (once !== null) {
+    if (id === FREE_PLAN) return 'The free plan has no price.'
+    if (!Number.isFinite(once) || once < 50 || once > 100_000) return 'The one-time price is between $0.50 and $1,000.'
+    const order = Number(b.sort ?? 0)
+    return { id, name, blurb, courses: null, monthly: 0, yearly: null, once, trialDays: 0, sort: Number.isFinite(order) ? Math.round(order) : 0, active: b.active !== false }
+  }
   const courses = b.courses === null || b.courses === '' || b.courses === undefined ? null : Number(b.courses)
   if (courses !== null && !(Number.isInteger(courses) && courses >= 1 && courses <= CATALOG.length))
     return `Courses is a whole number from 1 to ${CATALOG.length}, or empty for every course.`
@@ -138,6 +159,7 @@ export function validatePlan(input: unknown): Plan | string {
     courses,
     monthly,
     yearly,
+    once: null,
     trialDays,
     sort: Number.isFinite(sort) ? Math.round(sort) : 0,
     active: id === FREE_PLAN ? true : b.active !== false,
@@ -185,7 +207,7 @@ export interface Entitlement {
 }
 
 export function canOpen(p: Pricing, e: Entitlement, courseId: string, now = new Date()): boolean {
-  return unlimited(p, e.plan) || e.courses.includes(courseId) || promoCourses(p, now).has(courseId)
+  return unlimited(p, e.plan) || (pickLimit(p, e.plan) > 0 && e.courses.includes(courseId)) || promoCourses(p, now).has(courseId)
 }
 
 /** Picks that still fit after a downgrade: keep the earliest ones. */
@@ -202,6 +224,7 @@ export function checkPickChange(p: Pricing, plan: PlanId, before: string[], afte
   if (after.some((id) => !CATALOG_IDS.has(id))) return 'Unknown course'
   const all = unlimited(p, plan)
   const limit = pickLimit(p, plan)
+  if (!all && after.length && !limit) return 'Choose a plan first, then pick your courses.'
   if (!all && after.length > limit) return `Your plan includes ${limit} course${limit === 1 ? '' : 's'}. Upgrade to add more.`
   const removed = before.filter((id) => !after.includes(id))
   if (removed.length && !all && lastSwitch) {

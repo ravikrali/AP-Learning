@@ -5,7 +5,7 @@ import { MIN_AGE } from '../../shared/age'
 import { Trademark } from '../components/Legal'
 import { ErrataList } from './Errata'
 import { BUILT, CATALOG, COURSES, unitQuestions } from '../content'
-import { offeredPlans, planFeatures } from '../../shared/pricing'
+import { hasFreePlan, offeredPlans, offeredProducts, planFeatures } from '../../shared/pricing'
 import { usePricing } from '../lib/pricing'
 import { PriceTag } from './Plans'
 import { DEFAULT_MASCOT, Mascot } from '../components/Mascot'
@@ -458,10 +458,10 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
 
       <Reveal seen="see_pricing">
         <section className="pricing">
-          <h2>Start free</h2>
+          <h2>{hasFreePlan(pricing) || offeredPlans(pricing).some((p) => p.trialDays) ? 'Start free' : 'Plans'}</h2>
           <div className="plans" style={{ marginTop: 14 }}>
-            {offeredPlans(pricing).map((p) => (
-              <div key={p.id} className={`plan-card ${p.courses === null ? 'top' : ''}`}>
+            {[...offeredPlans(pricing), ...offeredProducts(pricing)].map((p) => (
+              <div key={p.id} className={`plan-card ${p.courses === null && p.once === null ? 'top' : ''}`}>
                 <div className="plan-name">{p.name}</div>
                 <PriceTag plan={p} interval="month" />
                 {p.trialDays > 0 && <div className="small" style={{ color: 'var(--good)', fontWeight: 700 }}>{p.trialDays}-day free trial</div>}
@@ -473,7 +473,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
               </div>
             ))}
           </div>
-          <p className="small muted center">No card needed for the free plan. Cancel a paid plan anytime.</p>
+          <p className="small muted center">{hasFreePlan(pricing) ? 'No card needed for the free plan. ' : ''}Cancel a monthly plan anytime.</p>
         </section>
       </Reveal>
 

@@ -7,10 +7,11 @@
 import { isTelemetry, KEY_PATTERN, maxItemSize, mergeItem, type SyncItem } from '../shared/sync'
 import { CATALOG_IDS } from '../shared/catalog'
 import {
-  biggerPlan, checkPickChange, CODE_PATTERN, codeProblem, DEFAULT_PRICING, describeDiscount, FREE_PLAN, hasDiscount, normalizeCode, planOf,
+  biggerPlan, checkPickChange, isOnce, CODE_PATTERN, codeProblem, describeDiscount, FREE_PLAN, hasDiscount, normalizeCode, planOf,
   planRank, sortedPlans, SWITCH_DAYS, trimPicks, unlimited, validateCode, validatePlan, validatePromo,
   type CoursePromo, type DiscountCode, type Interval, type Plan, type PlanId, type Pricing,
 } from '../shared/pricing'
+import { MATERIALS, materialKey } from '../shared/materials'
 import { planToIcs, type StudyPlan } from '../shared/plan'
 import { CARD_REF_PATTERN, channelOf, countable, hostOf, LESSON_ID_PATTERN, REPORT_MAX, VID_PATTERN, VISIT_EVENTS, type VisitBody } from '../shared/visit'
 import { ASSIGNABLE_ROLES, can, covers, normalizePrivs, privsOf, roleFor, ROLES, type Access, type Action, type RoleId, type Section } from '../shared/roles'
@@ -481,6 +482,7 @@ interface PlanRow {
   monthly_cents: number
   yearly_cents: number | null
   trial_days: number
+  once_cents: number | null
   sort: number
   active: number
 }
@@ -517,8 +519,15 @@ interface CodeRow {
 
 const planFromRow = (r: PlanRow): Plan => ({
   id: r.id, name: r.name, blurb: r.blurb, courses: r.courses, monthly: r.monthly_cents, yearly: r.yearly_cents,
-  trialDays: r.trial_days, sort: r.sort, active: !!r.active,
+  trialDays: r.trial_days, once: r.once_cents, sort: r.sort, active: !!r.active,
 })
+
+// A deleted plan comes back (as retired) if someone turns out to be on it: a checkout that was already
+// open when it was deleted.
+const PLAN_ROWS = `SELECT id, name, blurb, courses, monthly_cents, yearly_cents, trial_days, once_cents, sort,
+    CASE WHEN deleted_at IS NULL THEN active ELSE 0 END AS active FROM pricing_plans p
+  WHERE deleted_at IS NULL OR (p.id != 'free' AND EXISTS (SELECT 1 FROM accounts a
+    WHERE a.comp_plan = p.id OR (a.plan = p.id AND a.status IN ('active','trialing','past_due'))))`
 
 const promoFromRow = (r: PromoRow): CoursePromo => ({ id: r.id, label: r.label, courses: parseList(r.courses), starts: r.starts_at, ends: r.ends_at })
 
@@ -545,10 +554,10 @@ let pricingCache: { until: number; p: Pricing } | null = null
 async function loadPricing(env: Env): Promise<Pricing> {
   if (pricingCache && pricingCache.until > Date.now()) return pricingCache.p
   const [plans, promos] = await Promise.all([
-    env.DB.prepare('SELECT * FROM pricing_plans').all<PlanRow>(),
+    env.DB.prepare(PLAN_ROWS).all<PlanRow>(),
     env.DB.prepare('SELECT * FROM course_promos WHERE ends_at > ? ORDER BY starts_at').bind(now()).all<PromoRow>(),
   ])
-  const p: Pricing = { plans: plans.results.length ? plans.results.map(planFromRow) : DEFAULT_PRICING.plans, promos: promos.results.map(promoFromRow) }
+  const p: Pricing = { plans: plans.results.map(planFromRow), promos: promos.results.map(promoFromRow) }
   pricingCache = { until: Date.now() + PRICING_TTL, p }
   return p
 }
@@ -577,8 +586,8 @@ async function adminPricing(req: Request, env: Env) {
       .all<T>()
       .then((r) => r.results)
   const paid = "a.status IN ('active','trialing','past_due')"
-  const [plans, promos, codes, signups, redeemed, paying, revenue, holders, granted, log] = await Promise.all([
-    q<PlanRow>('SELECT * FROM pricing_plans'),
+  const [plans, promos, codes, signups, redeemed, paying, revenue, holders, granted, sold, log] = await Promise.all([
+    q<PlanRow>(PLAN_ROWS),
     q<PromoRow>('SELECT * FROM course_promos ORDER BY ends_at DESC LIMIT 200'),
     q<CodeRow>('SELECT * FROM discount_codes ORDER BY created_at DESC'),
     q<{ code: string; n: number }>('SELECT ref_code AS code, COUNT(*) AS n FROM users WHERE ref_code IS NOT NULL GROUP BY 1'),
@@ -594,13 +603,14 @@ async function adminPricing(req: Request, env: Env) {
       `SELECT a.plan, a.price_cents, a.billing_interval, COUNT(*) AS n FROM accounts a WHERE ${paid} GROUP BY 1, 2, 3`,
     ),
     q<{ plan: string; n: number }>('SELECT comp_plan AS plan, COUNT(*) AS n FROM accounts WHERE comp_plan IS NOT NULL GROUP BY 1'),
+    q<{ plan: string; n: number }>('SELECT product AS plan, COUNT(*) AS n FROM purchases WHERE refunded_at IS NULL GROUP BY 1'),
     q<{ at: string; by_email: string; what: string; detail: string | null }>('SELECT at, by_email, what, detail FROM pricing_log ORDER BY id DESC LIMIT 100'),
   ])
   const by = (rows: { code: string; n: number }[]) => Object.fromEntries(rows.map((r) => [r.code, r.n]))
   const [s, r, pn] = [by(signups), by(redeemed), by(paying)]
   const rev = Object.fromEntries(revenue.map((x) => [x.code, x]))
   return json({
-    plans: plans.length ? plans.map(planFromRow) : DEFAULT_PRICING.plans,
+    plans: plans.map(planFromRow),
     promos: promos.map((x) => ({ ...promoFromRow(x), createdBy: x.created_by })),
     codes: codes.map((x) => {
       const c = codeFromRow(x)
@@ -621,6 +631,7 @@ async function adminPricing(req: Request, env: Env) {
     }),
     holders,
     granted,
+    sold,
     log: log.map((x) => ({ ...x, detail: x.detail ? JSON.parse(x.detail) : null })),
   })
 }
@@ -630,20 +641,44 @@ async function savePlan(req: Request, env: Env) {
   const body = await readJson<Record<string, unknown>>(req)
   const v = validatePlan(body)
   if (typeof v === 'string') throw new HttpError(400, v)
-  const old = await env.DB.prepare('SELECT * FROM pricing_plans WHERE id = ?').bind(v.id).first<PlanRow>()
+  const old = await env.DB.prepare(`SELECT * FROM (${PLAN_ROWS}) WHERE id = ?`).bind(v.id).first<PlanRow>()
+  if (old && (old.once_cents !== null) !== isOnce(v)) throw new HttpError(400, 'A subscription cannot become a one-time purchase, or the other way round. Add a new one instead.')
   if (body.isNew && old) throw new HttpError(400, `There is already a plan with the id "${v.id}".`)
   if (!body.isNew && !old) throw new HttpError(404, 'No such plan')
   await env.DB.prepare(
-    `INSERT INTO pricing_plans (id, name, blurb, courses, monthly_cents, yearly_cents, trial_days, sort, active, updated_by, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO pricing_plans (id, name, blurb, courses, monthly_cents, yearly_cents, trial_days, sort, active, updated_by, updated_at, once_cents)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET name=excluded.name, blurb=excluded.blurb, courses=excluded.courses, monthly_cents=excluded.monthly_cents,
        yearly_cents=excluded.yearly_cents, trial_days=excluded.trial_days, sort=excluded.sort, active=excluded.active,
-       updated_by=excluded.updated_by, updated_at=excluded.updated_at`,
+       updated_by=excluded.updated_by, updated_at=excluded.updated_at, once_cents=excluded.once_cents, deleted_at=NULL`,
   )
-    .bind(v.id, v.name, v.blurb, v.courses, v.monthly, v.yearly, v.trialDays, v.sort, v.active ? 1 : 0, admin.email, now())
+    .bind(v.id, v.name, v.blurb, v.courses, v.monthly, v.yearly, v.trialDays, v.sort, v.active ? 1 : 0, admin.email, now(), v.once)
     .run()
   await pricingLog(env, admin.email, old ? `Changed plan ${v.id}` : `Added plan ${v.id}`, { before: old ? planFromRow(old) : null, after: v })
   return json({ ok: true, plan: v })
+}
+
+/** Delete a plan nobody is on. One with people on it can only be retired, so nobody loses what they pay for. */
+async function deletePlan(req: Request, env: Env, url: URL) {
+  const admin = await requirePriv(req, env, 'pricing', 'delete')
+  const id = String(url.searchParams.get('id') ?? '')
+  const row = await env.DB.prepare(`SELECT * FROM (${PLAN_ROWS}) WHERE id = ?`).bind(id).first<PlanRow>()
+  if (!row) throw new HttpError(404, 'No such plan')
+  if (id !== FREE_PLAN) {
+    const on = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM accounts WHERE comp_plan = ?1 OR (plan = ?1 AND status IN ('active','trialing','past_due'))`,
+    )
+      .bind(id)
+      .first<{ n: number }>()
+    if (on?.n) throw new HttpError(409, `${on.n} ${on.n === 1 ? 'person is' : 'people are'} on ${row.name}, so it can't be deleted. Retire it instead: it stops being offered and they keep it.`)
+    // a code limited to this plan would otherwise work for nothing
+    const codes = await env.DB.prepare('SELECT code, plans FROM discount_codes WHERE active = 1').all<{ code: string; plans: string }>()
+    const uses = codes.results.filter((c) => parseList(c.plans).includes(id)).map((c) => c.code)
+    if (uses.length) throw new HttpError(409, `These codes are set to work with ${row.name}: ${uses.join(', ')}. Change or delete them first.`)
+  }
+  await env.DB.prepare('UPDATE pricing_plans SET deleted_at = ?, updated_by = ?, updated_at = ? WHERE id = ?').bind(now(), admin.email, now(), id).run()
+  await pricingLog(env, admin.email, `Deleted plan ${id}`, planFromRow(row))
+  return json({ ok: true })
 }
 
 async function savePromo(req: Request, env: Env) {
@@ -681,7 +716,7 @@ async function deletePromo(req: Request, env: Env, url: URL) {
 async function saveCode(req: Request, env: Env) {
   const admin = await requirePriv(req, env, 'pricing', 'edit')
   const body = await readJson<Record<string, unknown>>(req)
-  const v = validateCode(body, (await loadPricing(env)).plans.map((x) => x.id))
+  const v = validateCode(body, sortedPlans(await loadPricing(env)).map((x) => x.id))
   if (typeof v === 'string') throw new HttpError(400, v)
   const old = await getCode(env, v.code)
   if (body.isNew && old) throw new HttpError(400, `The code ${v.code} already exists.`)
@@ -781,12 +816,12 @@ async function saveAccount(env: Env, a: AccountRow) {
     .run()
 }
 
-/** Save a change and log it when the plan in force changed; trims picked courses after a downgrade. */
+/** Save a change and log it when the plan in force changed; trims picked courses to what the new plan includes. */
 async function updateAccount(env: Env, before: AccountRow, after: AccountRow) {
   const p = await loadPricing(env)
   const from = effectivePlan(p, before)
   const to = effectivePlan(p, after)
-  if (planRank(p, to) < planRank(p, from)) after.courses = JSON.stringify(trimPicks(p, to, JSON.parse(after.courses)))
+  if (from !== to) after.courses = JSON.stringify(trimPicks(p, to, JSON.parse(after.courses)))
   await saveAccount(env, after)
   if (from !== to)
     await env.DB.prepare('INSERT INTO plan_changes (user_sub, from_plan, to_plan, at) VALUES (?, ?, ?, ?)')
@@ -803,6 +838,7 @@ async function accountView(env: Env, u: User) {
   const admin = await isAdmin(env, u.email)
   const interest = await env.DB.prepare('SELECT course_id FROM course_interest WHERE user_sub = ?').bind(u.sub).all<{ course_id: string }>()
   const ref = await env.DB.prepare('SELECT ref_code FROM users WHERE sub = ?').bind(u.sub).first<{ ref_code: string | null }>()
+  const bought = await env.DB.prepare('SELECT DISTINCT product FROM purchases WHERE user_sub = ? AND refunded_at IS NULL').bind(u.sub).all<{ product: string }>()
   const plan = effectivePlan(p, a)
   const switchAt = a.courses_switched_at ? new Date(new Date(a.courses_switched_at).getTime() + SWITCH_DAYS * 86400_000).toISOString() : null
   const paid = PAID_STATUSES.has(a.status)
@@ -826,6 +862,8 @@ async function accountView(env: Env, u: User) {
     cancelAtPeriodEnd: !!a.cancel_at_period_end,
     billing: !!env.STRIPE_SECRET_KEY,
     interest: interest.results.map((r) => r.course_id),
+    /** one-time products bought (they bring the Study Material downloads) */
+    products: bought.results.map((r) => r.product),
   }
 }
 
@@ -921,6 +959,7 @@ async function checkout(req: Request, env: Env) {
   const pricing = await loadPricing(env)
   const plan = pricing.plans.find((x) => x.id === b.plan)
   if (!plan || plan.id === FREE_PLAN || !plan.active) throw new HttpError(400, 'Pick a paid plan')
+  if (isOnce(plan)) return buyOnce(req, env, u, plan)
   const interval: Interval = b.interval === 'year' ? 'year' : 'month'
   if (interval === 'year' && !plan.yearly) throw new HttpError(400, `${plan.name} has no yearly option`)
   const a = await getAccount(env, u.sub)
@@ -931,9 +970,13 @@ async function checkout(req: Request, env: Env) {
   // Already paying: switch the existing subscription (prorated) instead of starting a second one.
   if (a.stripe_subscription && PAID_STATUSES.has(a.status)) {
     const s = readSubscription(await stripe(env, 'GET', `subscriptions/${a.stripe_subscription}`))
+    // a trial belongs to the plan that offers it: moving to one without a trial starts paying now,
+    // and the switch does not happen if that payment fails
+    const endTrial = s.status === 'trialing' && !plan.trialDays
     await stripe(env, 'POST', `subscriptions/${s.id}`, {
       items: [{ id: s.itemId, price: await priceId(env, plan, interval) }],
       proration_behavior: 'create_prorations',
+      ...(endTrial ? { trial_end: 'now', payment_behavior: 'error_if_incomplete' } : {}),
       cancel_at_period_end: 'false',
       metadata: { plan: plan.id, user_sub: u.sub, code: a.code ?? '' },
     })
@@ -956,6 +999,68 @@ async function checkout(req: Request, env: Env) {
     cancel_url: `${base}/#/plans?checkout=cancelled`,
   })
   return json({ url: session.url })
+}
+
+/** A one-time purchase: Stripe Checkout in payment mode. The webhook records it once the money is in. */
+async function buyOnce(req: Request, env: Env, u: User, product: Plan) {
+  if (await ownsMaterials(env, u.sub)) throw new HttpError(400, `You already have ${product.name}.`)
+  // never take money for files that can't be downloaded yet
+  const ready = env.MEDIA ? await Promise.all(MATERIALS.map((m) => env.MEDIA!.head(materialKey(m)))) : [null]
+  if (ready.some((o) => !o)) throw new HttpError(503, `${product.name} isn't ready to download yet. Please try again soon.`)
+  const a = await getAccount(env, u.sub)
+  const base = appUrl(env, req)
+  const meta = { product: product.id, user_sub: u.sub }
+  const session = await stripe<{ url: string }>(env, 'POST', 'checkout/sessions', {
+    mode: 'payment',
+    line_items: [{ price: await priceId(env, product, 'month'), quantity: 1 }],
+    client_reference_id: u.sub,
+    ...(a.stripe_customer ? { customer: a.stripe_customer } : { customer_email: u.email, customer_creation: 'always' }),
+    metadata: meta,
+    payment_intent_data: { metadata: meta },
+    success_url: `${base}/#/plans?checkout=bought`,
+    cancel_url: `${base}/#/plans?checkout=cancelled`,
+  })
+  return json({ url: session.url })
+}
+
+const ownsMaterials = async (env: Env, sub: string) =>
+  !!(await env.DB.prepare('SELECT 1 FROM purchases WHERE user_sub = ? AND refunded_at IS NULL LIMIT 1').bind(sub).first())
+
+/** A Study Material PDF, for people who bought it (and admins, to check the files). */
+async function downloadMaterial(req: Request, env: Env, url: URL) {
+  const u = await currentUser(req, env)
+  const m = MATERIALS.find((x) => x.file === url.searchParams.get('file'))
+  if (!m) throw new HttpError(404, 'No such file')
+  if (!(await ownsMaterials(env, u.sub)) && !(await isAdmin(env, u.email))) throw new HttpError(403, 'Buy the study material to download it.')
+  const o = await env.MEDIA?.get(materialKey(m))
+  if (!o) throw new HttpError(404, 'This file is not ready yet')
+  return new Response(o.body, {
+    headers: {
+      'content-type': 'application/pdf',
+      'content-length': String(o.size),
+      'content-disposition': `attachment; filename="${BRAND.name}-${m.file}"`,
+      'cache-control': 'private, no-store',
+    },
+  })
+}
+
+/** Record a paid one-time checkout (card: at once; bank payments: when the money arrives). */
+async function recordPurchase(env: Env, o: Record<string, unknown>) {
+  const meta = (o.metadata ?? {}) as Record<string, string>
+  // other checkouts on the same Stripe account (payment links, say) have no product of ours on them
+  if (o.payment_status !== 'paid' || !meta.product || !meta.user_sub) return
+  const id = String(o.id)
+  const [amount, currency] = [num(o.amount_total), String(o.currency ?? 'usd')]
+  const paidAt = now()
+  const ref = await env.DB.prepare('SELECT ref_code FROM users WHERE sub = ?').bind(meta.user_sub).first<{ ref_code: string | null }>()
+  await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO purchases (id, user_sub, product, amount, currency, payment_intent, paid_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, meta.user_sub, meta.product, amount, currency, o.payment_intent ? String(o.payment_intent) : null, paidAt),
+    env.DB.prepare('INSERT OR IGNORE INTO payments (id, user_sub, plan, amount, currency, paid_at, code) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, meta.user_sub, meta.product, amount, currency, paidAt, ref?.ref_code ?? null),
+  ])
+  const a = await getAccount(env, meta.user_sub)
+  if (!a.stripe_customer && o.customer) await saveAccount(env, { ...a, stripe_customer: String(o.customer) })
 }
 
 async function billingPortal(req: Request, env: Env) {
@@ -1007,6 +1112,10 @@ async function stripeWebhook(req: Request, env: Env) {
             .run()
       }
       await syncSubscription(env, String(o.subscription), sub || undefined)
+    } else if ((ev.type === 'checkout.session.completed' || ev.type === 'checkout.session.async_payment_succeeded') && o.mode === 'payment') {
+      await recordPurchase(env, o)
+    } else if (ev.type === 'charge.refunded' && o.refunded === true && o.payment_intent) {
+      await env.DB.prepare('UPDATE purchases SET refunded_at = ? WHERE payment_intent = ? AND refunded_at IS NULL').bind(now(), String(o.payment_intent)).run()
     } else if (ev.type.startsWith('customer.subscription.')) {
       await syncSubscription(env, String(o.id))
     } else if (ev.type === 'invoice.paid' || ev.type === 'invoice.payment_succeeded') {
@@ -1404,7 +1513,7 @@ const daysAgo = (n: number) => new Date(Date.now() - n * 86400_000).toISOString(
 
 /** The plan in force per user (same rule as effectivePlan, in SQL). Plan ids match PLAN_ID_PATTERN, so they are safe to inline. */
 function planSql(p: Pricing): string {
-  const paid = p.plans.filter((x) => x.id !== FREE_PLAN).sort((a, b) => planRank(p, b.id) - planRank(p, a.id))
+  const paid = p.plans.filter((x) => x.id !== FREE_PLAN && !isOnce(x)).sort((a, b) => planRank(p, b.id) - planRank(p, a.id))
   if (!paid.length) return `'${FREE_PLAN}'`
   return `CASE ${paid
     .map((x) => `WHEN a.comp_plan = '${x.id}' OR (a.plan = '${x.id}' AND a.status IN ('active','trialing','past_due')) THEN '${x.id}'`)
@@ -1566,12 +1675,13 @@ async function metrics(req: Request, env: Env) {
     ),
     q<{ month: string; n: number }>(
       `SELECT substr(paid_at, 1, 7) AS month, COUNT(DISTINCT user_sub) AS n FROM payments
-       WHERE user_sub IS NOT NULL AND paid_at >= ? GROUP BY 1 ORDER BY 1`,
+       WHERE user_sub IS NOT NULL AND id NOT LIKE 'cs_%' AND paid_at >= ? GROUP BY 1 ORDER BY 1`,
       yearAgo,
     ),
+    // (one-time purchases, ids cs_…, are left out above and below: they would look like subscribers who left)
     // of each month's payers, how many paid again the month after
     q<{ month: string; n: number }>(
-      `WITH pm AS (SELECT DISTINCT user_sub, substr(paid_at, 1, 7) AS month FROM payments WHERE user_sub IS NOT NULL AND paid_at >= ?)
+      `WITH pm AS (SELECT DISTINCT user_sub, substr(paid_at, 1, 7) AS month FROM payments WHERE user_sub IS NOT NULL AND id NOT LIKE 'cs_%' AND paid_at >= ?)
        SELECT a.month AS month, COUNT(*) AS n FROM pm a
        JOIN pm b ON b.user_sub = a.user_sub AND b.month = substr(date(a.month || '-01', '+1 month'), 1, 7)
        GROUP BY 1 ORDER BY 1`,
@@ -1643,7 +1753,7 @@ async function listUsers(req: Request, env: Env, url: URL) {
 /** Give someone a plan without payment (family, teachers, testers), or take it back. */
 async function grantPlan(req: Request, env: Env) {
   const { sub, plan } = await readJson<{ sub: string; plan: PlanId | null }>(req)
-  if (plan !== null && (plan === FREE_PLAN || !(await loadPricing(env)).plans.some((x) => x.id === plan))) throw new HttpError(400, 'Bad plan')
+  if (plan !== null && (plan === FREE_PLAN || !sortedPlans(await loadPricing(env)).some((x) => x.id === plan))) throw new HttpError(400, 'Bad plan')
   // granting a plan is an edit; taking a granted plan back is a delete
   await requirePriv(req, env, 'students', plan === null ? 'delete' : 'edit')
   const exists = await env.DB.prepare('SELECT 1 FROM users WHERE sub = ?').bind(String(sub)).first()
@@ -1716,6 +1826,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (p === '/api/account/courses' && m === 'POST') return setCourses(req, env)
   if (p === '/api/interest' && m === 'POST') return setInterest(req, env)
   if (p === '/api/billing/checkout' && m === 'POST') return checkout(req, env)
+  if (p === '/api/materials' && m === 'GET') return downloadMaterial(req, env, url)
   if (p === '/api/billing/portal' && m === 'POST') return billingPortal(req, env)
   if (p === '/api/billing/cancel' && m === 'POST') return cancelPlan(req, env)
   if (p === '/api/billing/webhook' && m === 'POST') return stripeWebhook(req, env)
@@ -1744,6 +1855,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (p === '/api/admin/spend' && m === 'POST') return setAdSpend(req, env)
   if (p === '/api/admin/pricing' && m === 'GET') return adminPricing(req, env)
   if (p === '/api/admin/pricing/plan' && m === 'PUT') return savePlan(req, env)
+  if (p === '/api/admin/pricing/plan' && m === 'DELETE') return deletePlan(req, env, url)
   if (p === '/api/admin/pricing/promo' && m === 'PUT') return savePromo(req, env)
   if (p === '/api/admin/pricing/promo' && m === 'DELETE') return deletePromo(req, env, url)
   if (p === '/api/admin/pricing/code' && m === 'PUT') return saveCode(req, env)

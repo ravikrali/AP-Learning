@@ -11,7 +11,7 @@ function saved(): Pricing {
   try {
     const raw = localStorage.getItem(KEY)
     const p = raw ? (JSON.parse(raw) as Pricing) : null
-    return p && Array.isArray(p.plans) && p.plans.length && Array.isArray(p.promos) ? p : DEFAULT_PRICING
+    return p && Array.isArray(p.plans) && Array.isArray(p.promos) ? p : DEFAULT_PRICING
   } catch {
     return DEFAULT_PRICING
   }
@@ -37,7 +37,7 @@ export async function refreshPricing(): Promise<Pricing> {
   const r = await fetch('/api/pricing')
   if (!r.ok) return current
   const p = (await r.json()) as Pricing
-  if (!Array.isArray(p.plans) || !p.plans.length) return current
+  if (!Array.isArray(p.plans)) return current
   current = { plans: p.plans, promos: Array.isArray(p.promos) ? p.promos : [] }
   try {
     localStorage.setItem(KEY, JSON.stringify(current))

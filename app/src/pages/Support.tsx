@@ -99,7 +99,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What do the plans include?',
-    a: 'Free: any 2 courses. Trio ($5.99/month): any 3 courses. Everything ($12.99/month): every course, including new ones as they are added. Every plan includes all lessons, checkpoints, practice exams, study plans and sync. Cancel anytime; you keep access until the end of the month you paid for.',
+    a: 'The Plans page (More → Plans) lists the current plans, prices and how many courses each one opens. Every plan includes all lessons, checkpoints, practice exams, study plans and sync. Cancel anytime; you keep access until the end of the month you paid for.',
   },
   {
     q: 'Can I change which courses I picked?',

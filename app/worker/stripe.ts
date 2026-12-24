@@ -1,7 +1,7 @@
 // Minimal Stripe client for the Worker (no SDK): form-encoded REST calls, self-creating prices
 // and coupons, and webhook signature checks.
 
-import { describeDiscount, PLAN_ID_PATTERN, type DiscountCode, type Interval, type Plan, type PlanId } from '../shared/pricing'
+import { describeDiscount, isOnce, PLAN_ID_PATTERN, type DiscountCode, type Interval, type Plan, type PlanId } from '../shared/pricing'
 import { BRAND } from '../shared/brand'
 
 export interface StripeEnv {
@@ -63,6 +63,9 @@ export async function stripe<T = Record<string, unknown>>(env: StripeEnv, method
 export const lookupKey = (plan: PlanId, interval: Interval, cents: number) =>
   `aplearning_${plan}_${interval === 'year' ? 'yearly' : 'monthly'}_${cents}`
 
+/** One-time prices never match planFromLookupKey, so a purchase can't be taken for a subscription. */
+export const onceKey = (product: PlanId, cents: number) => `aplearning_${product}_once_${cents}`
+
 export function planFromLookupKey(key: unknown): PlanId | null {
   const m = /^aplearning_([a-z][a-z0-9]{1,19})_(monthly|yearly)_\d+$/.exec(String(key ?? ''))
   return m && m[1] !== 'free' ? m[1] : null
@@ -71,9 +74,10 @@ export function planFromLookupKey(key: unknown): PlanId | null {
 const priceCache = new Map<string, string>()
 
 export async function priceId(env: StripeEnv, plan: Plan, interval: Interval): Promise<string> {
-  const cents = interval === 'year' ? plan.yearly : plan.monthly
+  const once = isOnce(plan)
+  const cents = once ? plan.once : interval === 'year' ? plan.yearly : plan.monthly
   if (!cents) throw new StripeError(400, `${plan.name} has no ${interval === 'year' ? 'yearly' : 'monthly'} price`)
-  const key = lookupKey(plan.id, interval, cents)
+  const key = once ? onceKey(plan.id, cents) : lookupKey(plan.id, interval, cents)
   const cached = priceCache.get(key)
   if (cached) return cached
   const found = await stripe<{ data: { id: string }[] }>(env, 'GET', 'prices', { lookup_keys: [key], active: 'true', limit: 1 })
@@ -87,7 +91,7 @@ export async function priceId(env: StripeEnv, plan: Plan, interval: Interval): P
       product: product.id,
       currency: 'usd',
       unit_amount: cents,
-      recurring: { interval },
+      ...(once ? {} : { recurring: { interval } }),
       lookup_key: key,
       transfer_lookup_key: 'true',
     })

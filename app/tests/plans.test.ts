@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { CATALOG } from '../shared/catalog'
 import {
-  biggerPlan, canOpen, checkPickChange, codeProblem, DEFAULT_PRICING, describeDiscount, discounted, pickLimit, planRank, promoCourses,
+  biggerPlan, canOpen, checkPickChange, codeProblem, DEFAULT_PRICING, describeDiscount, discounted, offeredPlans, offeredProducts, pickLimit, planRank, promoCourses,
   trimPicks, validateCode, validatePlan, validatePromo, type DiscountCode, type Pricing,
 } from '../shared/pricing'
 import { addMinutes, planToIcs } from '../shared/plan'
@@ -249,7 +249,7 @@ describe('YouTube links', () => {
 })
 
 describe('pricing set in the admin portal', () => {
-  const duo = { id: 'duo', name: 'Duo', blurb: '', courses: 2, monthly: 399, yearly: 3900, trialDays: 7, sort: 1, active: true }
+  const duo = { id: 'duo', name: 'Duo', blurb: '', courses: 2, monthly: 399, yearly: 3900, once: null, trialDays: 7, sort: 1, active: true }
   const withDuo: Pricing = { plans: [...P.plans, duo], promos: [] }
 
   test('plans rank by courses, then price; the bigger of paid and granted wins', () => {
@@ -271,6 +271,25 @@ describe('pricing set in the admin portal', () => {
     expect(validatePlan({ id: 'free', name: 'Free', courses: 2, monthly: 500 })).toMatch(/free plan has no price/)
     // the free plan can never be retired
     expect(validatePlan({ id: 'free', name: 'Free', courses: 1, monthly: 0, active: false })).toMatchObject({ active: true, courses: 1 })
+  })
+
+  test('a one-time product is not a plan: it opens nothing and is never ranked or offered as one', () => {
+    const study = validatePlan({ id: 'study', name: 'Study Material', once: 1000 }) as typeof duo
+    expect(study).toMatchObject({ once: 1000, monthly: 0 })
+    const p: Pricing = { plans: [...P.plans, study], promos: [] }
+    expect(offeredPlans(p).map((x) => x.id)).not.toContain('study')
+    expect(offeredProducts(p).map((x) => x.id)).toEqual(['study'])
+    expect(planRank(p, 'study')).toBe(0)
+    expect(canOpen(p, { plan: 'study', courses: [] }, 'chem')).toBe(false)
+    expect(validatePlan({ id: 'study', name: 'S', once: 10 })).toMatch(/one-time price/)
+  })
+
+  test('with the free plan deleted, old picks stay closed but promotions still open', () => {
+    const p: Pricing = { plans: P.plans.filter((x) => x.id !== 'free'), promos: [{ id: 1, label: 'x', courses: ['stats'], starts: '2026-11-01T00:00:00.000Z', ends: '2026-12-01T00:00:00.000Z' }] }
+    const e = { plan: 'free', courses: ['chem'] }
+    expect(pickLimit(p, 'free')).toBe(0)
+    expect(canOpen(p, e, 'chem')).toBe(false)
+    expect(canOpen(p, e, 'stats', new Date('2026-11-15T00:00:00Z'))).toBe(true)
   })
 
   test('a free-course promotion opens its courses for everyone, only while it runs, without using a slot', () => {

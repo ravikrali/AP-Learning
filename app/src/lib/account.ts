@@ -3,6 +3,7 @@
 // open offline. Guests keep their one free pick on the device.
 
 import { useSyncExternalStore } from 'react'
+import { BRAND } from '../../shared/brand'
 import { CATALOG } from '../../shared/catalog'
 import { canOpen, checkPickChange, SWITCH_DAYS, type Interval, type PlanId, type Pricing } from '../../shared/pricing'
 import { pricingStore } from './pricing'
@@ -31,12 +32,14 @@ export interface Account {
   /** payments are set up on the server */
   billing: boolean
   interest: string[]
+  /** one-time products bought */
+  products: string[]
 }
 
 const FREE: Account = {
   plan: 'free', ownPlan: 'free', paidPlan: 'free', compPlan: null, interval: null, priceCents: null, code: null, refCode: null, trialUsed: false,
   admin: false, status: 'none', courses: [],
-  switchAvailableAt: null, periodEnd: null, cancelAtPeriodEnd: false, billing: false, interest: [],
+  switchAvailableAt: null, periodEnd: null, cancelAtPeriodEnd: false, billing: false, interest: [], products: [],
 }
 
 const keyFor = (sub: string) => `ap-learning-account:${sub}`
@@ -141,6 +144,18 @@ export interface CodeInfo {
 
 /** What a discount code gives (throws with the reason when it can't be used). */
 export const checkCode = (code: string) => api<CodeInfo>(`/api/codes/check?code=${encodeURIComponent(code)}`)
+
+/** Save a Study Material PDF on this device (the server checks that it was bought). */
+export async function downloadMaterial(file: string) {
+  const blob = await api<Blob>(`/api/materials?file=${encodeURIComponent(file)}`)
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = `${BRAND.name}-${file}`
+  document.body.append(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 60_000)
+}
 
 export async function billingPortal(): Promise<string> {
   return (await api<{ url: string }>('/api/billing/portal', { body: {} })).url

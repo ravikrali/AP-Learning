@@ -34,7 +34,7 @@ export function HomePage() {
       {!mine.length ? (
         <div className="card continue">
           <h3 style={{ marginTop: 0 }}>Choose your first course</h3>
-          <p className="muted small">Your free plan includes any {freeCount === 1 ? 'one course' : `${freeCount} courses`}. More are on the way.</p>
+          <p className="muted small">{freeCount ? `Your free plan includes any ${freeCount === 1 ? 'one course' : `${freeCount} courses`}.` : 'Pick a plan, then the courses you want.'} More are on the way.</p>
           <Link className="btn block" to="/learn">
             Browse courses ▶
           </Link>
