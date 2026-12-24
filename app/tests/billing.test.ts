@@ -30,6 +30,7 @@ let env: Record<string, unknown>
 let files: Set<string>
 let sent: { path: string; body: URLSearchParams; method: string }[]
 let subscription: Record<string, unknown>
+let card: string | null
 let seq = 0
 
 async function call(path: string, opts: { method?: string; body?: unknown; token?: string; raw?: string; headers?: Record<string, string> } = {}) {
@@ -67,6 +68,7 @@ beforeEach(async () => {
   for (const f of readdirSync('worker/migrations').sort()) db.exec(readFileSync(`worker/migrations/${f}`, 'utf8'))
   files = new Set(MATERIALS.map(materialKey))
   sent = []
+  card = null
   env = {
     DB: d1(db), DEV_AUTH: '1', OWNER_EMAIL: OWNER, GOOGLE_CLIENT_ID: 'x', STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: HOOK,
     MEDIA: { head: async (k: string) => (files.has(k) ? { size: 3 } : null), get: async (k: string) => (files.has(k) ? { size: 3, body: 'pdf' } : null) },
@@ -78,6 +80,7 @@ beforeEach(async () => {
       path === 'prices' && init.method === 'GET' ? { data: [] }
       : path === 'checkout/sessions' ? { url: 'https://checkout.stripe.com/x' }
       : path.startsWith('subscriptions/') ? subscription
+      : path.startsWith('customers/') ? { id: 'cus_1', invoice_settings: { default_payment_method: card } }
       : { id: `${path}_${++seq}` }
     return new Response(JSON.stringify(answer))
   })
@@ -128,11 +131,15 @@ describe('the four offers', () => {
     const kid = await signIn('kid@example.com')
     setSub('one', 500, 'trialing')
     await hook('checkout.session.completed', { id: 'cs_1', mode: 'subscription', subscription: 'sub_1', customer: 'cus_1', client_reference_id: 'dev:kid@example.com' })
+    // no card yet: Stripe is not asked to end the trial, because it would cancel the subscription
+    expect((await call('/api/billing/checkout', { token: kid, body: { plan: 'two' } })).status).toBe(402)
+    expect(sent.some((s) => s.path === 'subscriptions/sub_1' && s.method === 'POST')).toBe(false)
+    card = 'pm_1'
     await call('/api/billing/checkout', { token: kid, body: { plan: 'two' } })
     const change = sent.filter((s) => s.path === 'subscriptions/sub_1' && s.method === 'POST').at(-1)!.body
     expect(change.get('trial_end')).toBe('now')
     expect(change.get('payment_behavior')).toBe('error_if_incomplete')
-    // no card yet: say what to do, and stay on the trial
+    // a declined card: say what to do, and stay on the trial
     const stripeFetch = fetch
     vi.stubGlobal('fetch', async (u: string, i: RequestInit) =>
       i.method === 'POST' ? new Response(JSON.stringify({ error: { message: 'no payment method' } }), { status: 402 }) : stripeFetch(u, i))

@@ -969,10 +969,17 @@ async function checkout(req: Request, env: Env) {
 
   // Already paying: switch the existing subscription (prorated) instead of starting a second one.
   if (a.stripe_subscription && PAID_STATUSES.has(a.status)) {
-    const s = readSubscription(await stripe(env, 'GET', `subscriptions/${a.stripe_subscription}`))
+    const raw = await stripe<Record<string, unknown>>(env, 'GET', `subscriptions/${a.stripe_subscription}`)
+    const s = readSubscription(raw)
     // a trial belongs to the plan that offers it: moving to one without a trial starts paying now,
     // and the switch does not happen if that payment fails
     const endTrial = s.status === 'trialing' && !plan.trialDays
+    const addCard = () => new HttpError(402, `${plan.name} starts with a payment. Add or update your card under Billing & receipts, then switch again.`)
+    // the trial did not ask for a card, and Stripe cancels a trial that ends without one: check first
+    if (endTrial && !raw.default_payment_method) {
+      const c = await stripe<{ default_source?: unknown; invoice_settings?: { default_payment_method?: unknown } }>(env, 'GET', `customers/${s.customer}`)
+      if (!c.invoice_settings?.default_payment_method && !c.default_source) throw addCard()
+    }
     await stripe(env, 'POST', `subscriptions/${s.id}`, {
       items: [{ id: s.itemId, price: await priceId(env, plan, interval) }],
       proration_behavior: 'create_prorations',
@@ -980,8 +987,7 @@ async function checkout(req: Request, env: Env) {
       cancel_at_period_end: 'false',
       metadata: { plan: plan.id, user_sub: u.sub, code: a.code ?? '' },
     }).catch((e) => {
-      // most likely there is no card yet, as the trial did not ask for one
-      if (endTrial && e instanceof StripeError) throw new HttpError(402, `${plan.name} starts with a payment, and it did not go through. Add or update your card under Billing & receipts, then switch again.`)
+      if (endTrial && e instanceof StripeError) throw addCard() // the card was declined
       throw e
     })
     await syncSubscription(env, s.id, u.sub)
