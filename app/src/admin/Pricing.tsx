@@ -27,6 +27,7 @@ interface PricingData {
   codes: CodeRow[]
   holders: { plan: string; price_cents: number | null; billing_interval: string | null; n: number }[]
   granted: { plan: string; n: number }[]
+  sold: { plan: string; n: number }[]
   log: { at: string; by_email: string; what: string; detail: unknown }[]
 }
 
@@ -117,7 +118,7 @@ export function PricingTab() {
       {!data ? (
         <div className="card muted">Loading…</div>
       ) : view === 'plans' ? (
-        <PlansView data={data} mayEdit={can('pricing', 'edit')} act={act} />
+        <PlansView data={data} mayEdit={can('pricing', 'edit')} mayDelete={can('pricing', 'delete')} act={act} />
       ) : view === 'promos' ? (
         <PromosView data={data} mayEdit={can('pricing', 'edit')} mayDelete={can('pricing', 'delete')} act={act} />
       ) : view === 'codes' ? (
@@ -137,6 +138,9 @@ type Act = (fn: () => Promise<unknown>, done: string) => Promise<boolean>
 
 interface PlanDraft {
   isNew: boolean
+  /** a one-time purchase instead of a subscription */
+  oneTime: boolean
+  once: string
   id: string
   name: string
   blurb: string
@@ -151,16 +155,21 @@ interface PlanDraft {
 const planDraft = (p: Plan | null, sort: number): PlanDraft =>
   p
     ? {
-        isNew: false, id: p.id, name: p.name, blurb: p.blurb, courses: p.courses === null ? '' : String(p.courses),
+        isNew: false, oneTime: p.once !== null, once: dollars(p.once), id: p.id, name: p.name, blurb: p.blurb, courses: p.courses === null ? '' : String(p.courses),
         monthly: dollars(p.monthly), yearly: dollars(p.yearly), trialDays: String(p.trialDays), sort: String(p.sort), active: p.active,
       }
-    : { isNew: true, id: '', name: '', blurb: '', courses: '2', monthly: '', yearly: '', trialDays: '0', sort: String(sort), active: true }
+    : { isNew: true, oneTime: false, once: '', id: '', name: '', blurb: '', courses: '2', monthly: '', yearly: '', trialDays: '0', sort: String(sort), active: true }
 
-function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean; act: Act }) {
+function PlansView({ data, mayEdit, mayDelete, act }: { data: PricingData; mayEdit: boolean; mayDelete: boolean; act: Act }) {
   const [draft, setDraft] = useState<PlanDraft | null>(null)
   const plans = [...data.plans].sort((a, b) => a.sort - b.sort)
   const paying = (id: PlanId) => data.holders.filter((h) => h.plan === id).reduce((s, h) => s + h.n, 0)
   const granted = (id: PlanId) => data.granted.find((g) => g.plan === id)?.n ?? 0
+  const sold = (id: PlanId) => data.sold.find((s) => s.plan === id)?.n ?? 0
+  const remove = (p: Plan) => {
+    const free = p.id === FREE_PLAN ? ' Everyone without a paid plan, guests included, loses access to their courses until they choose one (their progress is kept).' : ''
+    if (window.confirm(`Delete ${p.name}?${free}`)) void act(() => api(`/api/admin/pricing/plan?id=${encodeURIComponent(p.id)}`, { method: 'DELETE' }), `${p.name} deleted ✓`)
+  }
   const set = (patch: Partial<PlanDraft>) => setDraft((d) => (d ? { ...d, ...patch } : d))
   const editing = draft && !draft.isNew ? data.plans.find((p) => p.id === draft.id) : null
 
@@ -170,6 +179,7 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
       isNew: draft.isNew, id: draft.id.trim().toLowerCase(), name: draft.name, blurb: draft.blurb,
       courses: draft.courses.trim() === '' ? null : Number(draft.courses), monthly: toCents(draft.monthly) ?? 0, yearly: toCents(draft.yearly),
       trialDays: Number(draft.trialDays || 0), sort: Number(draft.sort || 0), active: draft.active,
+      once: draft.oneTime ? (toCents(draft.once) ?? 0) : null,
     }
     if (await act(() => api('/api/admin/pricing/plan', { method: 'PUT', body }), `${body.name} saved ✓ The app shows it within a minute.`)) setDraft(null)
   }
@@ -178,7 +188,7 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
     <>
       <p className="small muted" style={{ margin: 0 }}>
         A new price is for new subscribers: everyone already paying stays on the price they signed up at. The number of courses a
-        plan includes applies to everyone on it. Retire a plan to stop offering it; people on it keep it.
+        plan includes applies to everyone on it. Retire a plan to stop offering it; people on it keep it. A plan nobody is on can be deleted.
       </p>
       <div className="table-wrap card">
         <table className="data">
@@ -186,13 +196,13 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
             <tr>
               <th>Plan</th>
               <th>Courses</th>
-              <th>Monthly</th>
+              <th>Price</th>
               <th>Yearly</th>
               <th>Trial</th>
               <th>Paying now</th>
               <th>Granted</th>
               <th>Status</th>
-              {mayEdit && <th />}
+              {(mayEdit || mayDelete) && <th />}
             </tr>
           </thead>
           <tbody>
@@ -204,12 +214,12 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
                     <b>{p.name}</b> <span className="small muted">({p.id})</span>
                     <div className="small muted">{p.blurb}</div>
                   </td>
-                  <td>{p.courses ?? 'All'}</td>
-                  <td>{money(p.monthly)}</td>
+                  <td>{p.once !== null ? '—' : (p.courses ?? 'All')}</td>
+                  <td>{p.once !== null ? `${money(p.once)} once` : money(p.monthly)}</td>
                   <td>{p.yearly ? money(p.yearly) : '—'}</td>
                   <td>{p.trialDays ? `${p.trialDays} days` : '—'}</td>
                   <td>
-                    {int(paying(p.id))}
+                    {p.once !== null ? `${int(sold(p.id))} sold` : int(paying(p.id))}
                     {prices.length > 0 && (
                       <div className="small muted">
                         {prices.map((h) => `${h.n} at ${money(h.price_cents!)}/${h.billing_interval === 'year' ? 'yr' : 'mo'}`).join(', ')}
@@ -218,11 +228,20 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
                   </td>
                   <td>{int(granted(p.id))}</td>
                   <td>{p.active ? 'Offered' : 'Retired'}</td>
-                  {mayEdit && (
+                  {(mayEdit || mayDelete) && (
                     <td>
-                      <button className="btn ghost" onClick={() => setDraft(planDraft(p, p.sort))}>
-                        Edit
-                      </button>
+                      <div className="row" style={{ gap: 6 }}>
+                        {mayEdit && (
+                          <button className="btn ghost" onClick={() => setDraft(planDraft(p, p.sort))}>
+                            Edit
+                          </button>
+                        )}
+                        {mayDelete && (
+                          <button className="btn ghost" onClick={() => remove(p)}>
+                            Delete
+                          </button>
+                        )}
+                      </div>
                     </td>
                   )}
                 </tr>
@@ -239,6 +258,21 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
       {draft && (
         <div className="card stack">
           <b>{draft.isNew ? 'New plan' : `Edit ${editing?.name ?? draft.id}`}</b>
+          {draft.isNew && (
+            <div className="seg" role="group" aria-label="Kind of offer" style={{ maxWidth: 360 }}>
+              <button className={draft.oneTime ? '' : 'on'} onClick={() => set({ oneTime: false })}>
+                Subscription
+              </button>
+              <button className={draft.oneTime ? 'on' : ''} onClick={() => set({ oneTime: true })}>
+                One-time purchase
+              </button>
+            </div>
+          )}
+          {draft.oneTime && (
+            <p className="small muted" style={{ margin: 0 }}>
+              Buyers get the printable Study Material PDFs. It does not open any courses.
+            </p>
+          )}
           <div className="form-grid">
             {draft.isNew && (
               <label className="field">
@@ -250,11 +284,18 @@ function PlansView({ data, mayEdit, act }: { data: PricingData; mayEdit: boolean
               <span>Name</span>
               <input className="admin-input" value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="Duo" />
             </label>
-            <label className="field">
-              <span>Courses included (empty = every course)</span>
-              <input className="admin-input" inputMode="numeric" value={draft.courses} onChange={(e) => set({ courses: e.target.value.replace(/\D/g, '') })} />
-            </label>
-            {draft.id !== FREE_PLAN && (
+            {draft.oneTime ? (
+              <label className="field">
+                <span>One-time price ($)</span>
+                <input className="admin-input" inputMode="decimal" value={draft.once} onChange={(e) => set({ once: e.target.value })} placeholder="10.00" />
+              </label>
+            ) : (
+              <label className="field">
+                <span>Courses included (empty = every course)</span>
+                <input className="admin-input" inputMode="numeric" value={draft.courses} onChange={(e) => set({ courses: e.target.value.replace(/\D/g, '') })} />
+              </label>
+            )}
+            {draft.id !== FREE_PLAN && !draft.oneTime && (
               <>
                 <label className="field">
                   <span>Monthly price ($)</span>
@@ -487,7 +528,7 @@ function CodesView({ data, mayEdit, mayDelete, act }: { data: PricingData; mayEd
   const [draft, setDraft] = useState<CodeDraft | null>(null)
   const [filter, setFilter] = useState<'all' | 'coupon' | 'affiliate'>('all')
   const [copied, setCopied] = useState<string | null>(null)
-  const paid = data.plans.filter((p) => p.id !== FREE_PLAN)
+  const paid = data.plans.filter((p) => p.id !== FREE_PLAN && p.once === null)
   const set = (patch: Partial<CodeDraft>) => setDraft((d) => (d ? { ...d, ...patch } : d))
   const rows = data.codes.filter((c) => filter === 'all' || c.kind === filter)
   const link = (code: string) => `${import.meta.env.DEV ? window.location.origin : APP_URL}/?code=${encodeURIComponent(code)}`

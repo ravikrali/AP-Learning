@@ -61,7 +61,11 @@ export function LearnPage() {
         <div className="card notice">
           <b>Pick your first course</b>
           <div className="small">
-            Your free plan includes any {freeCount === 1 ? 'one course' : `${freeCount} courses`}. Tap a course under Ready now to start.
+            {freeCount
+              ? `Your free plan includes any ${freeCount === 1 ? 'one course' : `${freeCount} courses`}. Tap a course under Ready now to start.`
+              : slots > 0
+                ? 'Tap a course under Ready now to start.'
+                : 'Choose a plan, then tap a course under Ready now to start.'}
           </div>
         </div>
       )}

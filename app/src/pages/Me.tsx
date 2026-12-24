@@ -2,7 +2,7 @@ import { useRef, useState, useSyncExternalStore } from 'react'
 import { syncNow, syncStore } from '../lib/sync'
 import { Link } from 'react-router-dom'
 import { COURSES } from '../content'
-import { planOf, unlimited } from '../../shared/pricing'
+import { FREE_PLAN, hasFreePlan, planOf, unlimited } from '../../shared/pricing'
 import { usePricing } from '../lib/pricing'
 import { courseTitle, openable, useAccount } from '../lib/account'
 import { minutesByDay } from '../lib/track'
@@ -154,13 +154,13 @@ export function MePage() {
       <Link to="/plans" className="card row" style={{ marginTop: 10, textDecoration: 'none', color: 'inherit', padding: 14 }}>
         <span style={{ fontSize: 24 }}>⭐</span>
         <span className="grow">
-          <b>{planOf(pricing, account.ownPlan).name} plan</b>
+          <b>{planOf(pricing, account.ownPlan).id === FREE_PLAN && !hasFreePlan(pricing) ? 'Plans' : `${planOf(pricing, account.ownPlan).name} plan`}</b>
           <span className="small muted" style={{ display: 'block' }}>
             {unlimited(pricing, account.plan)
               ? 'Every course included'
               : account.courses.length
                 ? account.courses.map(courseTitle).join(', ')
-                : 'Choose your free courses'}
+                : 'Choose your plan and courses'}
           </span>
         </span>
         <span className="muted">›</span>

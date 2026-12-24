@@ -4,8 +4,11 @@ import { CATALOG, CATEGORIES } from '../../shared/catalog'
 import {
   discounted,
   FREE_PLAN,
+  hasFreePlan,
+  isOnce,
   money,
   offeredPlans,
+  offeredProducts,
   pickLimit,
   planFeatures,
   planOf,
@@ -16,6 +19,7 @@ import {
   type PlanId,
 } from '../../shared/pricing'
 import { BUILT } from '../content'
+import { MATERIALS } from '../../shared/materials'
 import { BRAND } from '../../shared/brand'
 import { Trademark } from '../components/Legal'
 import { useApp } from '../lib/app'
@@ -26,6 +30,7 @@ import {
   checkCode,
   choosePlan,
   courseTitle,
+  downloadMaterial,
   openable,
   pickProblem,
   refreshAccount,
@@ -44,9 +49,9 @@ const shortDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, {
 
 /** The price line of a plan card: "$5.99/month", "$59.00/year", "Free". */
 export function PriceTag({ plan, interval, code }: { plan: Plan; interval: Interval; code?: CodeInfo | null }) {
-  const cents = interval === 'year' && plan.yearly ? plan.yearly : plan.monthly
-  const per = interval === 'year' && plan.yearly ? '/year' : '/month'
-  const fits = code && plan.id !== FREE_PLAN && (!code.plans.length || code.plans.includes(plan.id))
+  const cents = plan.once ?? (interval === 'year' && plan.yearly ? plan.yearly : plan.monthly)
+  const per = isOnce(plan) ? ' one time' : interval === 'year' && plan.yearly ? '/year' : '/month'
+  const fits = code && !isOnce(plan) && plan.id !== FREE_PLAN && (!code.plans.length || code.plans.includes(plan.id))
   const first = fits ? discounted(cents, code) : cents
   return (
     <div className="plan-price">
@@ -93,7 +98,15 @@ export function CourseGate({ courseId, children }: { courseId: string; children:
         ) : (
           <>
             <p>
-              <b>{title}</b> isn't in your plan yet. Your plan includes {a.courses.map(courseTitle).join(', ')}.
+              {limit === 0 ? (
+                <>
+                  Choose a plan to open <b>{title}</b>.
+                </>
+              ) : (
+                <>
+                  <b>{title}</b> isn't in your plan yet. Your plan includes {a.courses.map(courseTitle).join(', ')}.
+                </>
+              )}
             </p>
             <Link className="btn" to="/plans">
               See plans
@@ -135,13 +148,67 @@ function PlanCard({
     <div className={`plan-card ${plan.courses === null ? 'top' : ''} ${current ? 'current' : ''}`}>
       <div className="plan-name">{plan.name}</div>
       <PriceTag plan={plan} interval={interval} code={code} />
-      {trial && plan.active && <div className="small" style={{ color: 'var(--good)', fontWeight: 700 }}>{plan.trialDays} days free, then billed</div>}
+      {trial && plan.active && <div className="small" style={{ color: 'var(--good)', fontWeight: 700 }}>{plan.trialDays} days free, no card needed. To keep it after that: {money(interval === 'year' && plan.yearly ? plan.yearly : plan.monthly)} a {interval === 'year' && plan.yearly ? 'year' : 'month'}.</div>}
       <ul>
         {planFeatures(plan).map((f) => (
           <li key={f}>{f}</li>
         ))}
       </ul>
       <div className="plan-action">{action}</div>
+    </div>
+  )
+}
+
+/** A one-time purchase, and its downloads once it is bought. */
+function ProductCard({ product, a, busy, onChoose }: { product: Plan; a: Account; busy: boolean; onChoose: (p: PlanId) => void }) {
+  const { user } = useApp()
+  const action =
+    user.guest || !user.token ? (
+      <span className="small muted">Sign in with Google to buy</span>
+    ) : !a.billing ? (
+      <span className="small muted">Coming soon</span>
+    ) : (
+      <button className="btn" disabled={busy} onClick={() => onChoose(product.id)}>
+        Buy {product.name}
+      </button>
+    )
+  return (
+    <div className="plan-card">
+      <div className="plan-name">{product.name}</div>
+      <PriceTag plan={product} interval="month" />
+      <ul>
+        {planFeatures(product).map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+      <div className="plan-action">{action}</div>
+    </div>
+  )
+}
+
+function Downloads() {
+  const [busy, setBusy] = useState<string | null>(null)
+  const [err, setErr] = useState<string | null>(null)
+  async function get(file: string) {
+    setBusy(file)
+    setErr(null)
+    try {
+      await downloadMaterial(file)
+    } catch (e) {
+      setErr((e as Error).message)
+    } finally {
+      setBusy(null)
+    }
+  }
+  return (
+    <div className="card stack" style={{ marginTop: 12 }}>
+      <b>Your study material</b>
+      {MATERIALS.map((m) => (
+        <button key={m.file} className="btn secondary" disabled={!!busy} onClick={() => get(m.file)}>
+          {busy === m.file ? 'Downloading…' : `Download ${m.title} (PDF)`}
+        </button>
+      ))}
+      {err && <div className="small" style={{ color: 'var(--oops)' }}>{err}</div>}
     </div>
   )
 }
@@ -162,23 +229,29 @@ export function PlansPage() {
   const signedIn = !user.guest && !!user.token
 
   const shown = offeredPlans(pricing)
-  if (!shown.some((p) => p.id === a.ownPlan)) shown.push(planOf(pricing, a.ownPlan))
+  const products = offeredProducts(pricing)
+  const owned = a.products.length > 0
+  const hasFree = hasFreePlan(pricing)
+  if ((a.ownPlan !== FREE_PLAN || hasFree) && !shown.some((p) => p.id === a.ownPlan)) shown.push(planOf(pricing, a.ownPlan))
   const yearly = shown.some((p) => p.yearly)
 
   // Back from Stripe: the webhook can take a few seconds, so check again a few times.
   useEffect(() => {
-    if (checkout !== 'done') {
+    if (checkout !== 'done' && checkout !== 'bought') {
       void refreshAccount().catch(() => undefined)
       return
     }
-    setMsg('Thank you! Setting up your plan…')
+    const bought = checkout === 'bought'
+    setMsg(bought ? 'Thank you! Getting your downloads ready…' : 'Thank you! Setting up your plan…')
     let n = 0
     const t = window.setInterval(async () => {
       n++
       const fresh = await refreshAccount().catch(() => null)
-      if ((fresh && fresh.paidPlan !== FREE_PLAN) || n > 10) {
+      const arrived = !!fresh && (bought ? fresh.products.length > 0 : fresh.paidPlan !== FREE_PLAN)
+      if (arrived || n > 10) {
         window.clearInterval(t)
-        setMsg(fresh && fresh.paidPlan !== FREE_PLAN ? `🎉 You're on ${planOf(pricing, fresh.paidPlan).name}. Pick your courses below.` : 'Payment received. Your plan will appear in a minute.')
+        if (bought) setMsg(arrived ? '🎉 Your study material is ready to download below.' : 'Your downloads will appear here once the payment clears. Bank payments can take a few days.')
+        else setMsg(fresh && fresh.paidPlan !== FREE_PLAN ? `🎉 You're on ${planOf(pricing, fresh.paidPlan).name}. Pick your courses below.` : 'Payment received. Your plan will appear in a minute.')
         nav('/plans', { replace: true })
       }
     }, 2000)
@@ -208,14 +281,19 @@ export function PlansPage() {
   }
 
   async function choose(p: PlanId) {
+    const next = pricing.plans.find((x) => x.id === p)
+    if (a.status === 'trialing' && next && p !== FREE_PLAN && !isOnce(next) && !next.trialDays) {
+      const cents = interval === 'year' && next.yearly ? next.yearly : next.monthly
+      if (!window.confirm(`Switching to ${next.name} ends your free trial and charges ${money(cents)} now. Continue?`)) return
+    }
     setBusy(true)
     setMsg(null)
     try {
       if (p === FREE_PLAN) {
         await cancelPlan(false)
-        setMsg(`Done. You keep ${planOf(pricing, a.paidPlan).name} until ${longDate(a.periodEnd)}, then move to Free.`)
+        setMsg(`Done. You keep ${planOf(pricing, a.paidPlan).name} until ${longDate(a.periodEnd)}${hasFree ? ', then move to Free' : ', and nothing more is charged'}.`)
       } else {
-        const r = await choosePlan(p, interval, code?.code)
+        const r = await choosePlan(p, interval, next && isOnce(next) ? undefined : code?.code)
         if (r.url) window.location.href = r.url
         else setMsg(`🎉 Switched to ${planOf(pricing, p).name}. Any difference is prorated on your next bill.${r.note ? ` ${r.note}` : ''}`)
       }
@@ -259,7 +337,10 @@ export function PlansPage() {
         {shown.map((p) => (
           <PlanCard key={p.id} plan={p} a={a} busy={busy} interval={interval} code={code} onChoose={choose} />
         ))}
+        {!owned && products.map((p) => <ProductCard key={p.id} product={p} a={a} busy={busy} onChoose={choose} />)}
       </div>
+
+      {owned && <Downloads />}
 
       {signedIn && a.billing && a.paidPlan === FREE_PLAN && (
         <form
@@ -292,15 +373,20 @@ export function PlansPage() {
       {a.paidPlan !== FREE_PLAN && (
         <div className="card stack" style={{ marginTop: 12 }}>
           <div className="small">
-            {a.cancelAtPeriodEnd ? `Your ${paid.name} plan ends on ${longDate(a.periodEnd)}.` : `${paid.name} renews on ${longDate(a.periodEnd)}.`}
-            {a.priceCents ? ` You pay ${money(a.priceCents)} a ${a.interval === 'year' ? 'year' : 'month'}${a.code ? ` (code ${a.code})` : ''}.` : ''}
-            {a.status === 'trialing' && ' 🎁 You are in your free trial.'}
+            {a.cancelAtPeriodEnd ? `Your ${paid.name} plan ends on ${longDate(a.periodEnd)}.` : a.status === 'trialing' ? `Your free trial of ${paid.name} runs until ${longDate(a.periodEnd)}.` : `${paid.name} renews on ${longDate(a.periodEnd)}.`}
+            {a.priceCents && a.status !== 'trialing' ? ` You pay ${money(a.priceCents)} a ${a.interval === 'year' ? 'year' : 'month'}${a.code ? ` (code ${a.code})` : ''}.` : ''}
+            {a.status === 'trialing' && ' 🎁 You are in your free trial. To keep your course after it ends, add a card under Billing & receipts. Without a card it just ends, and nothing is charged.'}
             {a.status === 'past_due' && ' ⚠️ The last payment did not go through. Please update the card.'}
           </div>
           <div className="row">
             <button className="btn secondary grow" disabled={busy} onClick={manage}>
               💳 Billing & receipts
             </button>
+            {!hasFree && !a.cancelAtPeriodEnd && (
+              <button className="btn ghost" disabled={busy} onClick={() => choose(FREE_PLAN)}>
+                Cancel plan
+              </button>
+            )}
             {a.cancelAtPeriodEnd && (
               <button className="btn grow" disabled={busy} onClick={() => cancelPlan(true).catch((e) => setMsg(e.message))}>
                 Keep my plan
@@ -328,6 +414,7 @@ export function CoursePicker() {
   const limit = pickLimit(pricing, a.plan)
   const all = unlimited(pricing, a.plan)
   const promo = promoCourses(pricing)
+  const picked = limit ? a.courses : []
 
   async function toggle(id: string) {
     setErr(null)
@@ -343,10 +430,10 @@ export function CoursePicker() {
 
   return (
     <>
-      <div className="section-title">{all ? 'Every course is included' : `Your courses · ${a.courses.length} of ${limit}`}</div>
+      <div className="section-title">{all ? 'Every course is included' : limit ? `Your courses · ${a.courses.length} of ${limit}` : 'Courses'}</div>
       {!all && (
         <p className="small muted" style={{ marginTop: -4 }}>
-          Tap a course to add it. You can swap a course out once every 30 days.
+          {limit ? 'Tap a course to add it.' : 'Choose a plan above, then tap the courses you want.'} You can swap a course out once every 30 days.
           {a.switchAvailableAt && ` Next swap: ${longDate(a.switchAvailableAt)}.`}
         </p>
       )}
@@ -365,7 +452,7 @@ export function CoursePicker() {
           <div className="chips">
             {CATALOG.filter((c) => c.category === cat).map((c) => {
               const built = BUILT.has(c.id)
-              const on = all || a.courses.includes(c.id)
+              const on = all || picked.includes(c.id)
               if (!built)
                 return (
                   <button
