@@ -2,7 +2,7 @@
 // portal and the Worker.
 //
 // The live set is kept in the database and edited in the admin portal (Pricing tab).
-// DEFAULT_PRICING is what a fresh database starts with (migration 0006) and what the app shows
+// DEFAULT_PRICING is what the app shows
 // until it has heard from the server.
 //
 // Prices are in cents. Changing a price only affects new subscriptions: Stripe keeps everyone
@@ -57,9 +57,9 @@ export interface Pricing {
 
 export const DEFAULT_PRICING: Pricing = {
   plans: [
-    { id: 'free', name: 'Free', blurb: 'Any 2 courses, every lesson and practice exam', courses: 2, monthly: 0, yearly: null, once: null, trialDays: 0, sort: 0, active: true },
-    { id: 'three', name: 'Trio', blurb: 'Any 3 courses', courses: 3, monthly: 599, yearly: null, once: null, trialDays: 0, sort: 1, active: true },
-    { id: 'all', name: 'Everything', blurb: 'Every course, including new ones as they arrive', courses: null, monthly: 1299, yearly: null, once: null, trialDays: 0, sort: 2, active: true },
+    { id: 'one', name: 'One Course', blurb: 'Any one course, with a 30-day free trial, no card needed', courses: 1, monthly: 500, yearly: null, once: null, trialDays: 30, sort: 10, active: true },
+    { id: 'two', name: 'Two Courses', blurb: 'Any two courses', courses: 2, monthly: 800, yearly: null, once: null, trialDays: 0, sort: 11, active: true },
+    { id: 'study', name: 'Study Material', blurb: 'Printable textbooks, flashcards and practice exams', courses: null, monthly: 0, yearly: null, once: 1000, trialDays: 0, sort: 12, active: true },
   ],
   promos: [],
 }

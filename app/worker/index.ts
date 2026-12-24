@@ -979,6 +979,10 @@ async function checkout(req: Request, env: Env) {
       ...(endTrial ? { trial_end: 'now', payment_behavior: 'error_if_incomplete' } : {}),
       cancel_at_period_end: 'false',
       metadata: { plan: plan.id, user_sub: u.sub, code: a.code ?? '' },
+    }).catch((e) => {
+      // most likely there is no card yet, as the trial did not ask for one
+      if (endTrial && e instanceof StripeError) throw new HttpError(402, `${plan.name} starts with a payment, and it did not go through. Add or update your card under Billing & receipts, then switch again.`)
+      throw e
     })
     await syncSubscription(env, s.id, u.sub)
     return json({ changed: true, account: await accountView(env, u), note: code ? 'Codes are for new subscriptions, so yours was not used for this switch.' : undefined })
@@ -991,7 +995,12 @@ async function checkout(req: Request, env: Env) {
     line_items: [{ price: await priceId(env, plan, interval), quantity: 1 }],
     client_reference_id: u.sub,
     ...(a.stripe_customer ? { customer: a.stripe_customer } : { customer_email: u.email }),
-    subscription_data: { metadata: meta, ...(trial ? { trial_period_days: trial } : {}) },
+    // a trial needs no card: without one by the last day, the plan simply ends and nothing is charged
+    ...(trial ? { payment_method_collection: 'if_required' } : {}),
+    subscription_data: {
+      metadata: meta,
+      ...(trial ? { trial_period_days: trial, trial_settings: { end_behavior: { missing_payment_method: 'cancel' } } } : {}),
+    },
     metadata: meta,
     // codes are made in the admin portal (Pricing), so Stripe's own promo-code box is not offered
     ...(code && hasDiscount(code) ? { discounts: [{ coupon: await ensureCoupon(env, code) }] } : {}),

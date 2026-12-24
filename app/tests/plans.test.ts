@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { CATALOG } from '../shared/catalog'
 import {
-  biggerPlan, canOpen, checkPickChange, codeProblem, DEFAULT_PRICING, describeDiscount, discounted, offeredPlans, offeredProducts, pickLimit, planRank, promoCourses,
+  biggerPlan, canOpen, checkPickChange, codeProblem, describeDiscount, discounted, offeredPlans, offeredProducts, pickLimit, planRank, promoCourses,
   trimPicks, validateCode, validatePlan, validatePromo, type DiscountCode, type Pricing,
 } from '../shared/pricing'
 import { addMinutes, planToIcs } from '../shared/plan'
@@ -12,7 +12,15 @@ import { buildPlan, learningItems, minutesNeeded, planStatus, type PlanAnswers }
 import { forecast, fillMonths } from '../src/admin/forecast'
 import { couponId, formEncode, planFromLookupKey, lookupKey, readSubscription, signPayload, verifyStripeSignature } from '../worker/stripe'
 
-const P = DEFAULT_PRICING
+// a made-up set of plans for the rules below
+const P: Pricing = {
+  plans: [
+    { id: 'free', name: 'Free', blurb: 'Any 2 courses, every lesson and practice exam', courses: 2, monthly: 0, yearly: null, once: null, trialDays: 0, sort: 0, active: true },
+    { id: 'three', name: 'Trio', blurb: 'Any 3 courses', courses: 3, monthly: 599, yearly: null, once: null, trialDays: 0, sort: 1, active: true },
+    { id: 'all', name: 'Everything', blurb: 'Every course, including new ones as they arrive', courses: null, monthly: 1299, yearly: null, once: null, trialDays: 0, sort: 2, active: true },
+  ],
+  promos: [],
+}
 
 const chem = COURSES[0]
 

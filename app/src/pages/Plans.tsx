@@ -148,7 +148,7 @@ function PlanCard({
     <div className={`plan-card ${plan.courses === null ? 'top' : ''} ${current ? 'current' : ''}`}>
       <div className="plan-name">{plan.name}</div>
       <PriceTag plan={plan} interval={interval} code={code} />
-      {trial && plan.active && <div className="small" style={{ color: 'var(--good)', fontWeight: 700 }}>{plan.trialDays} days free, then {money(interval === 'year' && plan.yearly ? plan.yearly : plan.monthly)} a {interval === 'year' && plan.yearly ? 'year' : 'month'}. Cancel before then and pay nothing.</div>}
+      {trial && plan.active && <div className="small" style={{ color: 'var(--good)', fontWeight: 700 }}>{plan.trialDays} days free, no card needed. To keep it after that: {money(interval === 'year' && plan.yearly ? plan.yearly : plan.monthly)} a {interval === 'year' && plan.yearly ? 'year' : 'month'}.</div>}
       <ul>
         {planFeatures(plan).map((f) => (
           <li key={f}>{f}</li>
@@ -373,9 +373,9 @@ export function PlansPage() {
       {a.paidPlan !== FREE_PLAN && (
         <div className="card stack" style={{ marginTop: 12 }}>
           <div className="small">
-            {a.cancelAtPeriodEnd ? `Your ${paid.name} plan ends on ${longDate(a.periodEnd)}.` : `${paid.name} renews on ${longDate(a.periodEnd)}.`}
-            {a.priceCents ? ` You pay ${money(a.priceCents)} a ${a.interval === 'year' ? 'year' : 'month'}${a.code ? ` (code ${a.code})` : ''}.` : ''}
-            {a.status === 'trialing' && ' 🎁 You are in your free trial.'}
+            {a.cancelAtPeriodEnd ? `Your ${paid.name} plan ends on ${longDate(a.periodEnd)}.` : a.status === 'trialing' ? `Your free trial of ${paid.name} runs until ${longDate(a.periodEnd)}.` : `${paid.name} renews on ${longDate(a.periodEnd)}.`}
+            {a.priceCents && a.status !== 'trialing' ? ` You pay ${money(a.priceCents)} a ${a.interval === 'year' ? 'year' : 'month'}${a.code ? ` (code ${a.code})` : ''}.` : ''}
+            {a.status === 'trialing' && ' 🎁 You are in your free trial. To keep your course after it ends, add a card under Billing & receipts. Without a card it just ends, and nothing is charged.'}
             {a.status === 'past_due' && ' ⚠️ The last payment did not go through. Please update the card.'}
           </div>
           <div className="row">

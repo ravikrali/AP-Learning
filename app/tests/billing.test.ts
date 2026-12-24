@@ -104,6 +104,9 @@ describe('the four offers', () => {
     expect((await call('/api/billing/checkout', { token: kid, body: { plan: 'one' } })).body.url).toContain('checkout.stripe.com')
     expect(lastCheckout().get('mode')).toBe('subscription')
     expect(lastCheckout().get('subscription_data[trial_period_days]')).toBe('30')
+    // no card is asked for, and without one the trial ends by itself
+    expect(lastCheckout().get('payment_method_collection')).toBe('if_required')
+    expect(lastCheckout().get('subscription_data[trial_settings][end_behavior][missing_payment_method]')).toBe('cancel')
     setSub('one', 500, 'trialing')
     await hook('checkout.session.completed', { id: 'cs_1', mode: 'subscription', subscription: 'sub_1', customer: 'cus_1', client_reference_id: 'dev:kid@example.com' })
     let a = (await call('/api/account', { token: kid })).body
@@ -118,6 +121,7 @@ describe('the four offers', () => {
     expect(a.paidPlan).toBe('free')
     await call('/api/billing/checkout', { token: kid, body: { plan: 'one' } })
     expect(lastCheckout().has('subscription_data[trial_period_days]')).toBe(false)
+    expect(lastCheckout().has('payment_method_collection')).toBe(false)
   })
 
   test('moving from the trial to two courses starts paying at once', async () => {
@@ -128,6 +132,14 @@ describe('the four offers', () => {
     const change = sent.filter((s) => s.path === 'subscriptions/sub_1' && s.method === 'POST').at(-1)!.body
     expect(change.get('trial_end')).toBe('now')
     expect(change.get('payment_behavior')).toBe('error_if_incomplete')
+    // no card yet: say what to do, and stay on the trial
+    const stripeFetch = fetch
+    vi.stubGlobal('fetch', async (u: string, i: RequestInit) =>
+      i.method === 'POST' ? new Response(JSON.stringify({ error: { message: 'no payment method' } }), { status: 402 }) : stripeFetch(u, i))
+    const r = await call('/api/billing/checkout', { token: kid, body: { plan: 'two' } })
+    expect(r.status).toBe(402)
+    expect(r.body.error).toMatch(/Add or update your card/)
+    expect((await call('/api/account', { token: kid })).body).toMatchObject({ paidPlan: 'one', status: 'trialing' })
   })
 
   test('study material: one-time checkout, downloads only once paid, gone after a refund', async () => {
@@ -202,7 +214,11 @@ describe('deleting plans', () => {
 
   test('without the free plan nothing opens until a plan is chosen', async () => {
     const [admin, kid] = [await signIn(OWNER), await signIn('kid@example.com')]
-    await call('/api/account/courses', { token: kid, body: { courses: ['chem', 'stats'] } })
+    // the migrations leave no free plan; put one back, use it, delete it again
+    expect((await call('/api/pricing')).body.plans.some((p: any) => p.id === 'free')).toBe(false)
+    const free = { isNew: true, id: 'free', name: 'Free', courses: 2, monthly: 0 }
+    expect((await call('/api/admin/pricing/plan', { method: 'PUT', token: admin, body: free })).status).toBe(200)
+    expect((await call('/api/account/courses', { token: kid, body: { courses: ['chem', 'stats'] } })).status).toBe(200)
     expect((await del('free', admin)).status).toBe(200)
     const r = await call('/api/account/courses', { token: kid, body: { courses: ['chem'] } })
     expect(r.body.error).toMatch(/Choose a plan/)
