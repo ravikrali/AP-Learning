@@ -53,7 +53,7 @@
 .lp-nav .btn { min-height: 40px; padding: 8px 14px; font-size: 15px; white-space: nowrap; }
 @media (max-width: 860px) { .lp-nav nav { display: none; } }
 
-.lp-rails { padding: 0; border-inline: 1px solid var(--border); }
+.lp-rails { padding: 0; }
 .lp-hero { text-align: center; padding: clamp(52px, 9vw, 108px) 20px clamp(44px, 6vw, 72px); }
 .lp h1 { font-size: clamp(32px, 9.4vw, 80px); line-height: 1.04; letter-spacing: -0.035em; }
 .lp h1 span { display: inline-block; }
@@ -67,7 +67,6 @@
 .lp-start > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
 .lp-start .btn { min-width: 180px; min-height: 54px; font-size: 17px; }
 
-@media (max-width: 760px) { .lp-rails { border-inline: none; } }
 
 /* ---------- the question window ---------- */
 .lp-window { margin: 0 clamp(12px, 3vw, 36px) clamp(48px, 7vw, 84px); border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
@@ -138,7 +137,7 @@
 @media (max-width: 760px) { .lp-soon { grid-template-columns: 1fr; padding-inline: 20px; } }
 
 /* any number of plans: an unfilled row stays plain */
-.lp-plans { background: none; }
+.lp-plans { background: none; clip-path: inset(0); }
 .lp-plans .lp-cell { box-shadow: 0 0 0 1px var(--border); }
 .lp-plans .plan-price { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
 .lp-plans .plan-price span { font-weight: 400; font-size: 15px; letter-spacing: 0; margin-left: 4px; }
