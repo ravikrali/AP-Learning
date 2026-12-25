@@ -13,6 +13,7 @@ import { RichText } from '../lib/RichText'
 import { usePricing } from '../lib/pricing'
 import { applyTheme } from '../lib/theme'
 import { trackVisit } from '../lib/visit'
+import { AppTour } from '../components/AppTour'
 import { LeadForm } from '../components/LeadForm'
 import { Trademark } from '../components/Legal'
 import { Logo } from '../components/Logo'
@@ -227,6 +228,8 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
             </p>
           </div>
         </section>
+
+        <AppTour />
 
         <TryIt onStart={start} />
 

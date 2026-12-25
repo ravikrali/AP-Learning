@@ -2036,6 +2036,29 @@ async function media(req: Request, env: Env, url: URL): Promise<Response> {
   return new Response(o.body, { headers })
 }
 
+/** A video that ships with the app. Static assets ignore Range, and iPhones refuse to play a video without it. */
+async function assetVideo(req: Request, env: Env): Promise<Response> {
+  const full = await env.ASSETS.fetch(new Request(req.url, { method: req.method, headers: req.headers }))
+  if (full.status !== 200 || !full.headers.get('content-type')?.startsWith('video/')) return full
+  const headers = new Headers(full.headers)
+  headers.set('accept-ranges', 'bytes')
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') ?? '')
+  if (req.method !== 'GET' || !m || (!m[1] && !m[2])) return new Response(full.body, { headers })
+  const all = await full.arrayBuffer()
+  const size = all.byteLength
+  // "bytes=5-9" and "bytes=5-" count from the start; "bytes=-5" is the last five
+  const from = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]))
+  const to = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1
+  if (from > to) {
+    headers.set('content-range', `bytes */${size}`)
+    headers.delete('content-length')
+    return new Response(null, { status: 416, headers })
+  }
+  headers.set('content-range', `bytes ${from}-${to}/${size}`)
+  headers.set('content-length', String(to - from + 1))
+  return new Response(all.slice(from, to + 1), { status: 206, headers })
+}
+
 async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   // The old address keeps working: every page moves to the same place on the new one (301).
   const moved = movedUrl(url)
@@ -2052,6 +2075,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     if (url.hostname.startsWith('admin.') && (url.pathname === '/' || url.pathname === '/index.html'))
       return env.ASSETS.fetch(new Request(new URL('/admin', url), req))
     if (url.hostname === APP_HOST && (url.pathname === '/admin' || url.pathname === '/admin.html')) return Response.redirect(`${ADMIN_URL}/`, 302)
+    if (url.pathname.endsWith('.mp4')) return assetVideo(req, env)
     return env.ASSETS.fetch(req)
   }
   try {
