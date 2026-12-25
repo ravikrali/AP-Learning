@@ -77,6 +77,8 @@ npm run deploy         # tests, build, database migrations, upload
 
 Courses can be added into a free slot any time; swapping one out is allowed once per 30 days. Admins can grant a plan without payment (Admin → Students). Rules live in `app/shared/catalog.ts` and are enforced by the server.
 
+**Getting started:** on the welcome page a student picks a course and signs in with Google; `POST /api/billing/trial` (`startTrial` in `app/worker/index.ts`) then makes the free-trial subscription directly, with no card and no Stripe Checkout page, and the course opens. It uses the first active plan that has trial days, works once per person, and ends by itself when no card was added. Someone who signs in without picking a course gets the same choice on Home (`app/src/components/StartCourse.tsx`). Google refuses sign-in inside the Instagram, TikTok, Facebook and Snapchat browsers, so the welcome page explains how to open it in a real browser there.
+
 Payments use **Stripe Checkout** (no card data touches our server). One-time setup:
 
 1. Create a Stripe account; in test mode copy the secret key (`sk_test_…`).

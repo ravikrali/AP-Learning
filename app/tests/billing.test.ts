@@ -191,6 +191,64 @@ describe('the four offers', () => {
   })
 })
 
+describe('starting the trial in one step', () => {
+  beforeEach(() => {
+    const stripeFetch = fetch
+    // making a subscription answers with its id; reading it back gives the trial
+    vi.stubGlobal('fetch', async (u: string, i: RequestInit) => {
+      if (u.endsWith('/v1/subscriptions') && i.method === 'POST') {
+        await stripeFetch(u, i)
+        return new Response(JSON.stringify({ id: 'sub_1' }))
+      }
+      if (u.endsWith('/v1/customers')) {
+        await stripeFetch(u, i)
+        return new Response(JSON.stringify({ id: 'cus_1' }))
+      }
+      return stripeFetch(u, i)
+    })
+  })
+  const made = () => sent.filter((s) => s.path === 'subscriptions' && s.method === 'POST')
+
+  test('opens the picked course at once, with no card and no charge at the end', async () => {
+    const kid = await signIn('kid@example.com')
+    setSub('one', 500, 'trialing')
+    const r = await call('/api/billing/trial', { token: kid, body: { course: 'stats' } })
+    expect(r.status).toBe(200)
+    expect(r.body).toMatchObject({ paidPlan: 'one', status: 'trialing', trialUsed: true, courses: ['stats'] })
+    const b = made()[0].body
+    expect(b.get('customer')).toBe('cus_1')
+    expect(b.get('trial_period_days')).toBe('30')
+    expect(b.get('trial_settings[end_behavior][missing_payment_method]')).toBe('cancel')
+    expect(b.get('metadata[user_sub]')).toBe('dev:kid@example.com')
+    expect(sent.some((s) => s.path === 'checkout/sessions')).toBe(false)
+    // Stripe's own message about it, arriving later, does not lose the course
+    await hook('customer.subscription.created', { id: 'sub_1' })
+    expect((await call('/api/account', { token: kid })).body.courses).toEqual(['stats'])
+  })
+
+  test('works once per person', async () => {
+    const kid = await signIn('kid@example.com')
+    setSub('one', 500, 'trialing')
+    await call('/api/billing/trial', { token: kid, body: { course: 'chem' } })
+    expect((await call('/api/billing/trial', { token: kid, body: { course: 'stats' } })).status).toBe(409)
+    setSub('one', 500, 'canceled')
+    await hook('customer.subscription.deleted', { id: 'sub_1' })
+    expect((await call('/api/billing/trial', { token: kid, body: { course: 'chem' } })).status).toBe(409)
+    expect(made()).toHaveLength(1)
+  })
+
+  test('needs a sign-in and a real course, and leaves nothing behind when Stripe says no', async () => {
+    expect((await call('/api/billing/trial', { body: { course: 'chem' } })).status).toBe(401)
+    const kid = await signIn('kid@example.com')
+    expect((await call('/api/billing/trial', { token: kid, body: { course: 'nope' } })).status).toBe(400)
+    const stripeFetch = fetch
+    vi.stubGlobal('fetch', async (u: string, i: RequestInit) =>
+      u.endsWith('/v1/subscriptions') ? new Response(JSON.stringify({ error: { message: 'down' } }), { status: 500 }) : stripeFetch(u, i))
+    expect((await call('/api/billing/trial', { token: kid, body: { course: 'chem' } })).status).toBe(502)
+    expect((await call('/api/account', { token: kid })).body).toMatchObject({ paidPlan: 'free', trialUsed: false, courses: [] })
+  })
+})
+
 describe('deleting plans', () => {
   const del = (id: string, token: string) => call(`/api/admin/pricing/plan?id=${id}`, { method: 'DELETE', token })
 

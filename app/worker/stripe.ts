@@ -33,7 +33,7 @@ export function formEncode(obj: Params, prefix = '', out = new URLSearchParams()
   return out
 }
 
-export async function stripe<T = Record<string, unknown>>(env: StripeEnv, method: 'GET' | 'POST', path: string, params: Params = {}): Promise<T> {
+export async function stripe<T = Record<string, unknown>>(env: StripeEnv, method: 'GET' | 'POST', path: string, params: Params = {}, idempotencyKey?: string): Promise<T> {
   if (!env.STRIPE_SECRET_KEY) throw new StripeError(503, 'Payments are not set up yet')
   const body = formEncode(params)
   const url = `https://api.stripe.com/v1/${path}${method === 'GET' && [...body].length ? `?${body}` : ''}`
@@ -42,6 +42,8 @@ export async function stripe<T = Record<string, unknown>>(env: StripeEnv, method
     headers: {
       authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
       ...(method === 'POST' ? { 'content-type': 'application/x-www-form-urlencoded' } : {}),
+      // the same key sent twice makes one thing, not two (a double tap, a retry)
+      ...(idempotencyKey ? { 'idempotency-key': idempotencyKey } : {}),
     },
     body: method === 'POST' ? body.toString() : undefined,
   })

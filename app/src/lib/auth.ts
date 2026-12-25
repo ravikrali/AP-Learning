@@ -125,6 +125,8 @@ export interface SignInOptions {
   askAge?: () => Promise<Birth | null>
   /** The student is under 13: no account was made. */
   onBlocked?: () => void
+  /** true while our server is being asked for a session, false when that ends without signing in */
+  onBusy?: (busy: boolean) => void
 }
 
 /**
@@ -170,31 +172,51 @@ export async function devSignIn(email: string, onUser: (u: User) => void, opts: 
   onUser(user)
 }
 
+/** What to do with the next Google answer. Google is set up once per page; the button can be drawn many times. */
+let onCredential: ((credential: string) => void) | null = null
+let ready = false
+
 export async function renderGoogleButton(el: HTMLElement, onUser: (u: User) => void, opts: SignInOptions = {}) {
   if (!GOOGLE_CLIENT_ID) throw new Error('Google sign-in is not configured yet (missing VITE_GOOGLE_CLIENT_ID).')
   await loadGsi()
   const gid = window.google!.accounts.id
-  gid.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    use_fedcm_for_prompt: true,
-    callback: async ({ credential }) => {
-      const p = decodeJwt(credential)
-      let user: User = {
-        sub: String(p.sub),
-        email: String(p.email),
-        name: String(p.given_name ?? p.name ?? p.email),
-        picture: typeof p.picture === 'string' ? p.picture : undefined,
-      }
-      const session = await serverSignIn('/api/auth/google', { credential }, opts)
-      if (session === 'stop') {
-        gid.disableAutoSelect()
-        return
-      }
-      // no session = the server could not be reached: sign in locally, sync after the next sign-in
-      if (session) user = { ...user, ...session }
-      saveSession(user)
-      onUser(user)
-    },
-  })
-  gid.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', width: 280 })
+  onCredential = async (credential) => {
+    const p = decodeJwt(credential)
+    let user: User = {
+      sub: String(p.sub),
+      email: String(p.email),
+      name: String(p.given_name ?? p.name ?? p.email),
+      picture: typeof p.picture === 'string' ? p.picture : undefined,
+    }
+    opts.onBusy?.(true)
+    const session = await serverSignIn('/api/auth/google', { credential }, opts)
+    if (session === 'stop') {
+      gid.disableAutoSelect()
+      opts.onBusy?.(false)
+      return
+    }
+    // no session = the server could not be reached: sign in locally, sync after the next sign-in
+    if (session) user = { ...user, ...session }
+    saveSession(user)
+    onUser(user)
+  }
+  if (!ready) {
+    gid.initialize({ client_id: GOOGLE_CLIENT_ID, use_fedcm_for_prompt: true, callback: ({ credential }) => onCredential?.(credential) })
+    ready = true
+  }
+  el.replaceChildren()
+  gid.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: 300 })
+}
+
+/**
+ * The app whose built-in browser this page is open in, if any. Google refuses to sign people in
+ * there ("disallowed_useragent"), so they have to open the page in their own browser first.
+ */
+export function inAppBrowser(ua = navigator.userAgent): string | null {
+  if (/Instagram/i.test(ua)) return 'Instagram'
+  if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'TikTok'
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'Facebook'
+  if (/Snapchat/i.test(ua)) return 'Snapchat'
+  if (/; wv\)/.test(ua)) return 'this app'
+  return null
 }

@@ -90,6 +90,9 @@ export const sortedPlans = (p: Pricing) => p.plans.filter((x) => !isOnce(x)).sor
 /** Plans offered to new subscribers, in order. */
 export const offeredPlans = (p: Pricing) => sortedPlans(p).filter((x) => x.active)
 
+/** The plan a new student can try free, if one is on offer (the first one with trial days). */
+export const trialPlan = (p: Pricing) => offeredPlans(p).find((x) => x.trialDays > 0 && x.id !== FREE_PLAN)
+
 /** One-time purchases on offer, in order. */
 export const offeredProducts = (p: Pricing) => p.plans.filter((x) => isOnce(x) && x.active).sort((a, b) => a.sort - b.sort)
 
