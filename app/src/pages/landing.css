@@ -55,7 +55,7 @@
 
 .lp-rails { padding: 0; border-inline: 1px solid var(--border); }
 .lp-hero { text-align: center; padding: clamp(52px, 9vw, 108px) 20px clamp(44px, 6vw, 72px); }
-.lp h1 { font-size: clamp(42px, 7.4vw, 80px); line-height: 1.04; letter-spacing: -0.035em; }
+.lp h1 { font-size: clamp(32px, 9.4vw, 80px); line-height: 1.04; letter-spacing: -0.035em; }
 .lp h1 span { display: inline-block; }
 .lp h1 .huh { color: #7f95bd; }
 .lp h1 .got { white-space: nowrap; animation: lp-clear 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.15s; }

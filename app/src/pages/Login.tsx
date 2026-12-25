@@ -204,7 +204,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
       <main className="lp-wrap lp-rails">
         <section className="lp-hero">
           <h1>
-            From <span className="huh">“huh?”</span> to <span className="got">“I’ve got this.”</span>
+            <span className="huh">Advanced courses</span> <span className="got">made easy to learn.</span>
           </h1>
           <p className="lp-lede">
             {BRAND.name} helps you learn your AP® course in short lessons, practice until it clicks, and walk into exam day with a plan.
