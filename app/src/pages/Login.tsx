@@ -367,7 +367,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
             <h2>{trial ? `Try a full course free for ${trial.trialDays} days.` : 'Simple plans.'}</h2>
             <p>{trial ? 'No card to start. Keep it only if it helps.' : 'Cancel a monthly plan anytime.'}</p>
           </div>
-          <div className="lp-grid lp-plans">
+          <div className="lp-grid lp-cards lp-plans">
             {[...offeredPlans(pricing), ...offeredProducts(pricing)].map((p) => (
               <article key={p.id} className="lp-cell">
                 <h3>{p.name}</h3>

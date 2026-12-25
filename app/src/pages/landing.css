@@ -141,9 +141,7 @@
 .lp-cards .lp-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 @media (max-width: 900px) { .lp-cards { gap: 14px; padding-inline: 20px; } }
 
-/* any number of plans: an unfilled row stays plain */
-.lp-plans { background: none; clip-path: inset(0); }
-.lp-plans .lp-cell { box-shadow: 0 0 0 1px var(--border); }
+.lp-plans { padding-bottom: 0; }
 .lp-plans .plan-price { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
 .lp-plans .plan-price span { font-weight: 400; font-size: 15px; letter-spacing: 0; margin-left: 4px; }
 .lp-cell .lp-trial { color: var(--gold); font-weight: 600; font-size: 15px; min-height: 1.5em; }
