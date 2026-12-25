@@ -154,9 +154,9 @@ h3 { font-size: 18px; margin: 0 0 4px; }
 .week div { flex: 1; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
 .week i { display: block; height: 28px; border-radius: 10px; background: var(--surface-2); margin-bottom: 4px; }
 .week i.on { background: var(--accent); }
-.continue { background: linear-gradient(135deg, var(--primary), #7a6ff0); color: #fff; border: none; }
+.continue { background: linear-gradient(135deg, #1c4c9a, #2a6fd0); color: #fff; border: none; }
 .continue .muted { color: rgba(255, 255, 255, 0.85); }
-.continue .btn { background: #fff; color: #3d3db8; }
+.continue .btn { background: #fff; color: #1c4c9a; }
 
 /* ---------- course map ---------- */
 .unit-card { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; }
