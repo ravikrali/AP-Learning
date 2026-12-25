@@ -136,6 +136,11 @@
 .lp-soon button:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .lp-soon { grid-template-columns: 1fr; padding-inline: 20px; } }
 
+/* separate cards instead of a ruled grid */
+.lp-cards { gap: 18px; background: none; border-block: none; padding: 0 28px clamp(48px, 7vw, 84px); }
+.lp-cards .lp-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+@media (max-width: 900px) { .lp-cards { gap: 14px; padding-inline: 20px; } }
+
 /* any number of plans: an unfilled row stays plain */
 .lp-plans { background: none; clip-path: inset(0); }
 .lp-plans .lp-cell { box-shadow: 0 0 0 1px var(--border); }

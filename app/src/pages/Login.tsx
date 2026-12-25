@@ -347,7 +347,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
           <div className="lp-head">
             <h2>For students, and the people cheering them on.</h2>
           </div>
-          <div className="lp-grid">
+          <div className="lp-grid lp-cards">
             {FOR.map((f) => (
               <article key={f.who} className="lp-cell">
                 <h3>{f.who}</h3>
