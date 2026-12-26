@@ -154,7 +154,7 @@ export function Progress({ pct }: { pct: number }) {
 
 export function Confetti() {
   const pieces = useMemo(() => {
-    const colors = ['#5b5bd6', '#13a89e', '#f2994a', '#e0a400', '#8e44ad', '#1f9d55']
+    const colors = ['#2a6fd0', '#13a89e', '#f2994a', '#e0a400', '#8e44ad', '#1f9d55']
     return Array.from({ length: 60 }, (_, i) => ({
       left: Math.random() * 100,
       delay: Math.random() * 0.6,

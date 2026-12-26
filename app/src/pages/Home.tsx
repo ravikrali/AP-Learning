@@ -6,12 +6,11 @@ import { setCurrentCourse } from '../lib/course'
 import { getPlan } from '../lib/plans'
 import { planStatus } from '../lib/schedule'
 import { today } from '../lib/db'
-import { usePricing } from '../lib/pricing'
-import { planOf } from '../../shared/pricing'
 import { trickyTopics } from '../lib/tips'
 import { TipSheet, TrickyTopics } from '../components/Help'
 import { ICON, ScheduleCards, TodayCard } from './Schedule'
 import { CourseGate } from './Plans'
+import { StartCourse } from '../components/StartCourse'
 import { InstallCard } from '../components/Install'
 import { COURSES, examInfo } from '../content'
 import type { Course } from '../content/types'
@@ -22,7 +21,6 @@ const GREETINGS = ['Hi', 'Hey', 'Welcome back', 'Good to see you']
 
 /** Home: a card for each of her courses, with its progress and today's plan. Tapping one opens that course's Home. */
 export function HomePage() {
-  const freeCount = planOf(usePricing(), 'free').courses ?? 0
   const account = useAccount()
   const mine = COURSES.filter((c) => openable(account, c.id))
 
@@ -32,13 +30,7 @@ export function HomePage() {
       <InstallCard />
 
       {!mine.length ? (
-        <div className="card continue">
-          <h3 style={{ marginTop: 0 }}>Choose your first course</h3>
-          <p className="muted small">{freeCount ? `Your free plan includes any ${freeCount === 1 ? 'one course' : `${freeCount} courses`}.` : 'Pick a plan, then the courses you want.'} More are on the way.</p>
-          <Link className="btn block" to="/learn">
-            Browse courses ▶
-          </Link>
-        </div>
+        <StartCourse />
       ) : (
         <>
           <h3 className="section-title">My courses</h3>

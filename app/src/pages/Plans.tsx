@@ -27,6 +27,7 @@ import {
   addCourse,
   billingPortal,
   cancelPlan,
+  canTry,
   checkCode,
   choosePlan,
   courseTitle,
@@ -40,6 +41,7 @@ import {
   type Account,
   type CodeInfo,
 } from '../lib/account'
+import { TrialNote, useStartCourse } from '../components/StartCourse'
 import { usePricing } from '../lib/pricing'
 import { linkCode } from '../lib/visit'
 import { TopBar } from '../components/bits'
@@ -67,6 +69,7 @@ export function CourseGate({ courseId, children }: { courseId: string; children:
   const a = useAccount()
   const pricing = usePricing()
   const [err, setErr] = useState<string | null>(null)
+  const trial = useStartCourse()
   if (openable(a, courseId, pricing)) return <>{children}</>
   const limit = pickLimit(pricing, a.plan)
   const hasSlot = a.courses.length < limit
@@ -94,6 +97,17 @@ export function CourseGate({ courseId, children }: { courseId: string; children:
             <button className="btn" onClick={() => addCourse(courseId).catch((e) => setErr(e.message))}>
               ✓ Add {title}
             </button>
+          </>
+        ) : BUILT.has(courseId) && canTry(a, pricing) ? (
+          <>
+            <p>
+              Try <b>{title}</b> free.
+            </p>
+            <TrialNote />
+            <button className="btn" disabled={!!trial.starting} onClick={() => void trial.start(courseId, 'trial')}>
+              {trial.starting ? 'Setting it up…' : `Start ${title} free`}
+            </button>
+            {trial.err && <p className="small" role="alert" style={{ color: 'var(--oops)' }}>{trial.err}</p>}
           </>
         ) : (
           <>

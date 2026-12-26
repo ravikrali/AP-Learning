@@ -8,7 +8,7 @@ import { isTelemetry, KEY_PATTERN, maxItemSize, mergeItem, type SyncItem } from 
 import { CATALOG_IDS } from '../shared/catalog'
 import {
   biggerPlan, checkPickChange, isOnce, CODE_PATTERN, codeProblem, describeDiscount, FREE_PLAN, hasDiscount, normalizeCode, planOf,
-  planRank, sortedPlans, SWITCH_DAYS, trimPicks, unlimited, validateCode, validatePlan, validatePromo,
+  planRank, sortedPlans, SWITCH_DAYS, trialPlan, trimPicks, unlimited, validateCode, validatePlan, validatePromo,
   type CoursePromo, type DiscountCode, type Interval, type Plan, type PlanId, type Pricing,
 } from '../shared/pricing'
 import { MATERIALS, materialKey } from '../shared/materials'
@@ -1016,6 +1016,62 @@ async function checkout(req: Request, env: Env) {
   return json({ url: session.url })
 }
 
+/**
+ * Start the free trial of one course in one step, without a trip to Stripe Checkout: the trial asks
+ * for no card, so there is nothing to type there. The subscription is the same one Checkout makes:
+ * without a card by the last day it ends by itself and nothing is charged.
+ */
+async function startTrial(req: Request, env: Env) {
+  const u = await currentUser(req, env)
+  const { course } = await readJson<{ course?: unknown }>(req)
+  if (typeof course !== 'string' || !CATALOG_IDS.has(course)) throw new HttpError(400, 'Pick a course')
+  const pricing = await loadPricing(env)
+  const plan = trialPlan(pricing)
+  if (!plan) throw new HttpError(400, 'There is no free trial right now. See Plans for what is on offer.')
+  const a = await getAccount(env, u.sub)
+  if (a.stripe_subscription) throw new HttpError(409, 'You have already used your free trial. See Plans to choose a plan.')
+  if (a.comp_plan) throw new HttpError(409, `You already have ${planOf(pricing, a.comp_plan).name}. Add the course from Learn.`)
+
+  // the code on the link they signed up through counts here as it does at checkout, if it still works
+  const ref = await env.DB.prepare('SELECT ref_code FROM users WHERE sub = ?').bind(u.sub).first<{ ref_code: string | null }>()
+  const code = ref?.ref_code ? await usableCode(env, ref.ref_code, plan.id, u.sub).catch(() => null) : null
+
+  // two taps in a row must not make two subscriptions
+  const once = `${u.sub}:${Math.floor(Date.now() / 600_000)}`
+  const price = await priceId(env, plan, 'month')
+  const customer =
+    a.stripe_customer ?? (await stripe<{ id: string }>(env, 'POST', 'customers', { email: u.email, metadata: { user_sub: u.sub } }, `trial-customer:${once}`)).id
+  // The pick is saved before the subscription exists, because Stripe's webhook can arrive while this
+  // is still running and writes the account row too. Without a plan the pick opens nothing.
+  await saveAccount(env, { ...a, stripe_customer: customer, courses: JSON.stringify([course]) })
+  let subscription: string
+  try {
+    const s = await stripe<{ id: string }>(
+      env,
+      'POST',
+      'subscriptions',
+      {
+        customer,
+        items: [{ price }],
+        trial_period_days: plan.trialDays,
+        trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
+        payment_settings: { save_default_payment_method: 'on_subscription' },
+        metadata: { plan: plan.id, user_sub: u.sub, ...(code ? { code: code.code } : {}) },
+        ...(code && hasDiscount(code) ? { discounts: [{ coupon: await ensureCoupon(env, code) }] } : {}),
+      },
+      `trial:${once}`,
+    )
+    subscription = s.id
+  } catch (e) {
+    await saveAccount(env, { ...a, stripe_customer: customer })
+    throw e
+  }
+  if (code)
+    await env.DB.prepare('INSERT OR IGNORE INTO code_redemptions (code, user_sub, plan, at) VALUES (?, ?, ?, ?)').bind(code.code, u.sub, plan.id, now()).run()
+  await syncSubscription(env, subscription, u.sub)
+  return json(await accountView(env, u))
+}
+
 /** A one-time purchase: Stripe Checkout in payment mode. The webhook records it once the money is in. */
 async function buyOnce(req: Request, env: Env, u: User, product: Plan) {
   if (await ownsMaterials(env, u.sub)) throw new HttpError(400, `You already have ${product.name}.`)
@@ -1841,6 +1897,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (p === '/api/account/courses' && m === 'POST') return setCourses(req, env)
   if (p === '/api/interest' && m === 'POST') return setInterest(req, env)
   if (p === '/api/billing/checkout' && m === 'POST') return checkout(req, env)
+  if (p === '/api/billing/trial' && m === 'POST') return startTrial(req, env)
   if (p === '/api/materials' && m === 'GET') return downloadMaterial(req, env, url)
   if (p === '/api/billing/portal' && m === 'POST') return billingPortal(req, env)
   if (p === '/api/billing/cancel' && m === 'POST') return cancelPlan(req, env)
@@ -1979,6 +2036,29 @@ async function media(req: Request, env: Env, url: URL): Promise<Response> {
   return new Response(o.body, { headers })
 }
 
+/** A video that ships with the app. Static assets ignore Range, and iPhones refuse to play a video without it. */
+async function assetVideo(req: Request, env: Env): Promise<Response> {
+  const full = await env.ASSETS.fetch(new Request(req.url, { method: req.method, headers: req.headers }))
+  if (full.status !== 200 || !full.headers.get('content-type')?.startsWith('video/')) return full
+  const headers = new Headers(full.headers)
+  headers.set('accept-ranges', 'bytes')
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') ?? '')
+  if (req.method !== 'GET' || !m || (!m[1] && !m[2])) return new Response(full.body, { headers })
+  const all = await full.arrayBuffer()
+  const size = all.byteLength
+  // "bytes=5-9" and "bytes=5-" count from the start; "bytes=-5" is the last five
+  const from = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]))
+  const to = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1
+  if (from > to) {
+    headers.set('content-range', `bytes */${size}`)
+    headers.delete('content-length')
+    return new Response(null, { status: 416, headers })
+  }
+  headers.set('content-range', `bytes ${from}-${to}/${size}`)
+  headers.set('content-length', String(to - from + 1))
+  return new Response(all.slice(from, to + 1), { status: 206, headers })
+}
+
 async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   // The old address keeps working: every page moves to the same place on the new one (301).
   const moved = movedUrl(url)
@@ -1995,6 +2075,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     if (url.hostname.startsWith('admin.') && (url.pathname === '/' || url.pathname === '/index.html'))
       return env.ASSETS.fetch(new Request(new URL('/admin', url), req))
     if (url.hostname === APP_HOST && (url.pathname === '/admin' || url.pathname === '/admin.html')) return Response.redirect(`${ADMIN_URL}/`, 302)
+    if (url.pathname.endsWith('.mp4')) return assetVideo(req, env)
     return env.ASSETS.fetch(req)
   }
   try {

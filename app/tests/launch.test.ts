@@ -1,3 +1,4 @@
+import { inAppBrowser } from '../src/lib/auth'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
@@ -115,6 +116,28 @@ describe('business numbers', () => {
     expect(conversion(0, 0)).toBeNull()
     expect(costPerSignup(5000, 25)).toBe(200) // $50.00 over 25 sign-ups = $2.00 each
     expect(costPerSignup(5000, 0)).toBeNull()
+  })
+})
+
+describe('starting from the welcome page', () => {
+  test('the sample question for each course is still in its lesson', () => {
+    const login = readFileSync(join(__dirname, '..', 'src/pages/Login.tsx'), 'utf8')
+    const samples = [...login.matchAll(/(\w+): \{ lesson: '([^']+)', question: '([^']+)' \}/g)]
+    expect(samples.map((m) => m[1]).sort()).toEqual(COURSES.map((c) => c.id).sort())
+    for (const [, course, lesson, question] of samples) {
+      const l = COURSES.find((c) => c.id === course)!.units.flatMap((u) => u.lessons).find((x) => x.id === lesson)
+      expect(l?.cards.some((c) => c.kind === 'try' && c.question.id === question), question).toBe(true)
+    }
+  })
+
+  test('knows the in-app browsers where Google sign-in is refused, and leaves real browsers alone', () => {
+    const ios = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)'
+    expect(inAppBrowser(`${ios} Mobile/22B83 Instagram 360.0.0`)).toBe('Instagram')
+    expect(inAppBrowser(`${ios} Mobile/22B83 musical_ly_38.0 BytedanceWebview/d8a21c6`)).toBe('TikTok')
+    expect(inAppBrowser(`${ios} Mobile/22B83 [FBAN/FBIOS;FBAV/500.0]`)).toBe('Facebook')
+    expect(inAppBrowser('Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP4A; wv) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36')).toBe('this app')
+    expect(inAppBrowser(`${ios} Version/19.1 Mobile/15E148 Safari/604.1`)).toBeNull()
+    expect(inAppBrowser('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36')).toBeNull()
   })
 })
 

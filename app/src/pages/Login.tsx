@@ -1,537 +1,502 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ageBlocked, devSignIn, GOOGLE_CLIENT_ID, renderGoogleButton, saveSession, type Birth, type SignInOptions, type User } from '../lib/auth'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import './landing.css'
+import type { User } from '../lib/auth'
 import { BRAND } from '../../shared/brand'
 import { MIN_AGE } from '../../shared/age'
-import { Trademark } from '../components/Legal'
-import { ErrataList } from './Errata'
-import { BUILT, CATALOG, COURSES, unitQuestions } from '../content'
-import { hasFreePlan, offeredPlans, offeredProducts, planFeatures } from '../../shared/pricing'
-import { usePricing } from '../lib/pricing'
-import { PriceTag } from './Plans'
-import { DEFAULT_MASCOT, Mascot } from '../components/Mascot'
-import { levelInfo } from '../lib/progress'
-import { leadVisitor, trackVisit } from '../lib/visit'
+import { CATEGORIES } from '../../shared/catalog'
+import { hasFreePlan, money, offeredPlans, offeredProducts, planFeatures, trialPlan } from '../../shared/pricing'
 import type { VisitEvent } from '../../shared/visit'
+import { BUILT, CATALOG, COURSES, examInfo, unitQuestions } from '../content'
+import { Diagram } from '../content/diagrams'
+import type { Question } from '../content/types'
+import { RichText } from '../lib/RichText'
+import { usePricing } from '../lib/pricing'
+import { applyTheme, landingIsDark, onDeviceLook, saveLandingLook } from '../lib/theme'
+import { trackVisit } from '../lib/visit'
+import { AppTour } from '../components/AppTour'
+import { Backdrop } from '../components/Backdrop'
+import { HeroScene } from '../components/HeroScene'
+import { LeadForm } from '../components/LeadForm'
+import { Trademark } from '../components/Legal'
+import { Logo } from '../components/Logo'
+import { DEFAULT_MASCOT, Mascot } from '../components/Mascot'
+import { QuestionView } from '../components/QuestionView'
+import { StartDialog, type StartAs } from '../components/StartDialog'
+import { ErrataList } from './Errata'
+import { PriceTag } from './Plans'
 import { PrivacyText } from './Support'
 
-// The climb shown on the landing page: foundations at the bottom, exam-ready at the top.
-// The words here describe the path, never a result: no promised scores or grades.
-// Each time round, the bear climbs a different subject: the same path works for every AP course.
-const STEPS = [
-  { label: 'Basics', icon: '🌱', caption: 'Start with the basics, even if the subject feels brand new.', xp: 0 },
-  { label: 'Get it', icon: '💡', caption: 'Build real understanding, one 5-minute lesson at a time.', xp: 320 },
-  { label: 'Practice', icon: '🧩', caption: 'Crack tough questions with tricks great teachers use.', xp: 1050 },
-  { label: 'Remember', icon: '🧠', caption: 'Lock it in with quick daily reviews and a study plan.', xp: 2900 },
-  { label: 'Ready', icon: '🏆', caption: 'Walk into exam day knowing what to expect.', xp: 5600 },
-]
-const SUBJECTS = ['chem', 'stats', 'bio', 'calcab', 'apush', 'psych', 'phys1', 'csa', 'macro', 'world'].map((id) => CATALOG.find((c) => c.id === id)!)
-const STEP_COLORS = ['#3cc7bc', '#5fb0f0', '#8d8df0', '#c58ee0', '#f2c443']
-const VB_W = 360
-const VB_H = 250
-const stepGeom = (i: number) => {
-  const w = 66
-  const x = 8 + i * 70
-  const top = 200 - i * 34
-  return { x, w, top, cx: x + w / 2 }
+const LESSONS = COURSES.flatMap((c) => c.units.flatMap((u) => u.lessons))
+const MINUTES = LESSONS.map((l) => l.minutes)
+const QUESTIONS = COURSES.reduce((n, c) => n + c.units.reduce((m, u) => m + unitQuestions(u).length, 0), 0)
+const FLASHCARDS = LESSONS.reduce((n, l) => n + l.flashcards.length, 0)
+
+/** The question a visitor can try for each course: a real one, straight from its lesson. */
+const SAMPLES: Record<string, { lesson: string; question: string }> = {
+  chem: { lesson: 'chem-3.6', question: 'c3.6-t1' },
+  stats: { lesson: 'stats-1.5', question: 's1.5-t1' },
 }
 
-function useReducedMotion() {
-  const [reduce] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
-  return reduce
+function sample(courseId: string) {
+  const s = SAMPLES[courseId]
+  const course = COURSES.find((c) => c.id === courseId)!
+  for (const unit of course.units)
+    for (const lesson of unit.lessons)
+      if (lesson.id === s?.lesson)
+        for (const card of lesson.cards) if (card.kind === 'try' && card.question.id === s.question) return { course, unit, lesson, question: card.question as Question }
+  return null
 }
 
-function Journey() {
-  const reduce = useReducedMotion()
-  const [stage, setStage] = useState(reduce ? STEPS.length - 1 : 0)
-  const [warp, setWarp] = useState(false)
-  const [loop, setLoop] = useState(0)
+const trick = LESSONS.flatMap((l) => l.cards).find((c) => c.kind === 'hack' && /Nick the Camel/.test(c.title))
 
-  useEffect(() => {
-    if (reduce) return
-    const last = stage === STEPS.length - 1
-    const t = window.setTimeout(
-      () => {
-        if (last) {
-          setWarp(true)
-          setStage(0)
-          setLoop((n) => n + 1)
-        } else {
-          setWarp(false)
-          setStage(stage + 1)
-        }
-      },
-      last ? 3400 : stage === 0 && warp ? 1300 : 1700,
-    )
-    return () => window.clearTimeout(t)
-  }, [stage, reduce, warp])
-
-  const s = STEPS[stage]
-  const lv = levelInfo(s.xp)
-  const g = stepGeom(stage)
-  const top = stage === STEPS.length - 1
-  const bearW = 17 // % of scene width
-  const subject = SUBJECTS[loop % SUBJECTS.length]
-
-  return (
-    <div className="journey" aria-hidden>
-      <div className="hud">
-        <span className="pill" key={subject.id}>
-          {subject.emoji} {subject.short} · Level {lv.level}
-        </span>
-        <div className="hud-bar">
-          <div style={{ width: `${(stage / (STEPS.length - 1)) * 100}%` }} />
-        </div>
-      </div>
-
-      <div className="scene">
-        <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className="steps">
-          <defs>
-            {STEP_COLORS.map((c, i) => (
-              <linearGradient key={i} id={`stepg${i}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor={c} />
-                <stop offset="1" stopColor={c} stopOpacity="0.55" />
-              </linearGradient>
-            ))}
-          </defs>
-          {STEPS.map((st, i) => {
-            const { x, w, top: ty } = stepGeom(i)
-            const lit = i <= stage
-            return (
-              <g key={st.label} className={`step ${lit ? 'lit' : ''}`}>
-                <rect x={x} y={ty} width={w} height={VB_H - 8 - ty} rx={10} fill={lit ? `url(#stepg${i})` : 'var(--surface-2)'} stroke={lit ? STEP_COLORS[i] : 'var(--border)'} strokeWidth={2} />
-                <text x={x + w / 2} y={VB_H - 34} textAnchor="middle" fontSize={20}>
-                  {st.icon}
-                </text>
-                <text x={x + w / 2} y={VB_H - 16} textAnchor="middle" className="step-label" fill={lit ? '#12141c' : 'var(--muted)'}>
-                  {st.label}
-                </text>
-              </g>
-            )
-          })}
-          {top && (
-            <g className="burst">
-              {Array.from({ length: 10 }, (_, k) => {
-                const a = (k / 10) * Math.PI * 2
-                const { cx, top: ty } = stepGeom(4)
-                return <circle key={k} cx={cx + Math.cos(a) * 46} cy={ty - 40 + Math.sin(a) * 34} r={3.5} fill={STEP_COLORS[k % 5]} />
-              })}
-            </g>
-          )}
-        </svg>
-
-        <div
-          className={`bear ${warp && stage === 0 ? 'warp' : ''}`}
-          style={{
-            width: `${bearW}%`,
-            left: `${(g.cx / VB_W) * 100 - bearW / 2}%`,
-            bottom: `${((VB_H - g.top) / VB_H) * 100 - 1}%`,
-          }}
-        >
-          <div className="hop" key={stage}>
-            <Mascot look={DEFAULT_MASCOT} mood={top ? 'cheer' : 'happy'} size={120} />
-          </div>
-          {stage > 0 && (
-            <span className="xp-float" key={`xp${stage}`}>
-              +XP
-            </span>
-          )}
-        </div>
-      </div>
-      <p className="caption" key={stage}>
-        {s.caption}
-      </p>
-    </div>
-  )
-}
-
-/** Fades its content in when scrolled into view; `seen` also counts that this part of the page was reached. */
-function Reveal({ children, delay = 0, seen }: { children: React.ReactNode; delay?: number; seen?: VisitEvent }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [shown, setShown] = useState(false)
+/** Counts that this part of the page was reached. */
+function Seen({ event, children, ...rest }: { event: VisitEvent; children: ReactNode; id?: string; className?: string }) {
+  const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) return setShown(true)
+    if (!el || !('IntersectionObserver' in window)) return
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true)
-          if (seen) trackVisit(seen)
-          io.disconnect()
-        }
+        if (!e.isIntersecting) return
+        trackVisit(event)
+        io.disconnect()
       },
-      { threshold: 0.2 },
+      { rootMargin: '0px 0px -25% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [seen])
+  }, [event])
   return (
-    <div ref={ref} className={`reveal-in ${shown ? 'in' : ''}`} style={{ transitionDelay: `${delay}ms` }}>
+    <section ref={ref} {...rest}>
       {children}
-    </div>
-  )
-}
-
-const HOW = [
-  { e: '📖', t: 'Learn it', d: 'Five-minute lessons that explain the why, not just the formula.' },
-  { e: '🪄', t: 'Crack it', d: 'Smart tricks and common traps, the way great teachers explain them.' },
-  { e: '🧠', t: 'Keep it', d: 'Quick flashcard reviews come back right before you would forget.' },
-  { e: '🏆', t: 'Practice it', d: 'Checkpoints and practice exams that follow the format of the AP® Exam.' },
-]
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-/**
- * The age question for a new account. It asks for the month and year only, and does not say
- * which answer is "right", so the honest answer is the easy one. Only the year is saved.
- */
-function AgeSheet({ onDone }: { onDone: (b: Birth | null) => void }) {
-  const [month, setMonth] = useState('')
-  const [year, setYear] = useState('')
-  const thisYear = new Date().getFullYear()
-  return (
-    <div className="sheet-backdrop">
-      <div className="sheet tip-sheet" role="dialog" aria-label="When were you born?">
-        <h3>One quick question</h3>
-        <p className="muted" style={{ marginTop: 4 }}>When were you born? We ask so we can follow the rules that protect younger students. Only the year is saved.</p>
-        <div className="lead-form">
-          <label>
-            <span>Month</span>
-            <select value={month} onChange={(e) => setMonth(e.target.value)}>
-              <option value="">Pick a month</option>
-              {MONTHS.map((m, i) => (
-                <option key={m} value={i + 1}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>Year</span>
-            <select value={year} onChange={(e) => setYear(e.target.value)}>
-              <option value="">Pick a year</option>
-              {Array.from({ length: 100 }, (_, i) => thisYear - i).map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button className="btn" disabled={!month || !year} onClick={() => onDone({ year: Number(year), month: Number(month) })}>
-            Continue
-          </button>
-          <button className="btn ghost" onClick={() => onDone(null)}>
-            Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/** "Tell me when my course is ready": the only place a visitor who has not signed in gives a name or email. */
-function LeadForm() {
-  const [email, setEmail] = useState('')
-  const [name, setName] = useState('')
-  const [course, setCourse] = useState('')
-  const [role, setRole] = useState<'parent' | 'student' | ''>('')
-  const [age13, setAge13] = useState(false)
-  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
-  const [err, setErr] = useState<string | null>(null)
-  const soon = CATALOG.filter((c) => !BUILT.has(c.id))
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault()
-    setErr(null)
-    setState('sending')
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email, name: name || undefined, course: course || undefined, role, age13, vid: (await leadVisitor()) ?? undefined }),
-      })
-      if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { error?: string }).error ?? 'Could not save that. Please try again.')
-      trackVisit('lead')
-      setState('done')
-    } catch (e2) {
-      setErr((e2 as Error).message === 'Failed to fetch' ? "Can't reach the server. Check your internet connection." : (e2 as Error).message)
-      setState('idle')
-    }
-  }
-
-  if (state === 'done')
-    return (
-      <section className="lead">
-        <h2>You're on the list 🎉</h2>
-        <p className="muted">We'll email {email} when {course ? soon.find((c) => c.id === course)?.title : 'new courses'} {course ? 'is' : 'are'} ready.</p>
-        <p className="small muted">
-          {role === 'parent' ? `We may also send you news about ${BRAND.name}. You can unsubscribe any time.` : 'That is the only email you will get from us.'}
-        </p>
-      </section>
-    )
-  return (
-    <section className="lead">
-      <h2>Waiting for another course?</h2>
-      <p className="muted">Leave your email and we'll tell you the day it's ready. Your vote also decides which course is written next.</p>
-      <form className="lead-form" onSubmit={submit}>
-        <fieldset className="lead-role">
-          <legend>I am a…</legend>
-          <label className="check">
-            <input type="radio" name="lead-role" required checked={role === 'parent'} onChange={() => setRole('parent')} />
-            <span>Parent or guardian</span>
-          </label>
-          <label className="check">
-            <input type="radio" name="lead-role" required checked={role === 'student'} onChange={() => setRole('student')} />
-            <span>Student</span>
-          </label>
-        </fieldset>
-        <label>
-          <span>First name (optional)</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="given-name" />
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} autoComplete="email" inputMode="email" />
-        </label>
-        <label>
-          <span>Course you want (optional)</span>
-          <select value={course} onChange={(e) => setCourse(e.target.value)}>
-            <option value="">Any new course</option>
-            {soon.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="check">
-          <input type="checkbox" required checked={age13} onChange={(e) => setAge13(e.target.checked)} />
-          <span>I am {MIN_AGE} or older</span>
-        </label>
-        {err && <p className="small" style={{ color: 'var(--oops)', margin: 0 }}>{err}</p>}
-        <button className="btn" disabled={state === 'sending'}>
-          {state === 'sending' ? 'Saving…' : 'Tell me when it’s ready'}
-        </button>
-        <p className="tiny muted" style={{ margin: 0 }}>
-          Students get one email, when the course they asked for is ready. Parents may also get news about {BRAND.name}, and can unsubscribe
-          any time. Under {MIN_AGE}? Please ask a parent to fill this in.
-        </p>
-      </form>
     </section>
   )
 }
 
+/** The app itself in a window: a real practice question from each course, answered right here. */
+function TryIt({ onStart }: { onStart: (course: string) => void }) {
+  const [id, setId] = useState(COURSES[0].id)
+  const [done, setDone] = useState(false)
+  const s = sample(id)
+  if (!s) return null
+  return (
+    <div className="lp-window" id="try">
+      <div className="lp-window-bar">
+        <span className="lp-window-title">Try a real question</span>
+        <div className="lp-tabs" role="group" aria-label="Course">
+          {COURSES.map((c) => (
+            <button
+              key={c.id}
+              aria-pressed={c.id === id}
+              onClick={() => {
+                setId(c.id)
+                setDone(false)
+              }}
+            >
+              {c.title}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="lp-window-body">
+        <ol className="lp-units" aria-label={`Units in ${s.course.title}`}>
+          {s.course.units.map((u) => (
+            <li key={u.id} className={u.id === s.unit.id ? 'on' : ''}>
+              <span>{u.number}</span>
+              {u.title}
+            </li>
+          ))}
+        </ol>
+        <div className="lp-question">
+          <p className="lp-crumb">
+            Unit {s.unit.number}: {s.lesson.title}
+          </p>
+          <QuestionView key={s.question.id} question={s.question} onResolved={() => setDone(true)} />
+          {done && (
+            <button className="btn" onClick={() => onStart(id)}>
+              Keep going with {s.course.title}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const examDay = (iso: string) => new Date(`${iso}T12:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+
+const FOR = [
+  {
+    who: 'Students',
+    line: 'Know what to do next, every time you sit down.',
+    points: ['A study plan built around your exam date', 'A hint and a second try before any answer is shown', 'Works on your phone, even offline', 'Short lessons that fit between homework and practice'],
+  },
+  {
+    who: 'Families',
+    line: 'Calm, careful study time you can feel good about.',
+    points: ['No ads, and we never sell data', 'No card to start, so there is no surprise bill', 'Cancel a monthly plan anytime', 'Rest days are fine: one missed day never breaks a streak'],
+  },
+  {
+    who: 'Teachers',
+    line: 'Practice that lines up with what you teach.',
+    points: ['Follows the published Course and Exam Description', 'Every lesson lists the official topics it covers', 'Units open in any order, to match your class', 'Corrections are listed in public'],
+  },
+]
+
 export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
   const pricing = usePricing()
-  const btn = useRef<HTMLDivElement>(null)
-  const [err, setErr] = useState<string | null>(null)
-  const [privacy, setPrivacy] = useState(false)
-  const [errata, setErrata] = useState(false)
-  const [blocked, setBlocked] = useState(() => ageBlocked())
-  // the age question, open while a new student is signing up
-  const [ageAsk, setAgeAsk] = useState<((b: Birth | null) => void) | null>(null)
+  const trial = trialPlan(pricing)
+  const free = !!trial || hasFreePlan(pricing)
+  const [as, setAs] = useState<StartAs | null>(null)
+  const [sheet, setSheet] = useState<'privacy' | 'errata' | null>(null)
+  const [dark, setDark] = useState(landingIsDark)
+  const [still, setStill] = useState(false)
+  const [want, setWant] = useState('')
+  const ready = COURSES.map((c) => CATALOG.find((x) => x.id === c.id)!)
+  const start = (course: string | null = null) => setAs({ kind: 'start', course })
+  const startLabel = free ? 'Start free' : 'Get started'
 
   // Count the visit (anonymous; see lib/visit.ts).
   useEffect(() => trackVisit('view'), [])
 
-  const signedIn = useCallback(
-    (u: User) => {
-      trackVisit('signin', u.token)
-      onUser(u)
+  // The welcome page has its own colors; the app's own come back when it closes.
+  useLayoutEffect(() => {
+    const html = document.documentElement
+    html.classList.add('on-landing')
+    html.classList.toggle('lp-light', !dark)
+    applyTheme(dark ? 'dark' : 'light')
+  }, [dark])
+  useLayoutEffect(
+    () => () => {
+      document.documentElement.classList.remove('on-landing', 'lp-light')
+      applyTheme('dark')
     },
-    [onUser],
-  )
-  const signInOpts = useMemo<SignInOptions>(
-    () => ({
-      askAge: () => new Promise<Birth | null>((resolve) => setAgeAsk(() => resolve)),
-      onBlocked: () => setBlocked(true),
-    }),
     [],
   )
+  useEffect(() => onDeviceLook(setDark), [])
 
-  useEffect(() => {
-    if (!btn.current || !GOOGLE_CLIENT_ID || blocked) return
-    renderGoogleButton(btn.current, signedIn, signInOpts).catch((e) => setErr(String(e.message ?? e)))
-  }, [signedIn, signInOpts, blocked])
-
-  const guest = () => {
-    const u: User = { sub: 'guest', email: 'guest@local', name: 'Friend', guest: true }
-    saveSession(u)
-    onUser(u)
-  }
-
-  const lessons = COURSES.reduce((n, c) => n + c.units.reduce((m, u) => m + u.lessons.length, 0), 0)
-  const questions = COURSES.reduce((n, c) => n + c.units.reduce((m, u) => m + unitQuestions(u).length, 0), 0)
-
-  const signIn = blocked ? (
-    <div className="signin">
-      <p className="card small" style={{ margin: 0, maxWidth: 360 }}>
-        Sorry, {BRAND.name} is for students aged {MIN_AGE} and older for now, so we can't make an account yet. A parent or guardian can write to{' '}
-        {BRAND.email} with any questions.
-      </p>
-    </div>
-  ) : (
-    <div className="signin">
-      {GOOGLE_CLIENT_ID ? <div ref={btn} className="gbtn" /> : null}
-      {err && <p className="small" style={{ color: 'var(--oops)', margin: 0 }}>{err}</p>}
-      {(!GOOGLE_CLIENT_ID || import.meta.env.DEV) && (
-        <button className="btn secondary" onClick={guest}>
-          Continue without Google {import.meta.env.DEV ? '(dev)' : ''}
-        </button>
-      )}
-      {import.meta.env.DEV && (
-        // local testing: a brand-new account each time, so the age question can be tried
-        <button className="btn ghost" onClick={() => void devSignIn(`student${Date.now()}@example.com`, signedIn, signInOpts)}>
-          Sign up as a new student (dev)
-        </button>
-      )}
-    </div>
-  )
+  const faq: { q: string; a: ReactNode }[] = [
+    ...(trial
+      ? [
+          { q: 'Is it really free to start?', a: `Yes. You get one full course for ${trial.trialDays} days, with every lesson, checkpoint and practice exam. We don't ask for a card.` },
+          { q: `What happens after ${trial.trialDays} days?`, a: `The trial ends and nothing is charged. If you'd like to keep going, add a card and it's ${money(trial.monthly)} a month. Your progress is saved either way.` },
+        ]
+      : []),
+    { q: 'How do I know the lessons are right?', a: 'Each course follows the published Course and Exam Description. Calculated answers and chemical equations are re-checked by automated tests before every update. If you spot a mistake, you can report it from any lesson card, and we list the fixes in public.' },
+    { q: 'Do I have to start at the beginning?', a: 'No. The order is a suggestion. Every unit is open, so you can jump straight to what your class is doing this week.' },
+    { q: 'Does it work on my phone?', a: 'Yes. It runs in your browser on a phone, tablet or computer, and you can add it to your home screen. Once it has loaded, lessons and practice work without internet.' },
+    { q: 'Will this get me a certain score?', a: 'No app can promise a score, and we won\'t. You get clear lessons, honest practice and a plan. The rest is your work, one small step at a time.' },
+    { q: 'How old do I have to be?', a: `${MIN_AGE} or older. We ask for your birth month and year when you first sign in, and keep only the year.` },
+  ]
 
   return (
-    <div className="landing">
-      <div className="glow g1" />
-      <div className="glow g2" />
-      <header className="brand">
-        <span className="brand-mark">{BRAND.mark}</span> {BRAND.name}
+    <div className={`lp ${still ? 'lp-still' : ''}`}>
+      <header className="lp-nav">
+        <div className="lp-wrap">
+          <a className="lp-brand" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>
+            <Logo /> {BRAND.name}
+          </a>
+          <nav aria-label="On this page">
+            <a href="#how">How it works</a>
+            <a href="#courses">Courses</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#questions">Questions</a>
+          </nav>
+          <button
+            className="lp-look"
+            aria-label="Dark mode"
+            aria-pressed={dark}
+            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={() => {
+              saveLandingLook(!dark)
+              setDark(!dark)
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {dark ? <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /> : <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />}
+            </svg>
+          </button>
+          <button className="lp-login" onClick={() => setAs({ kind: 'login' })}>
+            Log in
+          </button>
+          <button className="btn" onClick={() => start()}>
+            {startLabel}
+          </button>
+        </div>
       </header>
 
-      <section className="hero">
-        <h1>
-          From <span className="huh">“huh?”</span> to <span className="grad">“I’ve got this”</span>
-        </h1>
-        <p className="lede">Bite-size lessons, teacher tricks, a study plan built around your exam date and friendly practice for your AP® courses. One small step at a time.</p>
-        <Journey />
-        {signIn}
-        <p className="small muted privacy">🔒 Sign in with Google and your progress follows you to every device. It works offline, too.</p>
-      </section>
-
-      <section className="how">
-        <h2>How it works</h2>
-        <div className="how-list">
-          {HOW.map((h, i) => (
-            <Reveal key={h.t} delay={i * 90} seen={i === 0 ? 'see_how' : undefined}>
-              <div className="how-item">
-                <span className="how-n">{i + 1}</span>
-                <span className="how-e">{h.e}</span>
-                <div>
-                  <b>{h.t}</b>
-                  <p>{h.d}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <Reveal seen="see_courses">
-        <section className="numbers">
-          <div>
-            <b>{CATALOG.length}</b>
-            <span>AP® courses</span>
+      <main className="lp-main">
+        <section className="lp-section lp-hero">
+          <Backdrop scene="hero" />
+          <div className="lp-hero-top">
+          <h1>
+            <span className="huh">Advanced courses</span> <span className="got">made easy to learn.</span>
+          </h1>
+          <p className="lp-lede">
+            {BRAND.name} helps you learn your AP® course in short lessons, practice until it clicks, and walk into exam day with a plan.
+          </p>
+          <div className="lp-start">
+            <p id="pick">{free ? 'Pick your course to start free' : 'Pick your course to start'}</p>
+            <div role="group" aria-labelledby="pick">
+              {ready.map((c) => (
+                <button key={c.id} className="btn" onClick={() => start(c.id)}>
+                  <span aria-hidden="true">{c.emoji}</span> {c.title}
+                </button>
+              ))}
+            </div>
+            <p className="lp-fine">
+              {trial && <>{trial.trialDays} days free. No card needed. </>}
+              Already have an account?{' '}
+              <button className="link-btn" onClick={() => setAs({ kind: 'login' })}>
+                Log in
+              </button>
+            </p>
           </div>
-          <div>
-            <b>{BUILT.size}</b>
-            <span>ready now</span>
+          <HeroScene paused={still} />
           </div>
-          <div>
-            <b>{lessons}</b>
-            <span>lessons</span>
-          </div>
-          <div>
-            <b>{questions}</b>
-            <span>practice questions</span>
+          <div className="lp-wrap">
+            <AppTour />
+            <button className="lp-pause" aria-pressed={still} onClick={() => setStill(!still)}>
+              {still ? 'Play page animations' : 'Pause page animations'}
+            </button>
           </div>
         </section>
-        <p className="small muted" style={{ textAlign: 'center', marginTop: 8 }}>
-          Every course follows the College Board's published Course and Exam Description. Ready now: {COURSES.map((c) => c.title).join(', ')}.
-          The rest are being written and checked one by one.
-        </p>
-        <div className="subjects">
-          {CATALOG.map((c) => (
-            <span key={c.id} className={BUILT.has(c.id) ? 'live' : ''}>
-              {c.emoji} {c.short}
-              {BUILT.has(c.id) ? ' ✓' : ''}
-            </span>
-          ))}
-        </div>
-      </Reveal>
 
-      <Reveal seen="see_pricing">
-        <section className="pricing">
-          <h2>{hasFreePlan(pricing) || offeredPlans(pricing).some((p) => p.trialDays) ? 'Start free' : 'Plans'}</h2>
-          <div className="plans" style={{ marginTop: 14 }}>
-            {[...offeredPlans(pricing), ...offeredProducts(pricing)].map((p) => (
-              <div key={p.id} className={`plan-card ${p.courses === null && p.once === null ? 'top' : ''}`}>
-                <div className="plan-name">{p.name}</div>
-                <PriceTag plan={p} interval="month" />
-                {p.trialDays > 0 && <div className="small" style={{ color: 'var(--good)', fontWeight: 700 }}>{p.trialDays}-day free trial</div>}
+        <section className="lp-section">
+          <Backdrop scene="try" />
+          <div className="lp-wrap">
+        <TryIt onStart={start} />
+
+        <dl className="lp-numbers">
+          {[
+            [LESSONS.length, 'short lessons'],
+            [QUESTIONS, 'practice questions, each explained'],
+            [FLASHCARDS, 'flashcards'],
+            [COURSES.reduce((n, c) => n + (examInfo(c.id)?.frqs.length ?? 0), 0), 'free-response questions with rubrics'],
+          ].map(([n, label]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{n}</dd>
+            </div>
+          ))}
+        </dl>
+          </div>
+        </section>
+
+        <Seen event="see_how" id="how" className="lp-section">
+          <Backdrop scene="how" />
+          <div className="lp-wrap">
+          <div className="lp-head">
+            <h2>Real understanding, a few minutes at a time.</h2>
+            <p>You learn best when you practice often, get help right away, and come back before you forget. Every lesson is built that way.</p>
+          </div>
+          <div className="lp-grid lp-cards">
+            <article className="lp-cell wide">
+              <div>
+                <h3>Learn the idea</h3>
+                <p>
+                  Lessons take {Math.min(...MINUTES)} to {Math.max(...MINUTES)} minutes. Each one explains the why, then works through an example with you.
+                </p>
+              </div>
+              <div className="lp-card">
+                <Diagram id="galvanic-cell" />
+              </div>
+            </article>
+            <article className="lp-cell wide">
+              <div>
+                <h3>Pick up the trick</h3>
+                <p>Memory tricks and common traps, the way a great teacher would tell you.</p>
+              </div>
+              {trick && trick.kind === 'hack' && (
+                <div className="lp-card">
+                  <b>{trick.title}</b>
+                  <RichText text={trick.body} />
+                </div>
+              )}
+            </article>
+            <article className="lp-cell">
+              <h3>Remember it</h3>
+              <p>Cards you know come back later and later. Cards you miss come back tomorrow. Never more than 15 a day.</p>
+              <ol className="lp-days" aria-label="Days until a card comes back">
+                {[1, 3, 7, 14, 30, 60].map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ol>
+              <span className="lp-fine">days between reviews</span>
+            </article>
+            <article className="lp-cell">
+              <h3>Practice the exam</h3>
+              <p>Question sets weighted like the real exam, with a timer if you want one, and free-response questions you score with a rubric.</p>
+            </article>
+            <article className="lp-cell">
+              <h3>Follow a plan</h3>
+              <p>Answer six quick questions and get a day-by-day plan up to your exam date. Add it to your own calendar.</p>
+            </article>
+          </div>
+          </div>
+        </Seen>
+
+        <Seen event="see_courses" id="courses" className="lp-section">
+          <Backdrop scene="courses" />
+          <div className="lp-wrap">
+          <div className="lp-head">
+            <h2>Explore our courses.</h2>
+            <p>
+              {ready.length} are ready today. The rest of the {CATALOG.length} are being written and checked one by one.
+            </p>
+          </div>
+          <div className="lp-grid lp-cards">
+            {ready.map((c) => {
+              const course = COURSES.find((x) => x.id === c.id)!
+              return (
+                <article key={c.id} className="lp-cell half">
+                  <h3>
+                    <span aria-hidden="true">{c.emoji}</span> {c.title}
+                  </h3>
+                  <p>
+                    {course.units.length} units and {course.units.reduce((n, u) => n + u.lessons.length, 0)} lessons for the {c.ap} exam on {examDay(c.exam.date)}.
+                  </p>
+                  <button className="btn" onClick={() => start(c.id)}>
+                    {free ? `Start ${c.title} free` : `Start ${c.title}`}
+                  </button>
+                </article>
+              )
+            })}
+          </div>
+          <div className="lp-soon">
+            {CATEGORIES.map((cat) => (
+              <div key={cat}>
+                <h3>{cat}</h3>
                 <ul>
-                  {planFeatures(p).map((f) => (
-                    <li key={f}>{f}</li>
+                  {CATALOG.filter((c) => c.category === cat && !BUILT.has(c.id)).map((c) => (
+                    <li key={c.id}>
+                      <button
+                        onClick={() => {
+                          setWant(c.id)
+                          document.getElementById('waitlist')?.scrollIntoView()
+                        }}
+                      >
+                        {c.title}
+                      </button>
+                    </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-          <p className="small muted center">{hasFreePlan(pricing) ? 'No card needed for the free plan. ' : ''}Cancel a monthly plan anytime.</p>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <LeadForm />
-      </Reveal>
-
-      <Reveal seen="see_final">
-        <section className="final">
-          <Mascot look={DEFAULT_MASCOT} mood="cheer" size={110} />
-          <h2>Ready for your first small step?</h2>
-          <button className="btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            Start learning ↑
-          </button>
-        </section>
-      </Reveal>
-      <footer className="small muted foot">
-        <Trademark className="" />
-        We count visits anonymously to improve this page (not in the EU or UK).{' '}
-        <button className="link-btn" onClick={() => setPrivacy(true)}>
-          Privacy
-        </button>
-        {' · '}
-        <button className="link-btn" onClick={() => setErrata(true)}>
-          Corrections
-        </button>
-      </footer>
-      {ageAsk && (
-        <AgeSheet
-          onDone={(b) => {
-            ageAsk(b)
-            setAgeAsk(null)
-          }}
-        />
-      )}
-      {errata && (
-        <div className="sheet-backdrop" onClick={() => setErrata(false)}>
-          <div className="sheet tip-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Corrections">
-            <div className="row">
-              <h3 className="grow">Corrections</h3>
-              <button className="btn secondary" onClick={() => setErrata(false)}>
-                Close
-              </button>
-            </div>
-            <ErrataList />
+          <p className="lp-fine lp-pad">These are coming soon. Tap one to ask for an email when it's ready.</p>
           </div>
+        </Seen>
+
+        <section className="lp-section">
+          <Backdrop scene="who" />
+          <div className="lp-wrap">
+          <div className="lp-head">
+            <h2>For students, and the people cheering them on.</h2>
+          </div>
+          <div className="lp-grid lp-cards">
+            {FOR.map((f) => (
+              <article key={f.who} className="lp-cell">
+                <h3>{f.who}</h3>
+                <p>{f.line}</p>
+                <ul>
+                  {f.points.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          </div>
+        </section>
+
+        <Seen event="see_pricing" id="pricing" className="lp-section">
+          <Backdrop scene="price" />
+          <div className="lp-wrap">
+          <div className="lp-head">
+            <h2>{trial ? `Try a full course free for ${trial.trialDays} days.` : 'Simple plans.'}</h2>
+            <p>{trial ? 'No card to start. Keep it only if it helps.' : 'Cancel a monthly plan anytime.'}</p>
+          </div>
+          <div className="lp-grid lp-cards lp-plans">
+            {[...offeredPlans(pricing), ...offeredProducts(pricing)].map((p) => (
+              <article key={p.id} className="lp-cell">
+                <h3>{p.name}</h3>
+                <PriceTag plan={p} interval="month" />
+                <p className="lp-trial">{p.trialDays > 0 ? `First ${p.trialDays} days free` : ' '}</p>
+                <ul>
+                  {planFeatures(p).map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <button className={`btn ${p.trialDays > 0 ? '' : 'secondary'}`} onClick={() => (p.id === trial?.id ? start() : setAs({ kind: 'plans' }))}>
+                  {p.id === trial?.id ? 'Start free' : `Choose ${p.name}`}
+                </button>
+              </article>
+            ))}
+          </div>
+          <p className="lp-fine lp-pad">Payments are handled by Stripe. A parent or guardian should complete the payment.</p>
+          </div>
+        </Seen>
+
+        <section id="questions" className="lp-section">
+          <Backdrop scene="ask" />
+          <div className="lp-wrap lp-split">
+          <div className="lp-head">
+            <h2>Questions, answered.</h2>
+          </div>
+          <div className="faq">
+            {faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+          </div>
+        </section>
+
+        <div id="waitlist" className="lp-section lp-waitlist">
+          <Backdrop scene="wait" />
+          <LeadForm want={want} />
         </div>
-      )}
-      {privacy && (
-        <div className="sheet-backdrop" onClick={() => setPrivacy(false)}>
-          <div className="sheet tip-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Privacy">
+
+        <Seen event="see_final" className="lp-section lp-final">
+          <Backdrop scene="end" />
+          <Mascot look={DEFAULT_MASCOT} mood="cheer" size={104} />
+          <h2>Your first lesson takes about {Math.max(...COURSES.map((c) => c.units[0].lessons[0].minutes))} minutes.</h2>
+          <button className="btn" onClick={() => start()}>
+            {startLabel}
+          </button>
+        </Seen>
+      </main>
+
+      <footer className="lp-foot">
+        <div className="lp-wrap">
+          <Trademark className="" />
+          <p>
+            We count visits anonymously to improve this page (not in the EU or UK).{' '}
+            <button className="link-btn" onClick={() => setSheet('privacy')}>
+              Privacy & terms
+            </button>{' '}
+            <button className="link-btn" onClick={() => setSheet('errata')}>
+              Corrections
+            </button>
+          </p>
+        </div>
+      </footer>
+
+      <StartDialog as={as} onAs={setAs} onClose={() => setAs(null)} onUser={onUser} />
+
+      {sheet && (
+        <div className="sheet-backdrop" onClick={() => setSheet(null)}>
+          <div className="sheet tip-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={sheet === 'privacy' ? 'Privacy and terms' : 'Corrections'}>
             <div className="row">
-              <h3 className="grow">Privacy & terms</h3>
-              <button className="btn secondary" onClick={() => setPrivacy(false)}>
+              <h3 className="grow">{sheet === 'privacy' ? 'Privacy & terms' : 'Corrections'}</h3>
+              <button className="btn secondary" onClick={() => setSheet(null)}>
                 Close
               </button>
             </div>
-            <PrivacyText />
+            {sheet === 'privacy' ? <PrivacyText /> : <ErrataList />}
           </div>
         </div>
       )}

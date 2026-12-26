@@ -5,7 +5,7 @@
 import { useSyncExternalStore } from 'react'
 import { BRAND } from '../../shared/brand'
 import { CATALOG } from '../../shared/catalog'
-import { canOpen, checkPickChange, SWITCH_DAYS, type Interval, type PlanId, type Pricing } from '../../shared/pricing'
+import { canOpen, checkPickChange, FREE_PLAN, SWITCH_DAYS, trialPlan, type Interval, type PlanId, type Pricing } from '../../shared/pricing'
 import { pricingStore } from './pricing'
 import { api } from './api'
 import { loadSession } from './auth'
@@ -122,6 +122,16 @@ export async function toggleInterest(course: string) {
   const on = !current.interest.includes(course)
   set({ ...current, interest: on ? [...current.interest, course] : current.interest.filter((c) => c !== course) })
   if (signedIn()) await api('/api/interest', { body: { course, on } }).catch(() => undefined)
+}
+
+/** Can this person start the free trial right now? (A first subscription, and payments are switched on.) */
+export const canTry = (a: Account, p: Pricing = pricingStore.get()) => a.billing && !a.trialUsed && !a.compPlan && a.paidPlan === FREE_PLAN && !!trialPlan(p)
+
+/** Start the free trial with this course. No card and no trip to Stripe: the course is open when this returns. */
+export async function startTrial(course: string): Promise<Account> {
+  const a = await api<Account>('/api/billing/trial', { body: { course } })
+  set(a)
+  return a
 }
 
 /** Start paying for a plan (or switch plans). Returns a Stripe Checkout URL to open, or a note when done in place. */

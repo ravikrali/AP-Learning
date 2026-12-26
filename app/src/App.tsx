@@ -124,7 +124,7 @@ export default function App() {
 
   if (!user) return <LoginPage onUser={setUser} />
   if (error) return <div className="login"><h1>😕</h1><p>Couldn't open your saved data: {error}</p></div>
-  if (!db) return <div className="login"><div className="logo">⚗️</div><p className="muted">Getting your stuff ready…</p></div>
+  if (!db) return <div className="login"><img src="/favicon.svg" alt="" width={72} height={72} /><p className="muted">Getting your stuff ready…</p></div>
 
   const signOut = () => {
     if (user.token) void api('/api/auth/logout', { body: {} }).catch(() => undefined)
