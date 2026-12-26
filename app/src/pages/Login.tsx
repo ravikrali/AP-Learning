@@ -14,6 +14,8 @@ import { usePricing } from '../lib/pricing'
 import { applyTheme } from '../lib/theme'
 import { trackVisit } from '../lib/visit'
 import { AppTour } from '../components/AppTour'
+import { Backdrop } from '../components/Backdrop'
+import { HeroScene } from '../components/HeroScene'
 import { LeadForm } from '../components/LeadForm'
 import { Trademark } from '../components/Legal'
 import { Logo } from '../components/Logo'
@@ -23,6 +25,9 @@ import { StartDialog, type StartAs } from '../components/StartDialog'
 import { ErrataList } from './Errata'
 import { PriceTag } from './Plans'
 import { PrivacyText } from './Support'
+
+/** The page comes in two looks: navy, and light gray at /?look=light. */
+const LIGHT = new URLSearchParams(window.location.search).get('look') === 'light'
 
 const LESSONS = COURSES.flatMap((c) => c.units.flatMap((u) => u.lessons))
 const MINUTES = LESSONS.map((l) => l.minutes)
@@ -147,6 +152,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
   const free = !!trial || hasFreePlan(pricing)
   const [as, setAs] = useState<StartAs | null>(null)
   const [sheet, setSheet] = useState<'privacy' | 'errata' | null>(null)
+  const [still, setStill] = useState(false)
   const [want, setWant] = useState('')
   const ready = COURSES.map((c) => CATALOG.find((x) => x.id === c.id)!)
   const start = (course: string | null = null) => setAs({ kind: 'start', course })
@@ -155,14 +161,16 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
   // Count the visit (anonymous; see lib/visit.ts).
   useEffect(() => trackVisit('view'), [])
 
-  // The welcome page has its own navy colors; the app's own come back when it closes.
+  // The welcome page has its own colors; the app's own come back when it closes.
   useLayoutEffect(() => {
     const html = document.documentElement
+    const theme = html.dataset.theme ?? 'auto'
     html.classList.add('on-landing')
-    applyTheme('dark')
+    html.classList.toggle('lp-light', LIGHT)
+    applyTheme(LIGHT ? 'light' : 'dark')
     return () => {
-      html.classList.remove('on-landing')
-      applyTheme(html.dataset.theme ?? 'auto')
+      html.classList.remove('on-landing', 'lp-light')
+      applyTheme(theme)
     }
   }, [])
 
@@ -181,7 +189,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
   ]
 
   return (
-    <div className="lp">
+    <div className={`lp ${still ? 'lp-still' : ''}`}>
       <header className="lp-nav">
         <div className="lp-wrap">
           <a className="lp-brand" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>
@@ -202,8 +210,10 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
         </div>
       </header>
 
-      <main className="lp-wrap lp-rails">
-        <section className="lp-hero">
+      <main className="lp-main">
+        <section className="lp-section lp-hero">
+          <Backdrop scene="hero" />
+          <div className="lp-hero-top">
           <h1>
             <span className="huh">Advanced courses</span> <span className="got">made easy to learn.</span>
           </h1>
@@ -227,10 +237,19 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
               </button>
             </p>
           </div>
+          <HeroScene paused={still} />
+          </div>
+          <div className="lp-wrap">
+            <AppTour />
+            <button className="lp-pause" aria-pressed={still} onClick={() => setStill(!still)}>
+              {still ? 'Play page animations' : 'Pause page animations'}
+            </button>
+          </div>
         </section>
 
-        <AppTour />
-
+        <section className="lp-section">
+          <Backdrop scene="try" />
+          <div className="lp-wrap">
         <TryIt onStart={start} />
 
         <dl className="lp-numbers">
@@ -246,13 +265,17 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
             </div>
           ))}
         </dl>
+          </div>
+        </section>
 
         <Seen event="see_how" id="how" className="lp-section">
+          <Backdrop scene="how" />
+          <div className="lp-wrap">
           <div className="lp-head">
             <h2>Real understanding, a few minutes at a time.</h2>
             <p>You learn best when you practice often, get help right away, and come back before you forget. Every lesson is built that way.</p>
           </div>
-          <div className="lp-grid">
+          <div className="lp-grid lp-cards">
             <article className="lp-cell wide">
               <div>
                 <h3>Learn the idea</h3>
@@ -295,16 +318,19 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
               <p>Answer six quick questions and get a day-by-day plan up to your exam date. Add it to your own calendar.</p>
             </article>
           </div>
+          </div>
         </Seen>
 
         <Seen event="see_courses" id="courses" className="lp-section">
+          <Backdrop scene="courses" />
+          <div className="lp-wrap">
           <div className="lp-head">
             <h2>Explore our courses.</h2>
             <p>
               {ready.length} are ready today. The rest of the {CATALOG.length} are being written and checked one by one.
             </p>
           </div>
-          <div className="lp-grid">
+          <div className="lp-grid lp-cards">
             {ready.map((c) => {
               const course = COURSES.find((x) => x.id === c.id)!
               return (
@@ -344,9 +370,12 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
             ))}
           </div>
           <p className="lp-fine lp-pad">These are coming soon. Tap one to ask for an email when it's ready.</p>
+          </div>
         </Seen>
 
         <section className="lp-section">
+          <Backdrop scene="who" />
+          <div className="lp-wrap">
           <div className="lp-head">
             <h2>For students, and the people cheering them on.</h2>
           </div>
@@ -363,9 +392,12 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
               </article>
             ))}
           </div>
+          </div>
         </section>
 
         <Seen event="see_pricing" id="pricing" className="lp-section">
+          <Backdrop scene="price" />
+          <div className="lp-wrap">
           <div className="lp-head">
             <h2>{trial ? `Try a full course free for ${trial.trialDays} days.` : 'Simple plans.'}</h2>
             <p>{trial ? 'No card to start. Keep it only if it helps.' : 'Cancel a monthly plan anytime.'}</p>
@@ -388,9 +420,12 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
             ))}
           </div>
           <p className="lp-fine lp-pad">Payments are handled by Stripe. A parent or guardian should complete the payment.</p>
+          </div>
         </Seen>
 
-        <section id="questions" className="lp-section lp-split">
+        <section id="questions" className="lp-section">
+          <Backdrop scene="ask" />
+          <div className="lp-wrap lp-split">
           <div className="lp-head">
             <h2>Questions, answered.</h2>
           </div>
@@ -402,13 +437,16 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
               </details>
             ))}
           </div>
+          </div>
         </section>
 
         <div id="waitlist" className="lp-section lp-waitlist">
+          <Backdrop scene="wait" />
           <LeadForm want={want} />
         </div>
 
         <Seen event="see_final" className="lp-section lp-final">
+          <Backdrop scene="end" />
           <Mascot look={DEFAULT_MASCOT} mood="cheer" size={104} />
           <h2>Your first lesson takes about {Math.max(...COURSES.map((c) => c.units[0].lessons[0].minutes))} minutes.</h2>
           <button className="btn" onClick={() => start()}>
