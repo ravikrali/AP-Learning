@@ -11,7 +11,7 @@ import { Diagram } from '../content/diagrams'
 import type { Question } from '../content/types'
 import { RichText } from '../lib/RichText'
 import { usePricing } from '../lib/pricing'
-import { applyTheme } from '../lib/theme'
+import { applyTheme, landingIsDark, onDeviceLook, saveLandingLook } from '../lib/theme'
 import { trackVisit } from '../lib/visit'
 import { AppTour } from '../components/AppTour'
 import { Backdrop } from '../components/Backdrop'
@@ -25,9 +25,6 @@ import { StartDialog, type StartAs } from '../components/StartDialog'
 import { ErrataList } from './Errata'
 import { PriceTag } from './Plans'
 import { PrivacyText } from './Support'
-
-/** The page comes in two looks: navy, and light gray at /?look=light. */
-const LIGHT = new URLSearchParams(window.location.search).get('look') === 'light'
 
 const LESSONS = COURSES.flatMap((c) => c.units.flatMap((u) => u.lessons))
 const MINUTES = LESSONS.map((l) => l.minutes)
@@ -152,6 +149,7 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
   const free = !!trial || hasFreePlan(pricing)
   const [as, setAs] = useState<StartAs | null>(null)
   const [sheet, setSheet] = useState<'privacy' | 'errata' | null>(null)
+  const [dark, setDark] = useState(landingIsDark)
   const [still, setStill] = useState(false)
   const [want, setWant] = useState('')
   const ready = COURSES.map((c) => CATALOG.find((x) => x.id === c.id)!)
@@ -164,15 +162,18 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
   // The welcome page has its own colors; the app's own come back when it closes.
   useLayoutEffect(() => {
     const html = document.documentElement
-    const theme = html.dataset.theme ?? 'auto'
     html.classList.add('on-landing')
-    html.classList.toggle('lp-light', LIGHT)
-    applyTheme(LIGHT ? 'light' : 'dark')
-    return () => {
-      html.classList.remove('on-landing', 'lp-light')
-      applyTheme(theme)
-    }
-  }, [])
+    html.classList.toggle('lp-light', !dark)
+    applyTheme(dark ? 'dark' : 'light')
+  }, [dark])
+  useLayoutEffect(
+    () => () => {
+      document.documentElement.classList.remove('on-landing', 'lp-light')
+      applyTheme('dark')
+    },
+    [],
+  )
+  useEffect(() => onDeviceLook(setDark), [])
 
   const faq: { q: string; a: ReactNode }[] = [
     ...(trial
@@ -201,6 +202,20 @@ export function LoginPage({ onUser }: { onUser: (u: User) => void }) {
             <a href="#pricing">Pricing</a>
             <a href="#questions">Questions</a>
           </nav>
+          <button
+            className="lp-look"
+            aria-label="Dark mode"
+            aria-pressed={dark}
+            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={() => {
+              saveLandingLook(!dark)
+              setDark(!dark)
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {dark ? <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /> : <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />}
+            </svg>
+          </button>
           <button className="lp-login" onClick={() => setAs({ kind: 'login' })}>
             Log in
           </button>

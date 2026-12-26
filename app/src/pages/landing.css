@@ -1,5 +1,5 @@
-/* The welcome page: each section is a raised card as wide as the page. Two looks, navy and light gray
-   (.lp-light, at /?look=light); the study app keeps its own colors. */
+/* The welcome page: each section is a raised card as wide as the page. Light gray
+   (.lp-light) by default and navy in dark mode; the study app keeps its own colors. */
 
 :root.on-landing {
   --bg: #060f22;
@@ -89,8 +89,12 @@
 .lp-nav nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
 .lp-nav nav a:hover { color: var(--text); }
 .lp-login { background: none; border: none; font-size: 15px; font-weight: 600; padding: 10px 12px; white-space: nowrap; }
+.lp-look { display: grid; place-items: center; width: 40px; height: 40px; flex: none; background: none; border: none; border-radius: 10px; color: var(--muted); }
+.lp-look:hover { background: var(--surface-2); color: var(--text); }
 .lp-nav .btn { min-height: 40px; padding: 8px 14px; font-size: 15px; white-space: nowrap; }
 @media (max-width: 860px) { .lp-nav nav { display: none; } }
+@media (max-width: 480px) { .lp-nav .lp-wrap { gap: 4px; } .lp-login { padding-inline: 8px; } }
+@media (max-width: 350px) { .lp-nav .lp-wrap { padding-inline: 14px; } .lp-brand { gap: 6px; font-size: 18px; } }
 
 .lp-main { padding: 4px clamp(8px, 1.2vw, 18px) 0; display: grid; gap: clamp(12px, 1.6vw, 22px); }
 .lp-section { position: relative; isolation: isolate; overflow: clip; min-width: 0; background: var(--section); border-radius: clamp(20px, 2.4vw, 32px); box-shadow: var(--lift); }
