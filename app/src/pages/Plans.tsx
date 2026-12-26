@@ -35,6 +35,7 @@ import {
   openable,
   pickProblem,
   refreshAccount,
+  refreshBilling,
   setPicks,
   toggleInterest,
   useAccount,
@@ -249,10 +250,13 @@ export function PlansPage() {
   if ((a.ownPlan !== FREE_PLAN || hasFree) && !shown.some((p) => p.id === a.ownPlan)) shown.push(planOf(pricing, a.ownPlan))
   const yearly = shown.some((p) => p.yearly)
 
-  // Back from Stripe: the webhook can take a few seconds, so check again a few times.
+  // Back from Stripe: the payment can take a few seconds to show, so check with Stripe a few times.
+  // On other visits, check once for a payment that never reached the app.
   useEffect(() => {
     if (checkout !== 'done' && checkout !== 'bought') {
-      void refreshAccount().catch(() => undefined)
+      void refreshAccount()
+        .then((x) => (x && x.billing && signedIn && (!x.products.length || x.paidPlan === FREE_PLAN) ? refreshBilling() : null))
+        .catch(() => undefined)
       return
     }
     const bought = checkout === 'bought'
@@ -260,7 +264,7 @@ export function PlansPage() {
     let n = 0
     const t = window.setInterval(async () => {
       n++
-      const fresh = await refreshAccount().catch(() => null)
+      const fresh = await refreshBilling().catch(() => null)
       const arrived = !!fresh && (bought ? fresh.products.length > 0 : fresh.paidPlan !== FREE_PLAN)
       if (arrived || n > 10) {
         window.clearInterval(t)
@@ -270,7 +274,7 @@ export function PlansPage() {
       }
     }, 2000)
     return () => window.clearInterval(t)
-  }, [checkout, nav, pricing])
+  }, [checkout, nav, pricing, signedIn])
 
   // a code from the link they came through (or signed up through) is filled in for them
   useEffect(() => {
@@ -309,6 +313,7 @@ export function PlansPage() {
       } else {
         const r = await choosePlan(p, interval, next && isOnce(next) ? undefined : code?.code)
         if (r.url) window.location.href = r.url
+        else if (next && isOnce(next)) setMsg('You already bought this, so you were not charged again. Your downloads are below.')
         else setMsg(`🎉 Switched to ${planOf(pricing, p).name}. Any difference is prorated on your next bill.${r.note ? ` ${r.note}` : ''}`)
       }
     } catch (e) {

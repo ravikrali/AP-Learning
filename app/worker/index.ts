@@ -30,6 +30,8 @@ interface Env extends StripeEnv {
   ASSETS: Fetcher
   /** the R2 bucket that holds the lesson videos; missing in tests */
   MEDIA?: R2Bucket
+  /** Cloudflare Email Sending; missing until the domain is set up to send (see docs/specs/payments.md) */
+  EMAIL?: { send(message: { to: string; from: { email: string; name: string }; replyTo: string; subject: string; text: string; html: string }): Promise<unknown> }
   GOOGLE_CLIENT_ID: string
   OWNER_EMAIL: string
   /** main app address (used for links in emails, calendars, Stripe); defaults to the address in shared/brand.ts */
@@ -962,6 +964,8 @@ async function checkout(req: Request, env: Env) {
   if (isOnce(plan)) return buyOnce(req, env, u, plan)
   const interval: Interval = b.interval === 'year' ? 'year' : 'month'
   if (interval === 'year' && !plan.yearly) throw new HttpError(400, `${plan.name} has no yearly option`)
+  // never start a second subscription for someone whose first one has not reached us yet
+  if (!(await getAccount(env, u.sub)).stripe_subscription) await syncFromStripe(env, u)
   const a = await getAccount(env, u.sub)
   const base = appUrl(env, req)
   const typed = normalizeCode(b.code)
@@ -1072,12 +1076,15 @@ async function startTrial(req: Request, env: Env) {
   return json(await accountView(env, u))
 }
 
-/** A one-time purchase: Stripe Checkout in payment mode. The webhook records it once the money is in. */
+/** A one-time purchase: Stripe Checkout in payment mode. It is recorded by the webhook, or by syncFromStripe when they come back. */
 async function buyOnce(req: Request, env: Env, u: User, product: Plan) {
   if (await ownsMaterials(env, u.sub)) throw new HttpError(400, `You already have ${product.name}.`)
   // never take money for files that can't be downloaded yet
   const ready = env.MEDIA ? await Promise.all(MATERIALS.map((m) => env.MEDIA!.head(materialKey(m)))) : [null]
   if (ready.some((o) => !o)) throw new HttpError(503, `${product.name} isn't ready to download yet. Please try again soon.`)
+  // paid already, but Stripe's message about it never arrived: unlock it instead of charging twice
+  await syncFromStripe(env, u)
+  if (await ownsMaterials(env, u.sub)) return json({ changed: true, account: await accountView(env, u) })
   const a = await getAccount(env, u.sub)
   const base = appUrl(env, req)
   const meta = { product: product.id, user_sub: u.sub }
@@ -1122,16 +1129,64 @@ async function recordPurchase(env: Env, o: Record<string, unknown>) {
   if (o.payment_status !== 'paid' || !meta.product || !meta.user_sub) return
   const id = String(o.id)
   const [amount, currency] = [num(o.amount_total), String(o.currency ?? 'usd')]
-  const paidAt = now()
-  const ref = await env.DB.prepare('SELECT ref_code FROM users WHERE sub = ?').bind(meta.user_sub).first<{ ref_code: string | null }>()
-  await env.DB.batch([
+  const paidAt = o.created ? new Date(num(o.created) * 1000).toISOString() : now()
+  const buyer = await env.DB.prepare('SELECT email, ref_code FROM users WHERE sub = ?').bind(meta.user_sub).first<{ email: string; ref_code: string | null }>()
+  const [added] = await env.DB.batch([
     env.DB.prepare('INSERT OR IGNORE INTO purchases (id, user_sub, product, amount, currency, payment_intent, paid_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(id, meta.user_sub, meta.product, amount, currency, o.payment_intent ? String(o.payment_intent) : null, paidAt),
     env.DB.prepare('INSERT OR IGNORE INTO payments (id, user_sub, plan, amount, currency, paid_at, code) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(id, meta.user_sub, meta.product, amount, currency, paidAt, ref?.ref_code ?? null),
+      .bind(id, meta.user_sub, meta.product, amount, currency, paidAt, buyer?.ref_code ?? null),
   ])
   const a = await getAccount(env, meta.user_sub)
   if (!a.stripe_customer && o.customer) await saveAccount(env, { ...a, stripe_customer: String(o.customer) })
+  if (added.meta.changes && buyer) await emailDownloads(env, buyer.email)
+}
+
+/** Tell a buyer where their files are. A failed email never undoes the purchase: the files are on the Plans page too. */
+async function emailDownloads(env: Env, to: string) {
+  if (!env.EMAIL) return
+  const link = `${env.APP_URL ?? `https://${APP_HOST}`}/#/plans`
+  const titles = MATERIALS.map((m) => m.title)
+  const howTo = 'Sign in with the same Google account you used to buy it, and the download buttons are there. You can download the files again any time.'
+  try {
+    await env.EMAIL.send({
+      to,
+      from: { email: `hello@mail.${BRAND.domain}`, name: BRAND.name },
+      replyTo: BRAND.email,
+      subject: `Your ${BRAND.name} study material is ready`,
+      text: `Thank you for your purchase!\n\nDownload your study material here: ${link}\n\n${howTo}\n\nIncluded (PDF):\n${titles.map((t) => `- ${t}`).join('\n')}\n\nQuestions? Just reply to this email.`,
+      html: `<p>Thank you for your purchase!</p><p><a href="${link}">Download your study material</a></p><p>${howTo}</p><p>Included (PDF):</p><ul>${titles.map((t) => `<li>${t}</li>`).join('')}</ul><p>Questions? Just reply to this email.</p>`,
+    })
+  } catch (e) {
+    console.error('download email', (e as { code?: string }).code, (e as Error).message)
+  }
+}
+
+/**
+ * Ask Stripe what this person has paid for, and record what is missing here. The webhook normally does
+ * this first; this covers a webhook that is late, switched off or set up wrong.
+ */
+async function syncFromStripe(env: Env, u: User) {
+  const list = await stripe<{ data: Record<string, unknown>[] }>(env, 'GET', 'checkout/sessions', {
+    customer_details: { email: u.email },
+    status: 'complete',
+    limit: 100,
+    expand: ['data.payment_intent.latest_charge'],
+  })
+  // only checkouts this account started: the email alone does not prove whose purchase it is
+  const mine = list.data.filter((s) => s.client_reference_id === u.sub)
+  for (const s of mine.filter((x) => x.mode === 'payment')) {
+    const intent = s.payment_intent as { id: string; latest_charge?: { refunded?: boolean } | null } | null
+    if (!intent?.latest_charge?.refunded) await recordPurchase(env, { ...s, payment_intent: intent?.id })
+  }
+  const subscribed = mine.find((s) => s.mode === 'subscription' && s.subscription) // newest first
+  if (subscribed && !(await getAccount(env, u.sub)).stripe_subscription) await syncSubscription(env, String(subscribed.subscription), u.sub)
+}
+
+async function refreshBilling(req: Request, env: Env) {
+  const u = await currentUser(req, env)
+  await syncFromStripe(env, u)
+  return json(await accountView(env, u))
 }
 
 async function billingPortal(req: Request, env: Env) {
@@ -1899,6 +1954,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (p === '/api/billing/checkout' && m === 'POST') return checkout(req, env)
   if (p === '/api/billing/trial' && m === 'POST') return startTrial(req, env)
   if (p === '/api/materials' && m === 'GET') return downloadMaterial(req, env, url)
+  if (p === '/api/billing/refresh' && m === 'POST') return refreshBilling(req, env)
   if (p === '/api/billing/portal' && m === 'POST') return billingPortal(req, env)
   if (p === '/api/billing/cancel' && m === 'POST') return cancelPlan(req, env)
   if (p === '/api/billing/webhook' && m === 'POST') return stripeWebhook(req, env)

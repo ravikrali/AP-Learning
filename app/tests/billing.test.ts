@@ -31,6 +31,9 @@ let files: Set<string>
 let sent: { path: string; body: URLSearchParams; method: string }[]
 let subscription: Record<string, unknown>
 let card: string | null
+/** finished checkouts, as Stripe lists them */
+let finished: Record<string, unknown>[]
+let mails: { to: string; text: string }[]
 let seq = 0
 
 async function call(path: string, opts: { method?: string; body?: unknown; token?: string; raw?: string; headers?: Record<string, string> } = {}) {
@@ -69,8 +72,11 @@ beforeEach(async () => {
   files = new Set(MATERIALS.map(materialKey))
   sent = []
   card = null
+  finished = []
+  mails = []
   env = {
     DB: d1(db), DEV_AUTH: '1', OWNER_EMAIL: OWNER, GOOGLE_CLIENT_ID: 'x', STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: HOOK,
+    EMAIL: { send: async (m: { to: string; text: string }) => void mails.push(m) },
     MEDIA: { head: async (k: string) => (files.has(k) ? { size: 3 } : null), get: async (k: string) => (files.has(k) ? { size: 3, body: 'pdf' } : null) },
   }
   vi.stubGlobal('fetch', async (u: string, init: RequestInit) => {
@@ -78,6 +84,7 @@ beforeEach(async () => {
     sent.push({ path, method: String(init.method), body: new URLSearchParams(String(init.body ?? '')) })
     const answer =
       path === 'prices' && init.method === 'GET' ? { data: [] }
+      : path === 'checkout/sessions' && init.method === 'GET' ? { data: finished }
       : path === 'checkout/sessions' ? { url: 'https://checkout.stripe.com/x' }
       : path.startsWith('subscriptions/') ? subscription
       : path.startsWith('customers/') ? { id: 'cus_1', invoice_settings: { default_payment_method: card } }
@@ -90,7 +97,7 @@ beforeEach(async () => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
-const lastCheckout = () => sent.filter((s) => s.path === 'checkout/sessions').at(-1)!.body
+const lastCheckout = () => sent.filter((s) => s.path === 'checkout/sessions' && s.method === 'POST').at(-1)!.body
 
 describe('the four offers', () => {
   test('are there after the migration, next to the old plans', async () => {
@@ -188,6 +195,63 @@ describe('the four offers', () => {
     expect((await hook('charge.refunded', {}, 'whsec_wrong')).status).toBe(400)
     await hook('customer.created', {}, HOOK, 'evt_same')
     expect((await hook('customer.created', {}, HOOK, 'evt_same')).body.duplicate).toBe(true)
+  })
+})
+
+describe('when the webhook never arrives', () => {
+  const paid = (over = {}) => ({
+    id: 'cs_9', mode: 'payment', payment_status: 'paid', amount_total: 1000, currency: 'usd', customer: 'cus_1', created: 1798300000,
+    client_reference_id: 'dev:kid@example.com', metadata: { product: 'study', user_sub: 'dev:kid@example.com' },
+    payment_intent: { id: 'pi_1', latest_charge: { refunded: false } }, ...over,
+  })
+  const file = `/api/materials?file=${MATERIALS[0].file}`
+
+  test('a paid purchase is found at Stripe, unlocked and emailed once', async () => {
+    const kid = await signIn('kid@example.com')
+    finished = [paid()]
+    expect((await call('/api/billing/refresh', { token: kid })).status).toBe(404)
+    expect((await call('/api/billing/refresh', { token: kid, body: {} })).body.products).toEqual(['study'])
+    expect((await call(file, { token: kid })).status).toBe(200)
+    // asked again, and the webhook arriving after all, change nothing
+    await call('/api/billing/refresh', { token: kid, body: {} })
+    await hook('checkout.session.completed', { ...paid(), payment_intent: 'pi_1' })
+    expect(db.prepare('SELECT COUNT(*) AS n FROM payments').get()).toMatchObject({ n: 1 })
+    expect(mails).toHaveLength(1)
+    expect(mails[0].to).toBe('kid@example.com')
+    expect(mails[0].text).toContain('https://www.eziq.app/#/plans')
+    // a later refund still finds it
+    await hook('charge.refunded', { refunded: true, payment_intent: 'pi_1' })
+    expect((await call(file, { token: kid })).status).toBe(403)
+  })
+
+  test('pressing Buy again unlocks it instead of charging twice', async () => {
+    const kid = await signIn('kid@example.com')
+    finished = [paid()]
+    const r = await call('/api/billing/checkout', { token: kid, body: { plan: 'study' } })
+    expect(r.body.url).toBeUndefined()
+    expect(r.body.account.products).toEqual(['study'])
+    expect(sent.some((s) => s.path === 'checkout/sessions' && s.method === 'POST')).toBe(false)
+  })
+
+  test("refunded, unpaid and other people's checkouts unlock nothing", async () => {
+    const kid = await signIn('kid@example.com')
+    finished = [
+      paid({ id: 'cs_1', payment_intent: { id: 'pi_1', latest_charge: { refunded: true } } }),
+      paid({ id: 'cs_2', payment_status: 'unpaid' }),
+      paid({ id: 'cs_3', client_reference_id: 'dev:other@example.com' }),
+      paid({ id: 'cs_4', client_reference_id: null, metadata: {} }),
+    ]
+    expect((await call('/api/billing/refresh', { token: kid, body: {} })).body.products).toEqual([])
+    expect((await call('/api/billing/refresh', { body: {} })).status).toBe(401)
+    expect(mails).toHaveLength(0)
+  })
+
+  test('a paid plan is found too, and an email that fails does not undo a purchase', async () => {
+    const kid = await signIn('kid@example.com')
+    env.EMAIL = { send: async () => Promise.reject(new Error('not set up')) }
+    setSub('two', 800)
+    finished = [paid(), paid({ id: 'cs_5', mode: 'subscription', subscription: 'sub_1', payment_intent: null })]
+    expect((await call('/api/billing/refresh', { token: kid, body: {} })).body).toMatchObject({ paidPlan: 'two', status: 'active', products: ['study'] })
   })
 })
 
