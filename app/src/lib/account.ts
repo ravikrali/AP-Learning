@@ -167,6 +167,13 @@ export async function downloadMaterial(file: string) {
   window.setTimeout(() => URL.revokeObjectURL(link.href), 60_000)
 }
 
+/** Have the server check with Stripe for payments it has not heard about yet. */
+export async function refreshBilling(): Promise<Account> {
+  const a = await api<Account>('/api/billing/refresh', { body: {} })
+  set(a)
+  return a
+}
+
 export async function billingPortal(): Promise<string> {
   return (await api<{ url: string }>('/api/billing/portal', { body: {} })).url
 }
