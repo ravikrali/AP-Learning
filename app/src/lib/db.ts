@@ -109,27 +109,33 @@ const OUTBOX = {
   mark: (p: string) => `'mark:' || ${p}lesson_id, json_object('saved', ${p}saved, 'updated_at', ${p}updated_at)`,
 }
 
+// A change to something already waiting in the outbox replaces what is waiting. This must be spelled out:
+// inside a trigger SQLite ignores "INSERT OR REPLACE" when the statement that fired it has its own
+// ON CONFLICT clause (most saves do), and the whole save would fail.
+const NEWEST = 'ON CONFLICT(key) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at'
+
 function syncSql(): string {
   const out: string[] = ['CREATE TABLE IF NOT EXISTS sync_outbox (key TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL);']
   for (const { table, kind, fields } of EVENT_TABLES) {
     out.push(`CREATE UNIQUE INDEX IF NOT EXISTS ${table}_uid ON ${table}(uid);`)
     out.push(`CREATE TRIGGER IF NOT EXISTS sync_${table}_ins AFTER INSERT ON ${table} WHEN ${NOT_APPLYING} BEGIN
       UPDATE ${table} SET uid = lower(hex(randomblob(10))) WHERE id = NEW.id AND uid IS NULL;
-      INSERT OR REPLACE INTO sync_outbox(key, data, updated_at)
-        SELECT 'ev:${kind}:' || uid, ${jsonOf('', fields)}, at FROM ${table} WHERE id = NEW.id;
+      INSERT INTO sync_outbox(key, data, updated_at)
+        SELECT 'ev:${kind}:' || uid, ${jsonOf('', fields)}, at FROM ${table} WHERE id = NEW.id
+        ${NEWEST};
     END;`)
   }
   const upsert = (name: string, table: string, item: string, when = '') =>
     ['INSERT', 'UPDATE'].map(
       (op) => `CREATE TRIGGER IF NOT EXISTS sync_${name}_${op.toLowerCase()} AFTER ${op} ON ${table} WHEN ${NOT_APPLYING}${when} BEGIN
-        INSERT OR REPLACE INTO sync_outbox(key, data, updated_at) VALUES (${item}, ${NOW_TS});
+        INSERT INTO sync_outbox(key, data, updated_at) VALUES (${item}, ${NOW_TS}) ${NEWEST};
       END;`,
     )
   out.push(...upsert('lesson', 'lesson_progress', OUTBOX.lesson('NEW.')))
   out.push(...upsert('note', 'notes', OUTBOX.note('NEW.')))
   out.push(`CREATE TRIGGER IF NOT EXISTS sync_note_delete AFTER DELETE ON notes WHEN ${NOT_APPLYING} BEGIN
-    INSERT OR REPLACE INTO sync_outbox(key, data, updated_at)
-      VALUES ('note:' || OLD.lesson_id, json_object('body', '', 'updated_at', ${NOW_TS}), ${NOW_TS});
+    INSERT INTO sync_outbox(key, data, updated_at)
+      VALUES ('note:' || OLD.lesson_id, json_object('body', '', 'updated_at', ${NOW_TS}), ${NOW_TS}) ${NEWEST};
   END;`)
   out.push(...upsert('card', 'cards', OUTBOX.card('NEW.')))
   out.push(...upsert('badge', 'badges', OUTBOX.badge('NEW.')))
